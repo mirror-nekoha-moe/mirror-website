@@ -1,5 +1,14 @@
 #!/usr/bin/env bash
 
+if [ "$1" = "prod" ]; then
+    TARGET=/var/www/mirror.nekoha/
+elif [ "$1" = "staging" ]; then
+    TARGET=/var/www/staging.mirror.nekoha/
+else
+    echo "Usage: ./deploy.sh prod|staging"
+    exit 1
+fi
+
 # Run build
 npm run build || { echo "Build failed"; exit 1; }
 
@@ -7,13 +16,13 @@ npm run build || { echo "Build failed"; exit 1; }
 node gen-sitemap.js || { echo "Sitemap generation failed"; exit 1; }
 
 # Copy files to target directory
-sudo cp -r dist/* /var/www/mirror.nekoha/ || { echo "Failed to copy files"; exit 1; }
+sudo cp -r dist/* $TARGET || { echo "Failed to copy files"; exit 1; }
 
 # Change ownership
-sudo chown -R www-data:www-data /var/www/mirror.nekoha/ || { echo "Failed to change ownership"; exit 1; }
+sudo chown -R www-data:www-data $TARGET || { echo "Failed to change ownership"; exit 1; }
 
 # Set permissions
-sudo chmod -R 755 /var/www/mirror.nekoha/ || { echo "Failed to set permissions"; exit 1; }
+sudo chmod -R 755 $TARGET || { echo "Failed to set permissions"; exit 1; }
 
 # .env
 set -a
