@@ -11,7 +11,7 @@ const Navbar = () => {
 
     return (
         <div class="top-container">
-            <nav class="navbar navbar-expand-md bg-card">
+            <nav class="navbar navbar-expand-md bg-body-tertiary">
                 <div class="container-fluid">
                     <a href="/" class="navbar-brand">mirror.nekoha.moe</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-content" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
