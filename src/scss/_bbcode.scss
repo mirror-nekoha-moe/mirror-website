@@ -6,18 +6,18 @@
     max-height: 400px;
     overflow-y: auto;
     padding: 0.75rem;
-    border: 1px solid #444;
-    background-color: #111;
-    color: #eee;
+    border: 1px solid var(--bs-border-color);
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
     font-size: 0.9rem;
     line-height: 1.4;
     border-radius: 0.25rem;
 
     a {
-        color: #4e9af1;
+        color: var(--bs-link-color);
         text-decoration: underline;
         &:hover {
-            color: #73b7ff;
+            color: var(--bs-link-hover-color);
         }
     }
 
@@ -48,8 +48,8 @@
     }
 
     code {
-        background-color: #222;
-        color: #f0f0f0;
+        background-color: var(--bs-secondary-bg);
+        color: var(--bs-body-color);
         padding: 0.2rem 0.4rem;
         border-radius: 3px;
         font-family: monospace;
@@ -64,8 +64,8 @@
 
     // osu! well box
     .well {
-        background-color: #1a1a1a;
-        border: 1px solid #333;
+        background-color: var(--bs-tertiary-bg);
+        border: 1px solid var(--bs-border-color);
         border-radius: 0.25rem;
         padding: 0.5rem 0.75rem;
         margin: 0.5rem 0;
@@ -80,13 +80,13 @@
         display: flex;
         align-items: center;
         gap: 0.4rem;
-        color: #4e9af1;
+        color: var(--bs-link-color);
         text-decoration: none;
         font-weight: bold;
         padding: 0.25rem 0;
         cursor: pointer;
         &:hover {
-            color: #73b7ff;
+            color: var(--bs-link-hover-color);
         }
     }
 
@@ -108,7 +108,7 @@
     .bbcode-spoilerbox__body {
         display: none;
         padding: 0.5rem 0 0.25rem 1rem;
-        border-left: 2px solid #333;
+        border-left: 2px solid var(--bs-border-color);
         margin-top: 0.25rem;
     }
 
@@ -129,10 +129,10 @@
         width: 8px;
     }
     &::-webkit-scrollbar-thumb {
-        background-color: #555;
+        background-color: var(--bs-secondary);
         border-radius: 4px;
     }
     &::-webkit-scrollbar-track {
-        background-color: #222;
+        background-color: var(--bs-secondary-bg);
     }
 }

@@ -83,7 +83,7 @@ function MonthlyArchives() {
                 {years.map((year) => (
                     <div key={year.year}>
                         <h2 className="h5 mt-4 d-none d-md-block">{year.year}</h2>
-                        <table className="table table-dark align-middle">
+                        <table className="table align-middle">
                             <thead>
                                 <tr className="d-none d-md-table-row">
                                     <th className="col-md-4">Month</th>

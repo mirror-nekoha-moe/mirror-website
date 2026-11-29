@@ -82,14 +82,14 @@ function Index() {
             <h2 class="h5">Nekoha</h2>
             <p>
                 Nekoha is an osu! beatmap mirror that stores all osu! Beatmaps, though not all yet, but it's growing.
-                Download Beatmaps or fetch their data with <span class="text-secondary">no ratelimit</span>.
+                Download Beatmaps or fetch their data with <span class="text-primary">no ratelimit</span>.
             </p>            
           </div>
         </div>
         <div class="text-center mb-4">
           <div class="row g-2 justify-content-center">
             <div class="col-12 col-md-auto">
-              <a class="btn btn-secondary w-100 d-flex align-items-center justify-content-center gap-2" href="/search">
+              <a class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2" href="/search">
                 Browse Beatmaps
               </a>
             </div>
@@ -127,7 +127,7 @@ function Index() {
                     <p className="h5 card-title">Total Beatmaps</p>
                     <div className="d-flex justify-content-between align-items-center">
                       <div>
-                        <p className="h3 mb-0 text-secondary">{stats.beatmap_count?.toLocaleString() || 0}</p>
+                        <p className="h3 mb-0 text-primary">{stats.beatmap_count?.toLocaleString() || 0}</p>
                         <small className="text-muted">Individual difficulties</small>
                       </div>
                     </div>
@@ -141,7 +141,7 @@ function Index() {
                     <p className="h5 card-title">Total Beatmapsets</p>
                     <div className="d-flex justify-content-between align-items-center">
                       <div>
-                        <p className="h3 mb-0 text-secondary">{stats.beatmapset_count?.toLocaleString() || 0}</p>
+                        <p className="h3 mb-0 text-primary">{stats.beatmapset_count?.toLocaleString() || 0}</p>
                         <small className="text-muted">Beatmapsets</small>
                       </div>
                     </div>
@@ -155,7 +155,7 @@ function Index() {
                     <p className="h5 card-title">Latest Set ID</p>
                     <div className="d-flex justify-content-between align-items-center">
                       <div>
-                        <p className="h3 mb-0 text-secondary">{stats.last_beatmapset_id?.toLocaleString() || 0}</p>
+                        <p className="h3 mb-0 text-primary">{stats.last_beatmapset_id?.toLocaleString() || 0}</p>
                         <small className="text-muted">Most recent</small>
                       </div>
                     </div>
@@ -169,7 +169,7 @@ function Index() {
                     <p className="h5 card-title">Total Size</p>
                     <div className="d-flex justify-content-between align-items-center">
                       <div>
-                        <p className="h3 mb-0 text-secondary">
+                        <p className="h3 mb-0 text-primary">
                           {stats.total_size 
                             ? `${(stats.total_size / (1024 ** 3)).toFixed(2)} GB`
                             : '0 GB'
@@ -189,7 +189,7 @@ function Index() {
                       <p className="h5 card-title">Data Served</p>
                       <div className="d-flex justify-content-between align-items-center">
                         <div>
-                          <p className="h3 mb-0 text-secondary">{formatBytes(dataServed.total_bytes)}</p>
+                          <p className="h3 mb-0 text-primary">{formatBytes(dataServed.total_bytes)}</p>
                           <small className="text-muted">All time, downloads and API</small>
                         </div>
                       </div>
@@ -205,7 +205,7 @@ function Index() {
                       <p className="h5 card-title">API Requests</p>
                       <div className="d-flex justify-content-between align-items-center">
                         <div>
-                          <p className="h3 mb-0 text-secondary">{requestsPerSecond.toFixed(2)} /s</p>
+                          <p className="h3 mb-0 text-primary">{requestsPerSecond.toFixed(2)} /s</p>
                           <small className="text-muted">Last 10 minutes, without downloads</small>
                         </div>
                       </div>
@@ -223,16 +223,16 @@ function Index() {
                         { key: 'missing_beatmapsets_ranked', label: 'Ranked', color: 'bg-info' },
                         { key: 'missing_beatmapsets_approved', label: 'Approved', color: 'bg-success' },
                         { key: 'missing_beatmapsets_qualified', label: 'Qualified', color: 'bg-success' },
-                        { key: 'missing_beatmapsets_loved', label: 'Loved', color: 'cbg-pink-2' },
-                        { key: 'missing_beatmapsets_pending', label: 'Pending', color: 'cbg-dark-grey' },
-                        { key: 'missing_beatmapsets_wip', label: 'WIP', color: 'cbg-dark-grey' },
-                        { key: 'missing_beatmapsets_graveyard', label: 'Graveyard', color: 'cbg-dark-grey' }
+                        { key: 'missing_beatmapsets_loved', label: 'Loved', color: 'bg-pink' },
+                        { key: 'missing_beatmapsets_pending', label: 'Pending', color: 'bg-body-secondary' },
+                        { key: 'missing_beatmapsets_wip', label: 'WIP', color: 'bg-body-secondary' },
+                        { key: 'missing_beatmapsets_graveyard', label: 'Graveyard', color: 'bg-body-secondary' }
                       ].map(status => (
                         stats[status.key] !== undefined && (
                           <div key={status.key} className="col">
                             <div className={`counter-item ${status.color} d-flex justify-content-between align-items-center p-2`}>
                               <span className="card-property-title">{status.label}</span>
-                              <span className={`badge cbg-black-t40 rounded-pill`}>
+                              <span className={`badge bg-black bg-opacity-50 rounded-pill`}>
                                 {stats[status.key].toLocaleString()}
                               </span>
                             </div>
@@ -257,10 +257,10 @@ function Index() {
                         { key: 'ranked_count',    missingKey: 'missing_beatmapsets_ranked',     label: 'Ranked',    color: 'bg-info' },
                         { key: 'approved_count',  missingKey: 'missing_beatmapsets_approved',   label: 'Approved',  color: 'bg-success' },
                         { key: 'qualified_count', missingKey: 'missing_beatmapsets_qualified',  label: 'Qualified', color: 'bg-success' },
-                        { key: 'loved_count',     missingKey: 'missing_beatmapsets_loved',      label: 'Loved',     color: 'cbg-pink-2' },
-                        { key: 'pending_count',   missingKey: 'missing_beatmapsets_pending',    label: 'Pending',   color: 'cbg-dark-grey' },
-                        { key: 'wip_count',       missingKey: 'missing_beatmapsets_wip',        label: 'WIP',       color: 'cbg-dark-grey' },
-                        { key: 'graveyard_count', missingKey: 'missing_beatmapsets_graveyard',  label: 'Graveyard', color: 'cbg-dark-grey' }
+                        { key: 'loved_count',     missingKey: 'missing_beatmapsets_loved',      label: 'Loved',     color: 'bg-pink' },
+                        { key: 'pending_count',   missingKey: 'missing_beatmapsets_pending',    label: 'Pending',   color: 'bg-body-secondary' },
+                        { key: 'wip_count',       missingKey: 'missing_beatmapsets_wip',        label: 'WIP',       color: 'bg-body-secondary' },
+                        { key: 'graveyard_count', missingKey: 'missing_beatmapsets_graveyard',  label: 'Graveyard', color: 'bg-body-secondary' }
                       ].map(status => {
                         const total = stats[status.key];
                         const missing = stats[status.missingKey] ?? 0;
@@ -270,7 +270,7 @@ function Index() {
                             <div key={status.key} className="col">
                               <div className={`counter-item ${status.color} d-flex justify-content-between align-items-center p-2`}>
                                 <span className="card-property-title">{status.label}</span>
-                                <span className={`badge cbg-black-t40 rounded-pill`}>
+                                <span className={`badge bg-black bg-opacity-50 rounded-pill`}>
                                   {available.toLocaleString()}
                                 </span>
                               </div>
@@ -293,10 +293,10 @@ function Index() {
                         { key: 'size_ranked',    label: 'Ranked',    color: 'bg-info' },
                         { key: 'size_approved',  label: 'Approved',  color: 'bg-success' },
                         { key: 'size_qualified', label: 'Qualified', color: 'bg-success' },
-                        { key: 'size_loved',     label: 'Loved',     color: 'cbg-pink-2' },
-                        { key: 'size_pending',   label: 'Pending',   color: 'cbg-dark-grey' },
-                        { key: 'size_wip',       label: 'WIP',       color: 'cbg-dark-grey' },
-                        { key: 'size_graveyard', label: 'Graveyard', color: 'cbg-dark-grey' }
+                        { key: 'size_loved',     label: 'Loved',     color: 'bg-pink' },
+                        { key: 'size_pending',   label: 'Pending',   color: 'bg-body-secondary' },
+                        { key: 'size_wip',       label: 'WIP',       color: 'bg-body-secondary' },
+                        { key: 'size_graveyard', label: 'Graveyard', color: 'bg-body-secondary' }
                       ].map(status => {
                         const bytes = Number(stats[status.key] ?? 0);
                         const gb = (bytes / (1024 ** 3)).toFixed(2);
@@ -305,7 +305,7 @@ function Index() {
                             <div key={status.key} className="col">
                               <div className={`counter-item ${status.color} d-flex justify-content-between align-items-center p-2`}>
                                 <span className="card-property-title">{status.label}</span>
-                                <span className={`badge cbg-black-t40 rounded-pill`}>
+                                <span className={`badge bg-black bg-opacity-50 rounded-pill`}>
                                   {gb} GB
                                 </span>
                               </div>
@@ -333,10 +333,10 @@ function Index() {
                           { suffix: 'ranked_count', label: 'Ranked', color: 'bg-info' },
                           { suffix: 'approved_count', label: 'Approved', color: 'bg-success' },
                           { suffix: 'qualified_count', label: 'Qualified', color: 'bg-success' },
-                          { suffix: 'loved_count', label: 'Loved', color: 'cbg-pink-2' },
-                          { suffix: 'pending_count', label: 'Pending', color: 'cbg-dark-grey' },
-                          { suffix: 'wip_count', label: 'WIP', color: 'cbg-dark-grey' },
-                          { suffix: 'graveyard_count', label: 'Graveyard', color: 'cbg-dark-grey' }
+                          { suffix: 'loved_count', label: 'Loved', color: 'bg-pink' },
+                          { suffix: 'pending_count', label: 'Pending', color: 'bg-body-secondary' },
+                          { suffix: 'wip_count', label: 'WIP', color: 'bg-body-secondary' },
+                          { suffix: 'graveyard_count', label: 'Graveyard', color: 'bg-body-secondary' }
                         ].map(s => {
                           const key = `${mode.id}_bm_${s.suffix}`;
                           const val = stats[key];
@@ -345,7 +345,7 @@ function Index() {
                               <div key={key} className="col-12">
                                 <div className={`counter-item ${s.color} d-flex justify-content-between align-items-center p-2`}>
                                   <span className="card-property-title">{s.label}</span>
-                                  <span className={`badge cbg-black-t40 rounded-pill`}>
+                                  <span className={`badge bg-black bg-opacity-50 rounded-pill`}>
                                     {Number(val).toLocaleString()}
                                   </span>
                                 </div>

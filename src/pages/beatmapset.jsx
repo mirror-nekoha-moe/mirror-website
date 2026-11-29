@@ -8,11 +8,11 @@ import { FaAppleWhole } from 'react-icons/fa6';
 const STATUS_CLASSES = {
     ranked: 'bg-success',
     approved: 'bg-success',
-    qualified: 'bg-secondary text-black',
-    loved: 'cbg-pink-2',
-    pending: 'cbg-grey',
-    wip: 'cbg-grey',
-    graveyard: 'cbg-dark-grey',
+    qualified: 'text-bg-primary',
+    loved: 'bg-pink',
+    pending: 'bg-secondary',
+    wip: 'bg-secondary',
+    graveyard: 'bg-body-secondary',
 };
 
 const STATUS_LABELS = {
@@ -40,9 +40,9 @@ function StatBar({ label, value, max = 10 }) {
 
     return (
         <div className="d-flex align-items-center gap-2 mb-2 small">
-            <div className="text-secondary text-end flex-shrink-0" style={{ width: 32 }}>{label}</div>
+            <div className="text-primary text-end flex-shrink-0" style={{ width: 32 }}>{label}</div>
             <div className="progress flex-grow-1 bg-white bg-opacity-10" style={{ height: 8 }}>
-                <div className="progress-bar bg-secondary" style={{ width: `${pct}%` }} />
+                <div className="progress-bar bg-primary" style={{ width: `${pct}%` }} />
             </div>
             <div className="flex-shrink-0" style={{ width: 36 }}>{value.toFixed(1)}</div>
         </div>
@@ -177,7 +177,7 @@ export default function BeatmapSet() {
 
     const coverUrl = `https://assets.ppy.sh/beatmaps/${data.id}/covers/cover.jpg`;
     const headerBackground = `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.82)), url('${coverUrl}')`;
-    const statusClass = STATUS_CLASSES[data.status] ?? 'cbg-grey';
+    const statusClass = STATUS_CLASSES[data.status] ?? 'bg-secondary';
     const fileSizeMb = toMb(data.mirror?.file_size);
     const description = data.description?.description;
 
@@ -202,10 +202,10 @@ export default function BeatmapSet() {
                                 {STATUS_LABELS[data.status] ?? data.status}
                             </span>
                             <h1 className="h2 map-title mb-0 fw-bold lh-sm">{data.title}</h1>
-                            <div className="text-secondary small mb-1">{data.artist}</div>
+                            <div className="text-primary small mb-1">{data.artist}</div>
                             <div className="small">
                                 mapped by{' '}
-                                <a className="fw-bold text-white link-blue" href={`https://osu.ppy.sh/users/${data.user_id}`} target="_blank">
+                                <a className="fw-bold text-white" href={`https://osu.ppy.sh/users/${data.user_id}`} target="_blank">
                                     {data.creator}
                                 </a>
                             </div>
@@ -235,7 +235,7 @@ export default function BeatmapSet() {
                     </div>
                     <div className="d-flex flex-wrap align-items-center gap-2 mt-3">
                         {previewUrl && (
-                            <button className="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" onClick={togglePreview}>
+                            <button className="btn btn-sm btn-primary d-flex align-items-center gap-2" onClick={togglePreview}>
                                 {playing ? <FaPause size={11} /> : <FaPlay size={11} />}
                                 <span>{playing ? 'Pause' : 'Preview'}</span>
                             </button>
@@ -248,10 +248,10 @@ export default function BeatmapSet() {
                                 <FaDownload /> No Video
                             </a>
                         )}
-                        <a className="btn btn-sm btn-secondary d-flex align-items-center gap-2" href={`osu://s/${data.id}`}>
+                        <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`osu://s/${data.id}`}>
                             <FaDownload className="text-black" /> osu!direct
                         </a>
-                        <a className="btn btn-sm cbg-pink-2" href={`https://osu.ppy.sh/beatmapsets/${data.id}`} target="_blank">
+                        <a className="btn btn-sm bg-pink" href={`https://osu.ppy.sh/beatmapsets/${data.id}`} target="_blank">
                             View on osu!
                         </a>
                     </div>
@@ -278,9 +278,9 @@ export default function BeatmapSet() {
                             <div className="small fw-bold mb-2">Difficulties</div>
                             <div className="d-flex flex-column gap-1">
                                 {data.beatmaps.map(diff => {
-                                    let buttonClass = 'btn btn-dark-c1 d-flex align-items-center gap-2 text-start px-3 py-2';
+                                    let buttonClass = 'btn border d-flex align-items-center gap-2 text-start px-3 py-2';
                                     if (selectedDiff?.id === diff.id) {
-                                        buttonClass += ' active';
+                                        buttonClass += ' bg-body-secondary';
                                     }
                                     return (
                                         <button key={diff.id} onClick={() => setSelectedDiff(diff)} className={buttonClass}>
@@ -288,7 +288,7 @@ export default function BeatmapSet() {
                                                 ★ {diff.difficulty_rating.toFixed(2)}
                                             </span>
                                             <span className="small flex-grow-1">{diff.version}</span>
-                                            <span className="small text-secondary">{MODE_LABELS[diff.mode]}</span>
+                                            <span className="small text-primary">{MODE_LABELS[diff.mode]}</span>
                                         </button>
                                     );
                                 })}
@@ -301,85 +301,85 @@ export default function BeatmapSet() {
                             <div className="small fw-bold mb-2">Info</div>
                             <div className="d-flex flex-column gap-1 small">
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Beatmapset ID</span>
+                                    <span className="text-primary">Beatmapset ID</span>
                                     <span>{data.id}</span>
                                 </div>
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Submitted</span>
+                                    <span className="text-primary">Submitted</span>
                                     <span>{fmtDate(data.submitted_date)}</span>
                                 </div>
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Last Updated</span>
+                                    <span className="text-primary">Last Updated</span>
                                     <span>{fmtDate(data.last_updated)}</span>
                                 </div>
                                 {data.ranked_date && (
                                     <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-secondary">Ranked</span>
+                                        <span className="text-primary">Ranked</span>
                                         <span>{fmtDate(data.ranked_date)}</span>
                                     </div>
                                 )}
                                 {data.deleted_at && (
                                     <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-secondary">Deleted</span>
+                                        <span className="text-primary">Deleted</span>
                                         <span className="text-danger">{fmtDate(data.deleted_at)}</span>
                                     </div>
                                 )}
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Favourites</span>
+                                    <span className="text-primary">Favourites</span>
                                     <span>{data.favourite_count?.toLocaleString() ?? '-'}</span>
                                 </div>
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Play Count</span>
+                                    <span className="text-primary">Play Count</span>
                                     <span>{data.play_count?.toLocaleString() ?? '-'}</span>
                                 </div>
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Difficulties</span>
+                                    <span className="text-primary">Difficulties</span>
                                     <span>{data.mirror?.beatmap_count}</span>
                                 </div>
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">File Size</span>
+                                    <span className="text-primary">File Size</span>
                                     <span>{fileSizeMb} MB</span>
                                 </div>
                                 {data.bpm && (
                                     <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-secondary">BPM</span>
+                                        <span className="text-primary">BPM</span>
                                         <span>{data.bpm}</span>
                                     </div>
                                 )}
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Genre</span>
+                                    <span className="text-primary">Genre</span>
                                     <span>{data.genre?.name ?? '-'}</span>
                                 </div>
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Language</span>
+                                    <span className="text-primary">Language</span>
                                     <span>{data.language?.name ?? '-'}</span>
                                 </div>
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Has Video</span>
+                                    <span className="text-primary">Has Video</span>
                                     <span>{yesNo(data.video)}</span>
                                 </div>
                                 <div className="d-flex justify-content-between gap-3">
-                                    <span className="text-secondary">Storyboard</span>
+                                    <span className="text-primary">Storyboard</span>
                                     <span>{yesNo(data.storyboard)}</span>
                                 </div>
                                 {data.nsfw && (
                                     <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-secondary">NSFW</span>
+                                        <span className="text-primary">NSFW</span>
                                         <span className="text-danger">Yes</span>
                                     </div>
                                 )}
                                 {data.source && (
                                     <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-secondary flex-shrink-0">Source</span>
+                                        <span className="text-primary flex-shrink-0">Source</span>
                                         <span className="text-end">{data.source}</span>
                                     </div>
                                 )}
                             </div>
                             {data.tags && (
                                 <div className="small mt-2">
-                                    <div className="text-secondary mb-1">Tags</div>
+                                    <div className="text-primary mb-1">Tags</div>
                                     {data.tags.split(' ').filter(Boolean).map((tag, i) => (
-                                        <span key={i} className="badge me-1 mb-1 bg-secondary text-black">{tag}</span>
+                                        <span key={i} className="badge me-1 mb-1 text-bg-primary">{tag}</span>
                                     ))}
                                 </div>
                             )}
@@ -388,23 +388,23 @@ export default function BeatmapSet() {
                         {selectedDiff && (
                             <div className="card card-body">
                                 <div className="small fw-bold mb-1">{selectedDiff.version}</div>
-                                <div className="small text-secondary mb-3">
+                                <div className="small text-primary mb-3">
                                     ★ {selectedDiff.difficulty_rating.toFixed(2)} · {MODE_LABELS[selectedDiff.mode]} · ID {selectedDiff.id}
                                 </div>
 
                                 <div className="d-flex flex-wrap gap-3 mb-3 small">
                                     <span className="d-flex align-items-center gap-1" title="Total length">
-                                        <FaClock className="text-secondary" />{fmtTime(selectedDiff.total_length)}
+                                        <FaClock className="text-primary" />{fmtTime(selectedDiff.total_length)}
                                     </span>
                                     {selectedDiff.hit_length !== selectedDiff.total_length && (
-                                        <span className="d-flex align-items-center gap-1 text-secondary" title="Drain time">
+                                        <span className="d-flex align-items-center gap-1 text-primary" title="Drain time">
                                             <FaClock />{fmtTime(selectedDiff.hit_length)}
                                         </span>
                                     )}
                                     <span className="d-flex align-items-center gap-1">
-                                        <FaMusic className="text-secondary" />{selectedDiff.bpm} BPM
+                                        <FaMusic className="text-primary" />{selectedDiff.bpm} BPM
                                     </span>
-                                    <span><span className="text-secondary">Combo</span> {selectedDiff.max_combo}x</span>
+                                    <span><span className="text-primary">Combo</span> {selectedDiff.max_combo}x</span>
                                 </div>
 
                                 <StatBar label="CS" value={selectedDiff.cs} />
@@ -414,40 +414,40 @@ export default function BeatmapSet() {
                                 <StatBar label="SR" value={selectedDiff.difficulty_rating} />
 
                                 <div className="border-top border-secondary mt-3 pt-3 d-flex flex-wrap gap-3 small">
-                                    <span><span className="text-secondary">Circles</span> {selectedDiff.count_circles}</span>
-                                    <span><span className="text-secondary">Sliders</span> {selectedDiff.count_sliders}</span>
-                                    <span><span className="text-secondary">Spinners</span> {selectedDiff.count_spinners}</span>
-                                    <span><span className="text-secondary">Playcount</span> {selectedDiff.playcount?.toLocaleString()}</span>
-                                    <span><span className="text-secondary">Passcount</span> {selectedDiff.passcount?.toLocaleString()}</span>
+                                    <span><span className="text-primary">Circles</span> {selectedDiff.count_circles}</span>
+                                    <span><span className="text-primary">Sliders</span> {selectedDiff.count_sliders}</span>
+                                    <span><span className="text-primary">Spinners</span> {selectedDiff.count_spinners}</span>
+                                    <span><span className="text-primary">Playcount</span> {selectedDiff.playcount?.toLocaleString()}</span>
+                                    <span><span className="text-primary">Passcount</span> {selectedDiff.passcount?.toLocaleString()}</span>
                                 </div>
 
                                 <div className="border-top border-secondary mt-3 pt-3 d-flex flex-column gap-1 small">
                                     <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-secondary">Status</span>
+                                        <span className="text-primary">Status</span>
                                         <span>{STATUS_LABELS[selectedDiff.status] ?? selectedDiff.status}</span>
                                     </div>
                                     <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-secondary">Last Updated</span>
+                                        <span className="text-primary">Last Updated</span>
                                         <span>{fmtDate(selectedDiff.last_updated)}</span>
                                     </div>
                                     {selectedDiff.deleted_at && (
                                         <div className="d-flex justify-content-between gap-3">
-                                            <span className="text-secondary">Deleted</span>
+                                            <span className="text-primary">Deleted</span>
                                             <span className="text-danger">{fmtDate(selectedDiff.deleted_at)}</span>
                                         </div>
                                     )}
                                     <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-secondary">Scoreable</span>
+                                        <span className="text-primary">Scoreable</span>
                                         <span>{yesNo(selectedDiff.is_scoreable)}</span>
                                     </div>
                                     {selectedDiff.convert && (
                                         <div className="d-flex justify-content-between gap-3">
-                                            <span className="text-secondary">Convert</span>
+                                            <span className="text-primary">Convert</span>
                                             <span>Yes</span>
                                         </div>
                                     )}
                                     <div className="mt-1">
-                                        <div className="text-secondary mb-1">MD5</div>
+                                        <div className="text-primary mb-1">MD5</div>
                                         <div className="font-monospace text-break opacity-50">{selectedDiff.checksum}</div>
                                     </div>
                                 </div>
@@ -461,15 +461,15 @@ export default function BeatmapSet() {
                 <audio ref={audioRef} src={previewUrl} preload="none" onEnded={() => setPlaying(false)} />
             )}
             {playerOpen && (
-                <div className="position-fixed bottom-0 start-0 end-0 bg-dark border-top border-secondary px-3 py-2 d-flex align-items-center gap-3" style={{ zIndex: 1050 }}>
+                <div className="position-fixed bottom-0 start-0 end-0 bg-body-tertiary border-top border-secondary px-3 py-2 d-flex align-items-center gap-3" style={{ zIndex: 1050 }}>
                     <button className="btn btn-sm btn-outline-secondary flex-shrink-0 d-flex align-items-center" title="Play or pause preview" onClick={togglePreview}>
                         {playing ? <FaPause size={12} /> : <FaPlay size={12} />}
                     </button>
                     <div className="flex-grow-1 small text-truncate">
                         <span className="text-white fw-semibold">{data.title}</span>
-                        <span className="text-secondary ms-2">{data.artist}</span>
+                        <span className="text-primary ms-2">{data.artist}</span>
                     </div>
-                    <FaVolumeUp className="text-secondary flex-shrink-0" size={13} />
+                    <FaVolumeUp className="text-primary flex-shrink-0" size={13} />
                     <input
                         type="range" min="0" max="1" step="0.01"
                         value={volume}
@@ -478,7 +478,7 @@ export default function BeatmapSet() {
                         style={{ width: 100 }}
                         title="Preview volume"
                     />
-                    <span className="text-secondary small flex-shrink-0">{Math.round(volume * 100)}%</span>
+                    <span className="text-primary small flex-shrink-0">{Math.round(volume * 100)}%</span>
                     <button className="btn btn-sm btn-outline-secondary flex-shrink-0 d-flex align-items-center" title="Close player" onClick={closePlayer}>
                         <FaTimes size={12} />
                     </button>

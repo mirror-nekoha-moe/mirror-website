@@ -43,12 +43,12 @@ const emptyFilters = () => ({
 function RangeRow({ label, keyMin, keyMax, filters, setFilters, step = '0.1' }) {
   return (
     <div className="col-6 col-md-4 col-lg-3">
-      <label className="form-label small mb-1 text-secondary">{label}</label>
+      <label className="form-label small mb-1 text-primary">{label}</label>
       <div className="d-flex gap-1">
-        <input type="number" className="form-control form-control-sm bg-dark text-white border-secondary"
+        <input type="number" className="form-control form-control-sm"
           placeholder="Min" step={step} min="0" value={filters[keyMin]}
           onChange={e => setFilters(f => ({ ...f, [keyMin]: e.target.value }))} />
-        <input type="number" className="form-control form-control-sm bg-dark text-white border-secondary"
+        <input type="number" className="form-control form-control-sm"
           placeholder="Max" step={step} min="0" value={filters[keyMax]}
           onChange={e => setFilters(f => ({ ...f, [keyMax]: e.target.value }))} />
       </div>
@@ -235,39 +235,39 @@ export default function BeatmapsetSearch() {
           <div className="input-group gap-1">
             <input
               type="text"
-              className="form-control bg-dark border-secondary rounded-0"
+              className="form-control rounded-0"
               placeholder="Search by title, artist, creator, tags..."
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
-            <button className="btn btn-secondary rounded-0" type="submit">Search</button>
+            <button className="btn btn-primary rounded-0" type="submit">Search</button>
             <button type="button"
-              className={`btn rounded-0 d-flex align-items-center gap-2 ${showFilters ? 'btn-secondary' : 'btn-secondary'}`}
+              className="btn btn-primary rounded-0 d-flex align-items-center gap-2"
               onClick={() => setShow(v => !v)}
             >
               <FaFilter />
               <span className="d-none d-sm-inline">Filters</span>
-              {activeFilterCount > 0 && <span className="badge bg-dark">{activeFilterCount}</span>}
+              {activeFilterCount > 0 && <span className="badge bg-body-secondary">{activeFilterCount}</span>}
               {showFilters ? <FaChevronUp size={12} /> : <FaChevronDown size={12} />}
             </button>
           </div>
         </form>
 
         {showFilters && (
-          <div className="card bg-dark border-secondary mb-3 p-3">
+          <div className="card mb-3 p-3">
 
             <div className="mb-3">
               <div className="small text-white mb-2">ID Lookup</div>
               <div className="row g-2">
                 <div className="col-6 col-md-4 col-lg-3">
-                  <label className="form-label small text-secondary mb-1">Beatmapset ID</label>
-                  <input type="number" className="form-control form-control-sm bg-dark text-white border-secondary"
+                  <label className="form-label small text-primary mb-1">Beatmapset ID</label>
+                  <input type="number" className="form-control form-control-sm"
                     placeholder="e.g. 12345" min="0" value={filters.set_id}
                     onChange={e => setFilters(f => ({ ...f, set_id: e.target.value }))} />
                 </div>
                 <div className="col-6 col-md-4 col-lg-3">
-                  <label className="form-label small text-secondary mb-1">Beatmap ID</label>
-                  <input type="number" className="form-control form-control-sm bg-dark text-white border-secondary"
+                  <label className="form-label small text-primary mb-1">Beatmap ID</label>
+                  <input type="number" className="form-control form-control-sm"
                     placeholder="e.g. 67890" min="0" value={filters.map_id}
                     onChange={e => setFilters(f => ({ ...f, map_id: e.target.value }))} />
                 </div>
@@ -279,7 +279,7 @@ export default function BeatmapsetSearch() {
               <div className="d-flex flex-wrap gap-2">
                 {STATUSES.map(s => (
                   <button key={s} type="button"
-                    className={`${filters.status.includes(s) ? 'btn-secondary' : 'btn-outline-secondary'} btn btn-sm`}
+                    className={`${filters.status.includes(s) ? 'btn-primary' : 'btn-outline-primary'} btn btn-sm`}
                     onClick={() => toggleStatus(s)}
                   >{STATUS_LABELS[s]}</button>
                 ))}
@@ -291,7 +291,7 @@ export default function BeatmapsetSearch() {
               <div className="d-flex flex-wrap gap-2">
                 {MODES.map(m => (
                   <button key={m.key} type="button"
-                    className={`btn btn-sm ${filters.mode.includes(m.key) ? 'btn-secondary' : 'btn-outline-secondary'}`}
+                    className={`btn btn-sm ${filters.mode.includes(m.key) ? 'btn-primary' : 'btn-outline-primary'}`}
                     onClick={() => toggleMode(m.key)}
                   >{m.label}</button>
                 ))}
@@ -303,7 +303,7 @@ export default function BeatmapsetSearch() {
               <div className="d-flex flex-wrap gap-2">
                 {[{ value: '', label: 'Any' }, { value: 'true', label: 'Has Video' }, { value: 'false', label: 'No Video' }].map(opt => (
                   <button key={opt.value} type="button"
-                    className={`btn btn-sm ${filters.video === opt.value ? 'btn-secondary' : 'btn-outline-secondary'}`}
+                    className={`btn btn-sm ${filters.video === opt.value ? 'btn-primary' : 'btn-outline-primary'}`}
                     onClick={() => setFilters(f => ({ ...f, video: opt.value }))}
                   >{opt.label}</button>
                 ))}
@@ -327,15 +327,15 @@ export default function BeatmapsetSearch() {
               <div className="small text-white mb-2">Sort</div>
               <div className="d-flex flex-wrap gap-2">
                 <div>
-                  <label className="form-label small text-secondary mb-1">Sort By</label>
-                  <select className="form-select form-select-sm bg-dark text-white border-secondary"
+                  <label className="form-label small text-primary mb-1">Sort By</label>
+                  <select className="form-select form-select-sm"
                     value={filters.sort} onChange={e => setFilters(f => ({ ...f, sort: e.target.value }))}>
                     {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="form-label small text-secondary mb-1">Order</label>
-                  <select className="form-select form-select-sm bg-dark text-white border-secondary"
+                  <label className="form-label small text-primary mb-1">Order</label>
+                  <select className="form-select form-select-sm"
                     value={filters.order} onChange={e => setFilters(f => ({ ...f, order: e.target.value }))}>
                     <option value="desc">Descending</option>
                     <option value="asc">Ascending</option>
@@ -355,7 +355,7 @@ export default function BeatmapsetSearch() {
         <div className="row g-3 mb-3">
           {results.map(set => (
             <div className={`col-12 col-lg-6 ${!set.user_id ? 'missing-metadata' : ''}`} key={set.id}>
-              <div className="border-beatmapcard rounded-4 border-4 p-3 beatmapset-card-bg beatmapset-card-hoverable position-relative"
+              <div className="border border-4 rounded-4 p-3 beatmapset-card-bg beatmapset-card-hoverable position-relative"
                 style={{ background: `linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://assets.ppy.sh/beatmaps/${set.id}/covers/cover.jpg')` }}
               >
                 <a href={`https://mirror.nekoha.moe/beatmapset/${set.id}`} className="stretched-link" aria-label={set.title} />
@@ -363,18 +363,18 @@ export default function BeatmapsetSearch() {
                   <span className="text-white map-title">{!set.user_id ? 'Processing Metadata...' : set.title}</span>
                 </div>
                 <div className="small d-flex align-items-center">
-                  <div>by: <span className="text-secondary">{set.artist}</span></div>
+                  <div>by: <span className="text-primary">{set.artist}</span></div>
                 </div>
                 <div className="small d-flex align-items-center">
                   <div>
                     <span>mapped by: </span>
                     <a className="text-decoration-none position-relative" style={{ zIndex: 2 }} href={`https://osu.ppy.sh/users/${set.user_id}`} target="_blank">
-                      <span className="fw-bold text-white link-blue">{set.creator}</span>
+                      <span className="fw-bold text-white">{set.creator}</span>
                     </a>
                   </div>
                 </div>
                 <div className="small d-flex align-items-center gap-3">
-                  <div>ID: <span className="text-secondary">{set.id}</span></div>
+                  <div>ID: <span className="text-primary">{set.id}</span></div>
                   <div className="d-flex align-items-center gap-2">
                     <FaCircleCheck />
                     <span className="small">
@@ -393,10 +393,10 @@ export default function BeatmapsetSearch() {
                 </div>
                 <div className="d-flex flex-column flex-md-row align-items-left align-items-md-center gap-2 position-relative" style={{ zIndex: 2 }}>
                     <div class="d-flex flex-row gap-2">
-                        <span className="badge border rounded-pill text-bg-dark flex-fill">{STATUS_LABELS[set.status] ?? 'Unknown'}</span>
+                        <span className="badge border rounded-pill bg-body-secondary flex-fill">{STATUS_LABELS[set.status] ?? 'Unknown'}</span>
                         {set.preview_url && (
                             <button
-                                className="btn btn-sm btn-outline-secondary d-flex align-items-center  flex-fill"
+                                className="btn btn-sm btn-primary d-flex align-items-center flex-fill"
                                 title={playingId === set.id ? 'Pause preview' : 'Play preview'}
                                 onClick={e => { e.preventDefault(); e.stopPropagation(); togglePreview(set); }}
                             >
@@ -415,7 +415,7 @@ export default function BeatmapsetSearch() {
                             <FaDownload color="white" />
                             </a>
                         )}
-                        <a className="btn btn-sm btn-secondary d-flex align-items-center gap-2" href={`osu://s/${set.id}`}>
+                        <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`osu://s/${set.id}`}>
                             <span>osu!direct</span>
                             <FaDownload color="black" />
                         </a>
@@ -435,7 +435,7 @@ export default function BeatmapsetSearch() {
           </div>
         )}
         {!loading && !hasMore && results.length > 0 && (
-          <p className="text-center text-secondary small mb-4">No more results</p>
+          <p className="text-center text-primary small mb-4">No more results</p>
         )}
       </div>
 
@@ -443,7 +443,7 @@ export default function BeatmapsetSearch() {
       {playingId && (() => {
         const playing = results.find(r => r.id === playingId);
         return (
-          <div className="position-fixed bottom-0 end-0 bg-dark border-top border-secondary px-3 py-2 d-flex align-items-center gap-3" style={{ zIndex: 1050 }}>
+          <div className="position-fixed bottom-0 end-0 bg-body-tertiary border-top border-secondary px-3 py-2 d-flex align-items-center gap-3" style={{ zIndex: 1050 }}>
             <button
               className="btn btn-sm btn-outline-secondary flex-shrink-0 d-flex align-items-center"
               title="Pause preview"
@@ -453,9 +453,9 @@ export default function BeatmapsetSearch() {
             </button>
             <div className="flex-grow-1 small text-truncate">
               <span className="text-white fw-semibold">{playing?.title}</span>
-              {playing?.artist && <span className="text-secondary ms-2">{playing.artist}</span>}
+              {playing?.artist && <span className="text-primary ms-2">{playing.artist}</span>}
             </div>
-            <FaVolumeUp className="text-secondary flex-shrink-0" size={13} />
+            <FaVolumeUp className="text-primary flex-shrink-0" size={13} />
             <input
               type="range" min="0" max="1" step="0.01"
               value={volume}
@@ -464,7 +464,7 @@ export default function BeatmapsetSearch() {
               style={{ width: 100 }}
               title={`Preview volume: ${Math.round(volume * 100)}%`}
             />
-            <span className="text-secondary small flex-shrink-0">{Math.round(volume * 100)}%</span>
+            <span className="text-primary small flex-shrink-0">{Math.round(volume * 100)}%</span>
           </div>
         );
       })()}

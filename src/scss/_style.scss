@@ -3,18 +3,11 @@
     color: inherit;
 }
 
-.nav-link:hover {
-    text-shadow: #fff 0px 0px 6px;
-}
 
-.link-blue {
+a {
     text-decoration: none;
-    color: $secondary;
-    position: relative;
-
     &:hover {
         color: white;
-        text-shadow: #fff 0px 0px 6px;
     }
 }
 
@@ -43,7 +36,7 @@
 .missing-metadata {
     .map-title {
         background-color: black;
-        color: $secondary;
+        color: $primary;
     }
 }
 
@@ -70,7 +63,7 @@
     .search-loading-bar-value {
         width: 100%;
         height: 100%;
-        background-color: $secondary;
+        background-color: $primary;
         animation: indeterminateAnimation 0.7s infinite linear;
         transform-origin: 0% 50%;
     }
@@ -80,12 +73,6 @@
     height: 300px;
 }
 
-ul.dropdown-menu {
-    background-color: $dark-grey;
-    a.nav-link {
-        color: white;
-    }
-    .dropdown-item:hover  {
-        background-color: $dark;
-    }
+.bg-pink {
+    background-color: $pink !important;
 }

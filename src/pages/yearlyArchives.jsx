@@ -80,7 +80,7 @@ function YearlyArchives() {
                 )}
 
                 {years.length > 0 && (
-                    <table className="table table-dark align-middle">
+                    <table className="table align-middle">
                         <thead>
                             <tr className="d-none d-xl-table-row">
                                 <th className="col-xl-1">Year</th>
@@ -102,7 +102,7 @@ function YearlyArchives() {
                                                         <span>{formatSize(year[mode.key].size)}</span>
                                                         <FaDownload color="white" />
                                                     </a>
-                                                    <button type="button" className="btn btn-sm btn-secondary d-flex align-items-center" onClick={() => navigator.clipboard.writeText(year[mode.key].magnet)} disabled={!year[mode.key].magnet} title="Copy magnet link">
+                                                    <button type="button" className="btn btn-sm btn-primary d-flex align-items-center" onClick={() => navigator.clipboard.writeText(year[mode.key].magnet)} disabled={!year[mode.key].magnet} title="Copy magnet link">
                                                         <FaMagnet color="black" />
                                                     </button>
                                                 </div>
