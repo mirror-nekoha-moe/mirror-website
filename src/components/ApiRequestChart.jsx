@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Chart } from 'chart.js/auto';
+import { Chart } from './lineChart.js';
 
 export default function ApiRequestChart({ data }) {
     const chartRef = useRef(null);
