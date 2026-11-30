@@ -1,0 +1,46 @@
+import { FaDownload } from 'react-icons/fa';
+import ModeCounts from './ModeCounts';
+import { formatSize, statusLabel, previewIcon } from './beatmapsetHelpers';
+
+export default function BeatmapsetListRow({ set, playing, onPreview }) {
+    return (
+        <div className="search-list-row d-flex align-items-center gap-2 gap-sm-3 px-2 py-1">
+            <button className="search-list-thumb btn p-0 border-0 flex-shrink-0 d-flex align-items-center justify-content-center text-white"
+                style={{ backgroundImage: `url('https://assets.ppy.sh/beatmaps/${set.id}/covers/list.jpg')` }}
+                title="Preview"
+                onClick={() => onPreview(set)}
+            >
+                {previewIcon(playing, 11)}
+            </button>
+            <a className="flex-grow-1 text-decoration-none lh-sm" style={{ minWidth: 0 }} href={`/beatmapset/${set.id}`}>
+                <div className="text-white text-truncate">{set.title}</div>
+                <div className="small text-truncate">
+                    <span className="text-primary">{set.artist}</span>
+                    <span> mapped by {set.creator}</span>
+                </div>
+            </a>
+            <div className="d-none d-md-flex align-items-center justify-content-end gap-2 small flex-shrink-0" style={{ width: 150 }}>
+                <ModeCounts set={set} />
+            </div>
+            <div className="d-none d-sm-block flex-shrink-0" style={{ width: 80 }}>
+                <span className={`badge rounded-pill w-100 status-badge status-${set.status}`}>{statusLabel(set)}</span>
+            </div>
+            {set.mirror?.downloaded && (
+                <a className="btn btn-sm btn-success py-0 d-flex align-items-center justify-content-center gap-1 flex-shrink-0"
+                    style={{ minWidth: 95 }}
+                    href={`/api/download/${set.id}`}
+                    title="Download"
+                >
+                    <FaDownload size={11} />
+                    <span className="small">{formatSize(set.mirror?.file_size)} MB</span>
+                </a>
+            )}
+            {!set.mirror?.downloaded && (
+                <span className="badge bg-danger flex-shrink-0 text-center" style={{ minWidth: 95 }} title="Not downloaded by the mirror yet">Not downloaded</span>
+            )}
+            <a className="btn btn-sm btn-primary py-0 flex-shrink-0 small" href={`osu://s/${set.id}`} title="osu!direct">
+                direct
+            </a>
+        </div>
+    );
+}

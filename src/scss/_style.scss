@@ -20,17 +20,65 @@ a {
 
 .beatmapset-card-hoverable {
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card-thumb-play {
+    background-color: rgba(0, 0, 0, 0.35);
+    transition: background-color 0.15s ease;
 
     &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-        border-color: rgba(255, 255, 255, 0.25) !important;
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+}
+
+.beatmapset-card-wrap:hover {
+    z-index: 5;
+
+    .beatmapset-card-hoverable {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+        border-color: $primary !important;
     }
 
-    &:active {
-        transform: translateY(0);
+    .card-diffs {
+        display: block !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+        // cut the top so it doesnt fall on the card
+        clip-path: inset(0 -40px -40px -40px);
     }
+
+    &:has(.card-diffs) .beatmapset-card-hoverable {
+        border-bottom: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+}
+
+.status-badge {
+    color: black;
+    font-weight: 700;
+}
+
+.status-ranked,
+.status-approved {
+    background-color: #b3ff66;
+}
+
+.status-qualified {
+    background-color: #66ccff;
+}
+
+.status-loved {
+    background-color: #ff66ab;
+}
+
+.status-pending,
+.status-wip {
+    background-color: #ffd966;
+}
+
+.status-graveyard {
+    background-color: white;
 }
 
 .missing-metadata {
@@ -51,6 +99,23 @@ a {
     0% { transform: translateX(0) scaleX(0); }
     40% { transform: translateX(0) scaleX(0.4); }
     100% { transform: translateX(100%) scaleX(0.5); }
+}
+
+.search-list-row {
+    border-radius: 6px;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+}
+
+.search-list-thumb {
+    width: 72px;
+    height: 40px;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 .search-loading-bar {
