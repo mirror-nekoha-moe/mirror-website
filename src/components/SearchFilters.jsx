@@ -70,7 +70,7 @@ export default function SearchFilters({ filters, onChange }) {
 
     return (
         <div className="card p-2 small">
-            <div className="d-flex flex-wrap align-items-center gap-1 mb-1">
+            <div className="d-flex flex-wrap align-items-center gap-1 mb-2">
                 <span className="text-white" style={{ width: 60 }}>Status</span>
                 {STATUSES.map(s => (
                     <button key={s} type="button"
@@ -80,7 +80,7 @@ export default function SearchFilters({ filters, onChange }) {
                 ))}
             </div>
 
-            <div className="d-flex flex-wrap align-items-center gap-1 mb-1">
+            <div className="d-flex flex-wrap align-items-center gap-1 mb-2">
                 <span className="text-white" style={{ width: 60 }}>Mode</span>
                 {MODES.map(m => (
                     <button key={m.key} type="button"
@@ -90,7 +90,7 @@ export default function SearchFilters({ filters, onChange }) {
                 ))}
             </div>
 
-            <div className="d-flex flex-wrap align-items-center gap-1 mb-1">
+            <div className="d-flex flex-wrap align-items-center gap-1 mb-2">
                 <span className="text-white" style={{ width: 60 }}>Options</span>
                 {BOOL_FILTERS.map(b => (
                     <button key={b.key} type="button"

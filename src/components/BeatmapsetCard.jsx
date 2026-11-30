@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import { Link } from 'react-router-dom';
 import { FaDownload, FaHeart, FaRegPlayCircle, FaVideoSlash, FaRegCalendar } from 'react-icons/fa';
 import StarBadges from './StarBadges';
 import ModeCounts from './ModeCounts';
@@ -29,7 +30,7 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
     return (
         <div className={wrapClass}>
             <div className="beatmapset-card-hoverable position-relative h-100 d-flex rounded-3 border border-secondary-subtle overflow-hidden bg-body-tertiary">
-                <a href={`/beatmapset/${set.id}`} className="stretched-link" aria-label={set.title} />
+                <Link to={`/beatmapset/${set.id}`} className="stretched-link" aria-label={set.title} />
 
                 <div className="beatmapset-card-bg flex-shrink-0 d-flex"
                     style={{ width: 100, minHeight: 100, backgroundImage: `url('https://assets.ppy.sh/beatmaps/${set.id}/covers/list@2x.jpg')` }}
@@ -109,7 +110,7 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
             </div>
 
             {set.beatmaps?.length > 0 && (
-                <a className="card-diffs d-none position-absolute top-100 start-0 end-0 z-3 overflow-auto text-reset bg-body-tertiary border border-primary border-top-0 rounded-bottom-3 p-2 small" style={{ maxHeight: 300 }} href={`/beatmapset/${set.id}`}>
+                <Link className="card-diffs d-none position-absolute top-100 start-0 end-0 z-3 overflow-auto text-reset bg-body-tertiary border border-primary border-top-0 rounded-bottom-3 p-2 small" style={{ maxHeight: 300 }} to={`/beatmapset/${set.id}`}>
                     {sortedBeatmaps(set).map(beatmap => (
                         <div key={beatmap.id} className="d-flex align-items-center gap-2 py-1">
                             {modeIcon(beatmap.mode)}
@@ -119,7 +120,7 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
                             <span className="text-white text-truncate">{beatmap.version}</span>
                         </div>
                     ))}
-                </a>
+                </Link>
             )}
         </div>
     );

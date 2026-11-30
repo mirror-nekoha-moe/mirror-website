@@ -2,6 +2,7 @@ import nekohaImage from '../img/nekoha.webp';
 
 import { useState, useEffect, Suspense, lazy } from 'react'
 import { FaDiscord, FaGithub } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 const DownloadChart = lazy(() => import('../components/DownloadChart.jsx'));
 const ApiCallChart = lazy(() => import('../components/ApiCallChart.jsx'));
@@ -90,9 +91,9 @@ function Index() {
         <div class="text-center mb-4">
           <div class="row g-2 justify-content-center">
             <div class="col-12 col-md-auto">
-              <a class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2" href="/search">
+              <Link class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2" to="/search">
                 Browse Beatmaps
-              </a>
+              </Link>
             </div>
             <div class="col-12 col-md-auto">
                 <a class="btn btn-info w-100 d-flex align-items-center justify-content-center gap-2" href="https://discord.gg/QNCmZBqwBQ" target="_blank" rel="noopener noreferrer">

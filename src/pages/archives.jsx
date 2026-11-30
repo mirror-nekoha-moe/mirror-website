@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 function Archives() {
     return (
         <>
@@ -14,7 +16,7 @@ function Archives() {
                             <div className="card-body d-flex flex-column">
                                 <p className="h5 card-title">Monthly</p>
                                 <p className="text-muted">Zip per month and gamemode.</p>
-                                <a className="btn btn-success mt-auto" href="/archives/monthly">Monthly Archives</a>
+                                <Link className="btn btn-success mt-auto" to="/archives/monthly">Monthly Archives</Link>
                             </div>
                         </div>
                     </div>
@@ -23,7 +25,7 @@ function Archives() {
                             <div className="card-body d-flex flex-column">
                                 <p className="h5 card-title">Yearly</p>
                                 <p className="text-muted">Zip or torrent per year and gamemode.</p>
-                                <a className="btn btn-success mt-auto" href="/archives/yearly">Yearly Archives</a>
+                                <Link className="btn btn-success mt-auto" to="/archives/yearly">Yearly Archives</Link>
                             </div>
                         </div>
                     </div>

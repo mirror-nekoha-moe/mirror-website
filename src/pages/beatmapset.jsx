@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { FaDownload, FaClock, FaMusic, FaPlay, FaPause, FaVolumeUp, FaTimes } from 'react-icons/fa';
+import { FaDownload, FaClock, FaMusic, FaPlay, FaPause } from 'react-icons/fa';
+import { usePreview } from '../components/previewContext';
 import { OsuIcon, TaikoIcon, CatchIcon, ManiaIcon } from '../components/modeIcons';
 
 const STATUS_CLASSES = {
@@ -31,6 +32,13 @@ const MODE_LABELS = {
     mania: 'Mania'
 };
 
+function formatNumber(value, digits) {
+    if (value === null || value === undefined) {
+        return '?';
+    }
+    return value.toFixed(digits);
+}
+
 function StatBar({ label, value, max = 10 }) {
     let pct = (value / max) * 100;
     if (pct > 100) {
@@ -43,7 +51,7 @@ function StatBar({ label, value, max = 10 }) {
             <div className="progress flex-grow-1 bg-white bg-opacity-10" style={{ height: 8 }}>
                 <div className="progress-bar bg-primary" style={{ width: `${pct}%` }} />
             </div>
-            <div className="flex-shrink-0" style={{ width: 36 }}>{value.toFixed(1)}</div>
+            <div className="flex-shrink-0" style={{ width: 36 }}>{formatNumber(value, 1)}</div>
         </div>
     );
 }
@@ -98,11 +106,7 @@ export default function BeatmapSet() {
     const [selectedDiff, setSelectedDiff] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-    const [playing, setPlaying] = useState(false);
-    const [playerOpen, setPlayerOpen] = useState(false);
-    // osu! previews are loud
-    const [volume, setVolume] = useState(0.1);
-    const audioRef = useRef(null);
+    const preview = usePreview();
 
     useEffect(() => {
         const fetchBeatmapset = async () => {
@@ -127,34 +131,6 @@ export default function BeatmapSet() {
         fetchBeatmapset();
     }, [id]);
 
-    const togglePreview = () => {
-        const audio = audioRef.current;
-        if (!audio) {
-            return;
-        }
-        if (playing) {
-            audio.pause();
-            setPlaying(false);
-        } else {
-            audio.volume = volume;
-            audio.play().catch(() => {});
-            setPlaying(true);
-            setPlayerOpen(true);
-        }
-    };
-
-    const closePlayer = () => {
-        audioRef.current.pause();
-        setPlaying(false);
-        setPlayerOpen(false);
-    };
-
-    const handleVolume = (e) => {
-        const value = parseFloat(e.target.value);
-        setVolume(value);
-        audioRef.current.volume = value;
-    };
-
     if (loading) {
         return (
             <div className="search-loading-bar mt-0 rounded-0">
@@ -169,9 +145,11 @@ export default function BeatmapSet() {
         return null;
     }
 
-    let previewUrl = data.preview_url;
-    if (previewUrl && previewUrl.startsWith('//')) {
-        previewUrl = `https:${previewUrl}`;
+    let previewIcon = <FaPlay size={11} />;
+    let previewText = 'Preview';
+    if (preview.isPlaying(data)) {
+        previewIcon = <FaPause size={11} />;
+        previewText = 'Pause';
     }
 
     const coverUrl = `https://assets.ppy.sh/beatmaps/${data.id}/covers/cover.jpg`;
@@ -233,10 +211,10 @@ export default function BeatmapSet() {
                         </div>
                     </div>
                     <div className="d-flex flex-wrap align-items-center gap-2 mt-3">
-                        {previewUrl && (
-                            <button className="btn btn-sm btn-primary d-flex align-items-center gap-2" onClick={togglePreview}>
-                                {playing ? <FaPause size={11} /> : <FaPlay size={11} />}
-                                <span>{playing ? 'Pause' : 'Preview'}</span>
+                        {data.preview_url && (
+                            <button className="btn btn-sm btn-primary d-flex align-items-center gap-2" onClick={() => preview.toggle(data, [data])}>
+                                {previewIcon}
+                                <span>{previewText}</span>
                             </button>
                         )}
                         {data.mirror?.downloaded && (
@@ -289,7 +267,7 @@ export default function BeatmapSet() {
                                     return (
                                         <button key={diff.id} onClick={() => setSelectedDiff(diff)} className={buttonClass}>
                                             <span className="fw-bold" style={{ color: starColor(diff.difficulty_rating) }}>
-                                                ★ {diff.difficulty_rating.toFixed(2)}
+                                                ★ {formatNumber(diff.difficulty_rating, 2)}
                                             </span>
                                             <span className="small flex-grow-1">{diff.version}</span>
                                             <span className="small text-primary">{MODE_LABELS[diff.mode]}</span>
@@ -393,7 +371,7 @@ export default function BeatmapSet() {
                             <div className="card card-body">
                                 <div className="small fw-bold mb-1">{selectedDiff.version}</div>
                                 <div className="small text-primary mb-3">
-                                    ★ {selectedDiff.difficulty_rating.toFixed(2)} · {MODE_LABELS[selectedDiff.mode]} · ID {selectedDiff.id}
+                                    ★ {formatNumber(selectedDiff.difficulty_rating, 2)} · {MODE_LABELS[selectedDiff.mode]} · ID {selectedDiff.id}
                                 </div>
 
                                 <div className="d-flex flex-wrap gap-3 mb-3 small">
@@ -460,34 +438,6 @@ export default function BeatmapSet() {
                     </div>
                 </div>
             </div>
-
-            {previewUrl && (
-                <audio ref={audioRef} src={previewUrl} preload="none" onEnded={() => setPlaying(false)} />
-            )}
-            {playerOpen && (
-                <div className="position-fixed bottom-0 start-0 end-0 bg-body-tertiary border-top border-secondary px-3 py-2 d-flex align-items-center gap-3" style={{ zIndex: 1050 }}>
-                    <button className="btn btn-sm btn-primary flex-shrink-0 d-flex align-items-center" title="Play or pause preview" onClick={togglePreview}>
-                        {playing ? <FaPause size={12} /> : <FaPlay size={12} />}
-                    </button>
-                    <div className="flex-grow-1 small text-truncate">
-                        <span className="text-white fw-semibold">{data.title}</span>
-                        <span className="text-primary ms-2">{data.artist}</span>
-                    </div>
-                    <FaVolumeUp className="text-primary flex-shrink-0" size={13} />
-                    <input
-                        type="range" min="0" max="1" step="0.01"
-                        value={volume}
-                        onChange={handleVolume}
-                        className="form-range flex-shrink-0"
-                        style={{ width: 100 }}
-                        title="Preview volume"
-                    />
-                    <span className="text-primary small flex-shrink-0">{Math.round(volume * 100)}%</span>
-                    <button className="btn btn-sm btn-secondary flex-shrink-0 d-flex align-items-center" title="Close player" onClick={closePlayer}>
-                        <FaTimes size={12} />
-                    </button>
-                </div>
-            )}
         </>
     );
 }

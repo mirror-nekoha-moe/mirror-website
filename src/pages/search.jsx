@@ -4,9 +4,7 @@ import BeatmapsetCard from '../components/BeatmapsetCard';
 import BeatmapsetListRow from '../components/BeatmapsetListRow';
 import SearchFilters from '../components/SearchFilters';
 import { BOOL_FILTERS, emptyFilters } from '../components/beatmapsetHelpers';
-import PreviewPlayer from '../components/PreviewPlayer';
-
-const toHttps = url => url ? (url.startsWith('//') ? `https:${url}` : url) : null;
+import { usePreview } from '../components/previewContext';
 
 export default function BeatmapsetSearch() {
     const [query, setQuery]      = useState('');
@@ -16,9 +14,7 @@ export default function BeatmapsetSearch() {
     const [hasMore, setHasMore]  = useState(true);
     const [loading, setLoading]  = useState(false);
     const [error, setError]      = useState('');
-    const [playingId, setPlayingId] = useState(null);
-    const [volume, setVolume]    = useState(0.1);
-    const audioRef = useRef(null);
+    const preview = usePreview();
 
     // Refs to always have latest query/filters inside the IntersectionObserver callback
     const queryRef   = useRef(query);
@@ -134,49 +130,13 @@ export default function BeatmapsetSearch() {
     useEffect(() => { queryRef.current   = query;   }, [query]);
     useEffect(() => { filtersRef.current = filters; }, [filters]);
 
-    const togglePreview = (set) => {
-        const url = toHttps(set.preview_url);
-        if (!url) return;
-        const el = audioRef.current;
-        if (playingId === set.id) {
-            el.pause();
-            setPlayingId(null);
-        } else {
-            el.src = url;
-            el.volume = volume;
-            el.play().catch(() => {});
-            setPlayingId(set.id);
-        }
-    };
-
-    const handleVolume = (v) => {
-        const val = parseFloat(v);
-        setVolume(val);
-        if (audioRef.current) audioRef.current.volume = val;
-    };
-
-    useEffect(() => {
-        const el = audioRef.current;
-        if (!el) return;
-        el.volume = 0.1;
-        const onEnd = () => setPlayingId(null);
-        el.addEventListener('ended', onEnd);
-        return () => el.removeEventListener('ended', onEnd);
-    }, []);
-
-    let playingSet = null;
-    if (playingId) {
-        playingSet = results.find(r => r.id === playingId);
-    }
-
     return (
         <>
             <title>Search osu! Beatmaps | Nekoha</title>
             <meta name="description" content="Search and download osu! beatmapsets." />
             <link rel="canonical" href="https://mirror.nekoha.moe/search" />
-            <audio ref={audioRef} />
             <div className="container mt-4">
-                <div className="sticky-md-top bg-body pt-2 mb-3">
+                <div className="sticky-md-top bg-body pt-2 mb-3" style={{ zIndex: 20 }}>
                     <form className="mb-2" onSubmit={handleSearch}>
                         <div className="input-group gap-1">
                             <input
@@ -204,7 +164,7 @@ export default function BeatmapsetSearch() {
                     <div className="row g-3 mb-3">
                         {results.map(set => (
                             <div className="col-12 col-lg-6" key={set.id}>
-                                <BeatmapsetCard set={set} playing={playingId === set.id} onPreview={togglePreview} />
+                                <BeatmapsetCard set={set} playing={preview.isPlaying(set)} onPreview={set => preview.toggle(set, results)} />
                             </div>
                         ))}
                     </div>
@@ -213,7 +173,7 @@ export default function BeatmapsetSearch() {
                 {view === 'list' && (
                     <div className="d-flex flex-column gap-1 mb-3">
                         {results.map(set => (
-                            <BeatmapsetListRow key={set.id} set={set} playing={playingId === set.id} onPreview={togglePreview} />
+                            <BeatmapsetListRow key={set.id} set={set} playing={preview.isPlaying(set)} onPreview={set => preview.toggle(set, results)} />
                         ))}
                     </div>
                 )}
@@ -230,15 +190,6 @@ export default function BeatmapsetSearch() {
                     <p className="text-center text-primary small mb-4">No more results</p>
                 )}
             </div>
-
-            {playingId && (
-                <PreviewPlayer
-                    set={playingSet}
-                    volume={volume}
-                    onPause={() => togglePreview(playingSet)}
-                    onVolume={handleVolume}
-                />
-            )}
         </>
     );
 }

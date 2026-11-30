@@ -1,4 +1,5 @@
 import { FaDownload } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 import ModeCounts from './ModeCounts';
 import { formatSize, statusLabel, previewIcon } from './beatmapsetHelpers';
 
@@ -12,13 +13,13 @@ export default function BeatmapsetListRow({ set, playing, onPreview }) {
             >
                 {previewIcon(playing, 11)}
             </button>
-            <a className="flex-grow-1 text-decoration-none lh-sm" style={{ minWidth: 0 }} href={`/beatmapset/${set.id}`}>
+            <Link className="flex-grow-1 text-decoration-none lh-sm" style={{ minWidth: 0 }} to={`/beatmapset/${set.id}`}>
                 <div className="text-white text-truncate">{set.title}</div>
                 <div className="small text-truncate">
                     <span className="text-primary">{set.artist}</span>
                     <span> mapped by {set.creator}</span>
                 </div>
-            </a>
+            </Link>
             <div className="d-none d-md-flex align-items-center justify-content-end gap-2 small flex-shrink-0" style={{ width: 150 }}>
                 <ModeCounts set={set} />
             </div>

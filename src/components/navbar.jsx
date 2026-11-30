@@ -1,19 +1,24 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
+    const navigate = useNavigate();
+
     const handleLinkClick = (e, url) => {
-        // Prevent default behavior to control the page reload
         e.preventDefault();
-        setTimeout(() => {
-            window.location.href = url;
-        }, 0); 
+        navigate(url);
+
+        // close mobile menu
+        const menu = document.getElementById('navbar-content');
+        if (menu.classList.contains('show')) {
+            document.querySelector('.navbar-toggler').click();
+        }
     };
 
     return (
         <div class="top-container">
             <nav class="navbar navbar-expand-md bg-body-tertiary">
                 <div class="container-fluid">
-                    <a href="/" class="navbar-brand">mirror.nekoha.moe</a>
+                    <Link to="/" class="navbar-brand">mirror.nekoha.moe</Link>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-content" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
