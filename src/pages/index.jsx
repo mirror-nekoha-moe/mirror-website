@@ -1,10 +1,11 @@
 import nekohaImage from '../img/nekoha.webp';
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense, lazy } from 'react'
 import { FaDiscord, FaGithub } from 'react-icons/fa';
-import DownloadChart from '../components/DownloadChart.jsx';
-import ApiCallChart from '../components/ApiCallChart.jsx';
-import ApiRequestChart from '../components/ApiRequestChart.jsx';
+
+const DownloadChart = lazy(() => import('../components/DownloadChart.jsx'));
+const ApiCallChart = lazy(() => import('../components/ApiCallChart.jsx'));
+const ApiRequestChart = lazy(() => import('../components/ApiRequestChart.jsx'));
 
 function formatBytes(bytes) {
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
@@ -366,7 +367,9 @@ function Index() {
           <div className="card mt-2 mb-4">
             <div className="card-body">
               <p className="h5 card-title">Downloads (last 30 days)</p>
-              <DownloadChart data={downloadStats} />
+              <Suspense>
+                <DownloadChart data={downloadStats} />
+              </Suspense>
             </div>
           </div>
         )}
@@ -375,7 +378,9 @@ function Index() {
           <div className="card mt-2 mb-4">
             <div className="card-body">
               <p className="h5 card-title">API requests (last 30 days)</p>
-              <ApiRequestChart data={apiRequestStats} />
+              <Suspense>
+                <ApiRequestChart data={apiRequestStats} />
+              </Suspense>
             </div>
           </div>
         )}
@@ -384,7 +389,9 @@ function Index() {
           <div className="card mt-2 mb-4">
             <div className="card-body">
               <p className="h5 card-title">osu! API calls (last 6h)</p>
-              <ApiCallChart data={apiCallStats} />
+              <Suspense>
+                <ApiCallChart data={apiCallStats} />
+              </Suspense>
             </div>
           </div>
         )}
