@@ -1,4 +1,4 @@
-import nekohaImage from '../img/nekoha.png';
+import nekohaImage from '../img/nekoha.webp';
 
 import { useState, useEffect } from 'react'
 import { FaDiscord, FaGithub } from 'react-icons/fa';
