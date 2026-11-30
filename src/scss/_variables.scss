@@ -20,7 +20,7 @@ $card-border-radius: 10px;
 $dropdown-bg: var(--bs-secondary-bg);
 
 $navbar-light-color: var(--bs-body-color);
-$navbar-light-hover-color: var(--bs-body-color);
+$navbar-light-hover-color: $primary;
 $navbar-light-active-color: $primary;
 
 $table-bg: var(--bs-tertiary-bg);
