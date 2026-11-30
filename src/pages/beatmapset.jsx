@@ -1,18 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { FaDownload, FaRegDotCircle, FaDrum, FaClock, FaMusic, FaPlay, FaPause, FaVolumeUp, FaTimes } from 'react-icons/fa';
-import { MdPiano } from 'react-icons/md';
-import { FaAppleWhole } from 'react-icons/fa6';
+import { FaDownload, FaClock, FaMusic, FaPlay, FaPause, FaVolumeUp, FaTimes } from 'react-icons/fa';
+import { OsuIcon, TaikoIcon, CatchIcon, ManiaIcon } from '../components/modeIcons';
 
 const STATUS_CLASSES = {
-    ranked: 'bg-success',
-    approved: 'bg-success',
-    qualified: 'text-bg-primary',
-    loved: 'bg-pink',
-    pending: 'bg-secondary',
-    wip: 'bg-secondary',
-    graveyard: 'bg-body-secondary',
+    ranked: 'status-badge status-ranked',
+    approved: 'status-badge status-approved',
+    qualified: 'status-badge status-qualified',
+    loved: 'status-badge status-loved',
+    pending: 'status-badge status-pending',
+    wip: 'status-badge status-wip',
+    graveyard: 'status-badge status-graveyard',
 };
 
 const STATUS_LABELS = {
@@ -212,22 +211,22 @@ export default function BeatmapSet() {
                             <div className="d-flex align-items-center gap-3 mt-2 small">
                                 {data.mirror?.mode_osu_count > 0 && (
                                     <span title="osu!" className="d-flex align-items-center gap-1">
-                                        <FaRegDotCircle />{data.mirror.mode_osu_count}
+                                        <OsuIcon />{data.mirror.mode_osu_count}
                                     </span>
                                 )}
                                 {data.mirror?.mode_taiko_count > 0 && (
                                     <span title="Taiko" className="d-flex align-items-center gap-1">
-                                        <FaDrum />{data.mirror.mode_taiko_count}
+                                        <TaikoIcon />{data.mirror.mode_taiko_count}
                                     </span>
                                 )}
                                 {data.mirror?.mode_fruits_count > 0 && (
                                     <span title="Catch" className="d-flex align-items-center gap-1">
-                                        <FaAppleWhole />{data.mirror.mode_fruits_count}
+                                        <CatchIcon />{data.mirror.mode_fruits_count}
                                     </span>
                                 )}
                                 {data.mirror?.mode_mania_count > 0 && (
                                     <span title="Mania" className="d-flex align-items-center gap-1">
-                                        <MdPiano />{data.mirror.mode_mania_count}
+                                        <ManiaIcon />{data.mirror.mode_mania_count}
                                     </span>
                                 )}
                             </div>
@@ -240,13 +239,18 @@ export default function BeatmapSet() {
                                 <span>{playing ? 'Pause' : 'Preview'}</span>
                             </button>
                         )}
-                        <a className="btn btn-sm btn-success d-flex align-items-center gap-2" href={`/api/download/${data.id}`}>
-                            <FaDownload /> Download {fileSizeMb} MB
-                        </a>
-                        {data.video && (
-                            <a className="btn btn-sm btn-outline-success d-flex align-items-center gap-2" href={`/api/download/${data.id}?noVideo=1`} title="Download without video">
+                        {data.mirror?.downloaded && (
+                            <a className="btn btn-sm btn-success d-flex align-items-center gap-2" href={`/api/download/${data.id}`}>
+                                <FaDownload /> Download {fileSizeMb} MB
+                            </a>
+                        )}
+                        {data.mirror?.downloaded && data.video && (
+                            <a className="btn btn-sm btn-success d-flex align-items-center gap-2" href={`/api/download/${data.id}?noVideo=1`} title="Download without video">
                                 <FaDownload /> No Video
                             </a>
+                        )}
+                        {!data.mirror?.downloaded && (
+                            <span className="badge bg-danger">Not downloaded by the mirror yet</span>
                         )}
                         <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`osu://s/${data.id}`}>
                             <FaDownload className="text-black" /> osu!direct
@@ -462,7 +466,7 @@ export default function BeatmapSet() {
             )}
             {playerOpen && (
                 <div className="position-fixed bottom-0 start-0 end-0 bg-body-tertiary border-top border-secondary px-3 py-2 d-flex align-items-center gap-3" style={{ zIndex: 1050 }}>
-                    <button className="btn btn-sm btn-outline-secondary flex-shrink-0 d-flex align-items-center" title="Play or pause preview" onClick={togglePreview}>
+                    <button className="btn btn-sm btn-primary flex-shrink-0 d-flex align-items-center" title="Play or pause preview" onClick={togglePreview}>
                         {playing ? <FaPause size={12} /> : <FaPlay size={12} />}
                     </button>
                     <div className="flex-grow-1 small text-truncate">
@@ -479,7 +483,7 @@ export default function BeatmapSet() {
                         title="Preview volume"
                     />
                     <span className="text-primary small flex-shrink-0">{Math.round(volume * 100)}%</span>
-                    <button className="btn btn-sm btn-outline-secondary flex-shrink-0 d-flex align-items-center" title="Close player" onClick={closePlayer}>
+                    <button className="btn btn-sm btn-secondary flex-shrink-0 d-flex align-items-center" title="Close player" onClick={closePlayer}>
                         <FaTimes size={12} />
                     </button>
                 </div>
