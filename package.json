@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@forge42/seo-tools": "^1.4.5",
-    "@fortawesome/fontawesome-free": "^7.1.0",
     "axios": "^1.13.1",
     "bbcode-to-html": "^1.0.2",
     "bootstrap": "^5.3.8",
