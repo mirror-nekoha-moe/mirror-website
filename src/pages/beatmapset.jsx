@@ -369,9 +369,22 @@ export default function BeatmapSet() {
 
                         {selectedDiff && (
                             <div className="card card-body">
-                                <div className="small fw-bold mb-1">{selectedDiff.version}</div>
-                                <div className="small text-primary mb-3">
-                                    ★ {formatNumber(selectedDiff.difficulty_rating, 2)} · {MODE_LABELS[selectedDiff.mode]} · ID {selectedDiff.id}
+                                <div className="d-flex align-items-start justify-content-between gap-2 mb-3">
+                                    <div>
+                                        <div className="small fw-bold mb-1 text-break">{selectedDiff.version}</div>
+                                        <div className="small text-primary">
+                                            ★ {formatNumber(selectedDiff.difficulty_rating, 2)} · {MODE_LABELS[selectedDiff.mode]} · ID {selectedDiff.id}
+                                        </div>
+                                    </div>
+                                    {data.mirror?.downloaded && (
+                                        <a className="btn btn-sm btn-primary flex-shrink-0 d-flex align-items-center gap-1"
+                                            href={`/api/osu/${selectedDiff.id}`}
+                                            download={`${data.artist} - ${data.title} (${data.creator}) [${selectedDiff.version}].osu`}
+                                        >
+                                            <FaDownload size={11} />
+                                            <span>.osu</span>
+                                        </a>
+                                    )}
                                 </div>
 
                                 <div className="d-flex flex-wrap gap-3 mb-3 small">
