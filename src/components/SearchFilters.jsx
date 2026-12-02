@@ -1,3 +1,4 @@
+import { FaArrowDown, FaArrowUp } from 'react-icons/fa';
 import { STATUS_LABELS, MODES, BOOL_FILTERS } from './beatmapsetHelpers';
 
 const STATUSES = ['ranked', 'approved', 'loved', 'qualified', 'pending', 'graveyard', 'wip'];
@@ -25,32 +26,36 @@ const toggleInList = (list, value) => {
     return [...list, value];
 };
 
-const chipClass = (active) => {
+const optionClass = (active) => {
     if (active) {
-        return 'btn btn-sm py-0 px-2 d-flex align-items-center gap-2 btn-primary';
+        return 'btn btn-sm py-0 px-2 rounded-pill btn-primary d-flex align-items-center gap-1';
     }
-    return 'btn btn-sm py-0 px-2 d-flex align-items-center gap-2 btn-outline-primary';
+    return 'filter-option btn btn-sm py-0 px-2 rounded-pill border-0 text-white d-flex align-items-center gap-1';
 };
 
 const boolClass = (value) => {
     if (value === 'true') {
-        return 'btn btn-sm py-0 px-2 btn-primary';
+        return optionClass(true);
     }
     if (value === 'false') {
-        return 'btn btn-sm py-0 px-2 btn-danger';
+        return 'btn btn-sm py-0 px-2 rounded-pill btn-danger';
     }
-    return 'btn btn-sm py-0 px-2 btn-outline-primary';
+    return optionClass(false);
 };
 
 const boolLabel = (label, value) => {
-    if (value === 'true') {
-        return `${label}: yes`;
-    }
     if (value === 'false') {
-        return `${label}: no`;
+        return `no ${label}`;
     }
     return label;
 };
+
+const FilterRow = ({ label, children }) => (
+    <div className="d-flex flex-wrap align-items-center gap-1 mb-1">
+        <span className="fw-bold text-white flex-shrink-0" style={{ width: 70 }}>{label}</span>
+        {children}
+    </div>
+);
 
 export default function SearchFilters({ filters, onChange }) {
     const toggleStatus = s => onChange({ status: toggleInList(filters.status, s) });
@@ -68,50 +73,65 @@ export default function SearchFilters({ filters, onChange }) {
         onChange({ bools: { ...filters.bools, [key]: next } });
     };
 
+    const changeSort = (value) => {
+        if (filters.sort === value) {
+            let order = 'desc';
+            if (filters.order === 'desc') {
+                order = 'asc';
+            }
+            onChange({ order });
+            return;
+        }
+        onChange({ sort: value, order: 'desc' });
+    };
+
+    let orderIcon = <FaArrowDown size={10} />;
+    if (filters.order === 'asc') {
+        orderIcon = <FaArrowUp size={10} />;
+    }
+
     return (
-        <div className="card p-2 small">
-            <div className="d-flex flex-wrap align-items-center gap-1 mb-2">
-                <span className="text-white" style={{ width: 60 }}>Status</span>
+        <div className="small">
+            <FilterRow label="Status">
+                <button type="button" className={optionClass(filters.status.length === 0)} onClick={() => onChange({ status: [] })}>Any</button>
                 {STATUSES.map(s => (
                     <button key={s} type="button"
-                        className={chipClass(filters.status.includes(s))}
+                        className={optionClass(filters.status.includes(s))}
                         onClick={() => toggleStatus(s)}
                     >{STATUS_LABELS[s]}</button>
                 ))}
-            </div>
+            </FilterRow>
 
-            <div className="d-flex flex-wrap align-items-center gap-1 mb-2">
-                <span className="text-white" style={{ width: 60 }}>Mode</span>
+            <FilterRow label="Mode">
+                <button type="button" className={optionClass(filters.mode.length === 0)} onClick={() => onChange({ mode: [] })}>Any</button>
                 {MODES.map(m => (
                     <button key={m.key} type="button"
-                        className={chipClass(filters.mode.includes(m.key))}
+                        className={optionClass(filters.mode.includes(m.key))}
                         onClick={() => toggleMode(m.key)}
                     >{m.icon}{m.label}</button>
                 ))}
-            </div>
+            </FilterRow>
 
-            <div className="d-flex flex-wrap align-items-center gap-1 mb-2">
-                <span className="text-white" style={{ width: 60 }}>Options</span>
+            <FilterRow label="Options">
                 {BOOL_FILTERS.map(b => (
                     <button key={b.key} type="button"
                         className={boolClass(filters.bools[b.key])}
                         onClick={() => cycleBool(b.key)}
                     >{boolLabel(b.label, filters.bools[b.key])}</button>
                 ))}
-            </div>
+            </FilterRow>
 
-            <div className="d-flex flex-wrap align-items-center gap-1">
-                <span className="text-white" style={{ width: 60 }}>Sort</span>
-                <select className="form-select form-select-sm py-0 w-auto"
-                    value={filters.sort} onChange={e => onChange({ sort: e.target.value })}>
-                    {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-                <select className="form-select form-select-sm py-0 w-auto"
-                    value={filters.order} onChange={e => onChange({ order: e.target.value })}>
-                    <option value="desc">Descending</option>
-                    <option value="asc">Ascending</option>
-                </select>
-            </div>
+            <FilterRow label="Sort">
+                {SORT_OPTIONS.map(o => (
+                    <button key={o.value} type="button"
+                        className={optionClass(filters.sort === o.value)}
+                        onClick={() => changeSort(o.value)}
+                    >
+                        {o.label}
+                        {filters.sort === o.value && orderIcon}
+                    </button>
+                ))}
+            </FilterRow>
         </div>
     );
 }

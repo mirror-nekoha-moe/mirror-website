@@ -54,6 +54,10 @@ a {
     }
 }
 
+.filter-option:hover {
+    color: $primary !important;
+}
+
 .status-badge {
     color: black;
     font-weight: 700;
