@@ -137,7 +137,7 @@ export default function BeatmapsetSearch() {
             <link rel="canonical" href="https://mirror.nekoha.moe/search" />
             <div className="container mt-4">
                 <div className="sticky-md-top bg-body pt-2 mb-3" style={{ zIndex: 20 }}>
-                    <div className="card p-3">
+                    <div className="card p-2 p-sm-3">
                         <form className="mb-3" onSubmit={handleSearch}>
                             <div className="input-group">
                                 <input
