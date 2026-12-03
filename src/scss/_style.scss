@@ -58,6 +58,10 @@ a {
     color: $primary !important;
 }
 
+.diff-option:hover {
+    border-color: $primary;
+}
+
 .status-badge {
     color: black;
     font-weight: 700;

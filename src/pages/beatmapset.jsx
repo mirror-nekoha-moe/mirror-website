@@ -1,36 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { FaDownload, FaClock, FaMusic, FaPlay, FaPause } from 'react-icons/fa';
+import { FaDownload, FaPlay, FaPause, FaHeart, FaRegPlayCircle } from 'react-icons/fa';
 import { usePreview } from '../components/previewContext';
-import { OsuIcon, TaikoIcon, CatchIcon, ManiaIcon } from '../components/modeIcons';
-
-const STATUS_CLASSES = {
-    ranked: 'status-badge status-ranked',
-    approved: 'status-badge status-approved',
-    qualified: 'status-badge status-qualified',
-    loved: 'status-badge status-loved',
-    pending: 'status-badge status-pending',
-    wip: 'status-badge status-wip',
-    graveyard: 'status-badge status-graveyard',
-};
-
-const STATUS_LABELS = {
-    ranked: 'Ranked',
-    approved: 'Approved',
-    qualified: 'Qualified',
-    loved: 'Loved',
-    pending: 'Pending',
-    wip: 'WIP',
-    graveyard: 'Graveyard',
-};
-
-const MODE_LABELS = {
-    osu: 'osu!',
-    taiko: 'Taiko',
-    fruits: 'Catch',
-    mania: 'Mania'
-};
+import ModeCounts from '../components/ModeCounts';
+import { STATUS_LABELS, statusLabel, formatCount, starStyle, modeIcon, sortedBeatmaps, isLazerOnly } from '../components/beatmapsetHelpers';
 
 function formatNumber(value, digits) {
     if (value === null || value === undefined) {
@@ -54,15 +28,6 @@ function StatBar({ label, value, max = 10 }) {
             <div className="flex-shrink-0" style={{ width: 36 }}>{formatNumber(value, 1)}</div>
         </div>
     );
-}
-
-// blue for easy maps, goes to red around 8 stars
-function starColor(sr) {
-    let hue = 240 - sr * 30;
-    if (hue < 0) {
-        hue = 0;
-    }
-    return `hsl(${hue},90%,65%)`;
 }
 
 function toMb(bytes) {
@@ -154,7 +119,6 @@ export default function BeatmapSet() {
 
     const coverUrl = `https://assets.ppy.sh/beatmaps/${data.id}/covers/cover.jpg`;
     const headerBackground = `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.82)), url('${coverUrl}')`;
-    const statusClass = STATUS_CLASSES[data.status] ?? 'bg-secondary';
     const fileSizeMb = toMb(data.mirror?.file_size);
     const description = data.description?.description;
 
@@ -172,12 +136,21 @@ export default function BeatmapSet() {
                             alt={`${data.title} cover`}
                             width={100}
                             height={100}
-                            className="rounded-2 flex-shrink-0 object-fit-cover shadow-lg"
+                            className="rounded-2 flex-shrink-0 object-fit-cover"
                         />
                         <div className="flex-grow-1 overflow-hidden">
-                            <span className={`badge rounded-pill mb-1 small fw-bold ${statusClass}`}>
-                                {STATUS_LABELS[data.status] ?? data.status}
-                            </span>
+                            <div className="d-flex flex-wrap gap-1 mb-2">
+                                <span className={`badge rounded-pill status-badge status-${data.status}`}>{statusLabel(data)}</span>
+                                {data.nsfw && (
+                                    <span className="badge rounded-pill bg-danger">NSFW</span>
+                                )}
+                                {data.storyboard && (
+                                    <span className="badge rounded-pill bg-warning text-black">Storyboard</span>
+                                )}
+                                {isLazerOnly(data) && (
+                                    <span className="badge rounded-pill bg-pink text-black">Lazer Only</span>
+                                )}
+                            </div>
                             <h1 className="h2 map-title mb-0 fw-bold lh-sm">{data.title}</h1>
                             <div className="text-primary small mb-1">{data.artist}</div>
                             <div className="small">
@@ -186,27 +159,10 @@ export default function BeatmapSet() {
                                     {data.creator}
                                 </a>
                             </div>
-                            <div className="d-flex align-items-center gap-3 mt-2 small">
-                                {data.mirror?.mode_osu_count > 0 && (
-                                    <span title="osu!" className="d-flex align-items-center gap-1">
-                                        <OsuIcon />{data.mirror.mode_osu_count}
-                                    </span>
-                                )}
-                                {data.mirror?.mode_taiko_count > 0 && (
-                                    <span title="Taiko" className="d-flex align-items-center gap-1">
-                                        <TaikoIcon />{data.mirror.mode_taiko_count}
-                                    </span>
-                                )}
-                                {data.mirror?.mode_fruits_count > 0 && (
-                                    <span title="Catch" className="d-flex align-items-center gap-1">
-                                        <CatchIcon />{data.mirror.mode_fruits_count}
-                                    </span>
-                                )}
-                                {data.mirror?.mode_mania_count > 0 && (
-                                    <span title="Mania" className="d-flex align-items-center gap-1">
-                                        <ManiaIcon />{data.mirror.mode_mania_count}
-                                    </span>
-                                )}
+                            <div className="d-flex flex-wrap align-items-center gap-3 mt-2 small">
+                                <ModeCounts set={data} />
+                                <span className="d-flex align-items-center gap-1" title="Plays"><FaRegPlayCircle />{formatCount(data.play_count)}</span>
+                                <span className="d-flex align-items-center gap-1" title="Favourites"><FaHeart />{formatCount(data.favourite_count)}</span>
                             </div>
                         </div>
                     </div>
@@ -218,12 +174,12 @@ export default function BeatmapSet() {
                             </button>
                         )}
                         {data.mirror?.downloaded && (
-                            <a className="btn btn-sm btn-success d-flex align-items-center gap-2" href={`/api/download/${data.id}`}>
+                            <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`/api/download/${data.id}`}>
                                 <FaDownload /> Download {fileSizeMb} MB
                             </a>
                         )}
                         {data.mirror?.downloaded && data.video && (
-                            <a className="btn btn-sm btn-success d-flex align-items-center gap-2" href={`/api/download/${data.id}?noVideo=1`} title="Download without video">
+                            <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`/api/download/${data.id}?noVideo=1`} title="Download without video">
                                 <FaDownload /> No Video
                             </a>
                         )}
@@ -244,7 +200,7 @@ export default function BeatmapSet() {
                 <div className="row g-4">
                     <div className="col-12 col-lg-7">
                         <div className="card card-body mb-3">
-                            <div className="small fw-bold mb-2">Description</div>
+                            <p className="h5 card-title">Description</p>
                             {description ? (
                                 <div
                                     className="bbcode-content overflow-auto"
@@ -253,24 +209,24 @@ export default function BeatmapSet() {
                                     dangerouslySetInnerHTML={{ __html: description }}
                                 />
                             ) : (
-                                <p className="text-muted small mb-0">No description provided.</p>
+                                <p className="small mb-0">No description provided.</p>
                             )}
                         </div>
                         <div className="card card-body">
-                            <div className="small fw-bold mb-2">Difficulties</div>
+                            <p className="h5 card-title">Difficulties</p>
                             <div className="d-flex flex-column gap-1">
-                                {data.beatmaps.map(diff => {
-                                    let buttonClass = 'btn border d-flex align-items-center gap-2 text-start px-3 py-2';
+                                {sortedBeatmaps(data).map(diff => {
+                                    let buttonClass = 'btn btn-sm diff-option bg-body-secondary text-white d-flex align-items-center gap-2 text-start';
                                     if (selectedDiff?.id === diff.id) {
-                                        buttonClass += ' bg-body-secondary';
+                                        buttonClass = 'btn btn-sm btn-primary d-flex align-items-center gap-2 text-start';
                                     }
                                     return (
                                         <button key={diff.id} onClick={() => setSelectedDiff(diff)} className={buttonClass}>
-                                            <span className="fw-bold" style={{ color: starColor(diff.difficulty_rating) }}>
-                                                ★ {formatNumber(diff.difficulty_rating, 2)}
+                                            {modeIcon(diff.mode)}
+                                            <span className="badge flex-shrink-0" style={starStyle(diff.difficulty_rating ?? 0, '50rem')}>
+                                                {formatNumber(diff.difficulty_rating, 2)}★
                                             </span>
-                                            <span className="small flex-grow-1">{diff.version}</span>
-                                            <span className="small text-primary">{MODE_LABELS[diff.mode]}</span>
+                                            <span className="text-truncate">{diff.version}</span>
                                         </button>
                                     );
                                 })}
@@ -280,7 +236,7 @@ export default function BeatmapSet() {
 
                     <div className="col-12 col-lg-5">
                         <div className="card card-body mb-3">
-                            <div className="small fw-bold mb-2">Info</div>
+                            <p className="h5 card-title">Info</p>
                             <div className="d-flex flex-column gap-1 small">
                                 <div className="d-flex justify-content-between gap-3">
                                     <span className="text-primary">Beatmapset ID</span>
@@ -371,9 +327,13 @@ export default function BeatmapSet() {
                             <div className="card card-body">
                                 <div className="d-flex align-items-start justify-content-between gap-2 mb-3">
                                     <div>
-                                        <div className="small fw-bold mb-1 text-break">{selectedDiff.version}</div>
-                                        <div className="small text-primary">
-                                            ★ {formatNumber(selectedDiff.difficulty_rating, 2)} · {MODE_LABELS[selectedDiff.mode]} · ID {selectedDiff.id}
+                                        <p className="h5 card-title text-break">{selectedDiff.version}</p>
+                                        <div className="d-flex align-items-center gap-2 small">
+                                            {modeIcon(selectedDiff.mode)}
+                                            <span className="badge" style={starStyle(selectedDiff.difficulty_rating ?? 0, '50rem')}>
+                                                {formatNumber(selectedDiff.difficulty_rating, 2)}★
+                                            </span>
+                                            <span className="text-primary">ID {selectedDiff.id}</span>
                                         </div>
                                     </div>
                                     {data.mirror?.downloaded && (
@@ -387,36 +347,49 @@ export default function BeatmapSet() {
                                     )}
                                 </div>
 
-                                <div className="d-flex flex-wrap gap-3 mb-3 small">
-                                    <span className="d-flex align-items-center gap-1" title="Total length">
-                                        <FaClock className="text-primary" />{fmtTime(selectedDiff.total_length)}
-                                    </span>
-                                    {selectedDiff.hit_length !== selectedDiff.total_length && (
-                                        <span className="d-flex align-items-center gap-1 text-primary" title="Drain time">
-                                            <FaClock />{fmtTime(selectedDiff.hit_length)}
-                                        </span>
-                                    )}
-                                    <span className="d-flex align-items-center gap-1">
-                                        <FaMusic className="text-primary" />{selectedDiff.bpm} BPM
-                                    </span>
-                                    <span><span className="text-primary">Combo</span> {selectedDiff.max_combo}x</span>
-                                </div>
-
                                 <StatBar label="CS" value={selectedDiff.cs} />
                                 <StatBar label="AR" value={selectedDiff.ar} />
                                 <StatBar label="OD" value={selectedDiff.accuracy} />
                                 <StatBar label="HP" value={selectedDiff.drain} />
                                 <StatBar label="SR" value={selectedDiff.difficulty_rating} />
 
-                                <div className="border-top border-secondary mt-3 pt-3 d-flex flex-wrap gap-3 small">
-                                    <span><span className="text-primary">Circles</span> {selectedDiff.count_circles}</span>
-                                    <span><span className="text-primary">Sliders</span> {selectedDiff.count_sliders}</span>
-                                    <span><span className="text-primary">Spinners</span> {selectedDiff.count_spinners}</span>
-                                    <span><span className="text-primary">Playcount</span> {selectedDiff.playcount?.toLocaleString()}</span>
-                                    <span><span className="text-primary">Passcount</span> {selectedDiff.passcount?.toLocaleString()}</span>
-                                </div>
-
-                                <div className="border-top border-secondary mt-3 pt-3 d-flex flex-column gap-1 small">
+                                <div className="mt-3 d-flex flex-column gap-1 small">
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Length</span>
+                                        <span>{fmtTime(selectedDiff.total_length)}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Drain</span>
+                                        <span>{fmtTime(selectedDiff.hit_length)}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">BPM</span>
+                                        <span>{selectedDiff.bpm}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Max Combo</span>
+                                        <span>{selectedDiff.max_combo}x</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Circles</span>
+                                        <span>{selectedDiff.count_circles}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Sliders</span>
+                                        <span>{selectedDiff.count_sliders}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Spinners</span>
+                                        <span>{selectedDiff.count_spinners}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Play Count</span>
+                                        <span>{selectedDiff.playcount?.toLocaleString()}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Pass Count</span>
+                                        <span>{selectedDiff.passcount?.toLocaleString()}</span>
+                                    </div>
                                     <div className="d-flex justify-content-between gap-3">
                                         <span className="text-primary">Status</span>
                                         <span>{STATUS_LABELS[selectedDiff.status] ?? selectedDiff.status}</span>
@@ -443,7 +416,7 @@ export default function BeatmapSet() {
                                     )}
                                     <div className="mt-1">
                                         <div className="text-primary mb-1">MD5</div>
-                                        <div className="font-monospace text-break opacity-50">{selectedDiff.checksum}</div>
+                                        <div className="font-monospace text-break">{selectedDiff.checksum}</div>
                                     </div>
                                 </div>
                             </div>
