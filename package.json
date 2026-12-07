@@ -14,7 +14,6 @@
     "axios": "^1.13.1",
     "bbcode-to-html": "^1.0.2",
     "bootstrap": "^5.3.8",
-    "chart.js": "^4.5.1",
     "dayjs": "^1.11.18",
     "html-react-parser": "^5.2.11",
     "react": "^19.1.1",

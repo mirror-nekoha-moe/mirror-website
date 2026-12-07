@@ -1,12 +1,8 @@
 import nekohaImage from '../img/nekoha.webp';
 
-import { useState, useEffect, Suspense, lazy } from 'react'
+import { useState, useEffect } from 'react'
 import { FaDiscord, FaGithub } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-
-const DownloadChart = lazy(() => import('../components/DownloadChart.jsx'));
-const ApiCallChart = lazy(() => import('../components/ApiCallChart.jsx'));
-const ApiRequestChart = lazy(() => import('../components/ApiRequestChart.jsx'));
 
 function formatBytes(bytes) {
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
@@ -23,9 +19,6 @@ function Index() {
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [downloadStats, setDownloadStats] = useState([]);
-    const [apiCallStats, setApiCallStats] = useState(null);
-    const [apiRequestStats, setApiRequestStats] = useState([]);
     const [dataServed, setDataServed] = useState(null);
     const [requestsPerSecond, setRequestsPerSecond] = useState(null);
 
@@ -43,16 +36,6 @@ function Index() {
                 setError(err.message); setLoading(false);
             });
 
-        fetch('/api/download-stats?days=30')
-            .then(r => r.json())
-            .then(data => setDownloadStats(data))
-            .catch(() => {});
-
-        fetch('/api/api-request-stats?days=30')
-            .then(r => r.json())
-            .then(data => setApiRequestStats(data))
-            .catch(() => {});
-
         fetch('/api/data-served')
             .then(r => r.json())
             .then(data => setDataServed(data))
@@ -61,11 +44,6 @@ function Index() {
         fetch('/api/api-requests-per-second')
             .then(r => r.json())
             .then(data => setRequestsPerSecond(data.requests_per_second))
-            .catch(() => {});
-
-        fetch('/api/api-call-stats')
-            .then(r => r.json())
-            .then(data => setApiCallStats(data))
             .catch(() => {});
     }, []);
 
@@ -363,39 +341,6 @@ function Index() {
             </>
           )}
         </div>
-
-        {downloadStats.length > 0 && (
-          <div className="card mt-2 mb-4">
-            <div className="card-body">
-              <p className="h5 card-title">Downloads (last 30 days)</p>
-              <Suspense>
-                <DownloadChart data={downloadStats} />
-              </Suspense>
-            </div>
-          </div>
-        )}
-
-        {apiRequestStats.length > 0 && (
-          <div className="card mt-2 mb-4">
-            <div className="card-body">
-              <p className="h5 card-title">API requests (last 30 days)</p>
-              <Suspense>
-                <ApiRequestChart data={apiRequestStats} />
-              </Suspense>
-            </div>
-          </div>
-        )}
-
-        {apiCallStats && (
-          <div className="card mt-2 mb-4">
-            <div className="card-body">
-              <p className="h5 card-title">osu! API calls (last 6h)</p>
-              <Suspense>
-                <ApiCallChart data={apiCallStats} />
-              </Suspense>
-            </div>
-          </div>
-        )}
 
       </div>
     </>
