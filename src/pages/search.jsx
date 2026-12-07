@@ -133,6 +133,7 @@ export default function BeatmapsetSearch() {
     return (
         <>
             <title>Search osu! Beatmaps | Nekoha</title>
+            <meta name="robots" content="noindex, nofollow" />
             <meta name="description" content="Search and download osu! beatmapsets." />
             <link rel="canonical" href="https://mirror.nekoha.moe/search" />
             <div className="container mt-4">

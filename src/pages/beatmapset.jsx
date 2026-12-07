@@ -125,6 +125,7 @@ export default function BeatmapSet() {
     return (
         <>
             <title>{`${data.artist} - ${data.title} | Nekoha`}</title>
+            <meta name="robots" content="noindex, nofollow" />
             <meta name="description" content={`Download ${data.artist} - ${data.title} mapped by ${data.creator}`} />
             <link rel="canonical" href={`https://mirror.nekoha.moe/beatmapset/${data.id}`} />
 
