@@ -2,10 +2,8 @@
 
 if [ "$1" = "prod" ]; then
     TARGET=/var/www/mirror.nekoha/
-elif [ "$1" = "staging" ]; then
-    TARGET=/var/www/staging.mirror.nekoha/
 else
-    echo "Usage: ./deploy.sh prod|staging"
+    echo "Usage: ./deploy.sh prod"
     exit 1
 fi
 
