@@ -11,7 +11,7 @@ import ScrollToTop from './components/ScrollToTop.jsx'
 // Pages
 import Index from './pages/index.jsx'
 import Search from './pages/search.jsx'
-// import Monitor from './pages/monitor.jsx'
+import Monitor from './pages/monitor.jsx'
 import Error from './pages/error.jsx'
 import BeatmapSet from './pages/beatmapset.jsx';
 import Archives from './pages/archives.jsx';
@@ -33,7 +33,7 @@ createRoot(document.getElementById('root')).render(
                 <Routes>
                     <Route path="/" element={<Index />} />
                     <Route path="/search" element={<Search />} />
-                    {/* <Route path="/monitor" element={<Monitor />} /> */}
+                    <Route path="/monitor" element={<Monitor />} />
                     <Route path="/beatmapset/:id" element={<BeatmapSet />} />
                     <Route path="/archives" element={<Archives />} />
                     <Route path="/archives/monthly" element={<MonthlyArchives />} />

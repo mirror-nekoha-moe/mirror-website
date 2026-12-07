@@ -42,6 +42,9 @@ const Navbar = () => {
                                 </ul>
                             </li>
                             <li class="nav-item">
+                                <a href="/monitor" class="nav-link" onClick={(e) => handleLinkClick(e, "/monitor")}>Monitor</a>
+                            </li>
+                            <li class="nav-item">
                                 <a href="https://db.mirror.nekoha.moe/#/base/2ef0a92c-12b4-46a3-b0b2-a9ef7da376f3" class="nav-link">Database</a>
                             </li>
                         </ul>
