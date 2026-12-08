@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { FaThLarge, FaList } from 'react-icons/fa';
 import BeatmapsetCard from '../components/BeatmapsetCard';
 import BeatmapsetListRow from '../components/BeatmapsetListRow';
@@ -9,7 +9,9 @@ import { usePreview } from '../components/previewContext';
 import { useQueue } from '../components/queueContext';
 
 export default function BeatmapsetSearch() {
-    const [query, setQuery]      = useState('');
+    const [searchParams] = useSearchParams();
+    const initialQuery = searchParams.get('q') ?? '';
+    const [query, setQuery]      = useState(initialQuery);
     const [filters, setFilters]  = useState(emptyFilters());
     const [view, setView]        = useState('cards');
     const [results, setResults]  = useState([]);
@@ -77,7 +79,7 @@ export default function BeatmapsetSearch() {
     }, []);
 
     // Initial load
-    useEffect(() => { fetchPage(1, '', emptyFilters(), true); }, []);
+    useEffect(() => { fetchPage(1, initialQuery, emptyFilters(), true); }, []);
 
     // IntersectionObserver for infinite scroll
     useEffect(() => {

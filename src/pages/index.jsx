@@ -2,7 +2,7 @@ import nekohaImage from '../img/nekoha.webp';
 
 import { useState, useEffect } from 'react'
 import { FaDiscord, FaGithub } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function formatBytes(bytes) {
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
@@ -16,6 +16,8 @@ function formatBytes(bytes) {
 }
 
 function Index() {
+    const navigate = useNavigate();
+    const [query, setQuery] = useState('');
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -47,23 +49,38 @@ function Index() {
             .catch(() => {});
     }, []);
 
+    const handleSearch = (e) => {
+        e.preventDefault();
+        navigate(`/search?q=${encodeURIComponent(query)}`);
+    };
+
   return (
     <>
       <title>osu! Beatmap Mirror | Nekoha</title>
       <meta name="description" content="Download osu! beatmaps through a fast mirror. Browse ranked, loved, pending and graveyard maps with no ratelimit." />
       <link rel="canonical" href="https://mirror.nekoha.moe/" />
       <div class="container py-4 px-3 mx-auto">
-        <div className="row mb-4 px-5 d-flex justify-content-center">
-          <div className="mb-4 mb-lg-0 col-5 col-lg-2 align-self-center">
+        <div className="row mb-4 px-lg-5 d-flex justify-content-center">
+          <div className="mb-4 mb-lg-0 col-5 col-md-3 col-lg-2 align-self-center">
             <img src={nekohaImage} className="img-fluid" alt="nekoha" />
           </div>
-          <div className="col-12 col-lg-6 align-self-center text-center text-lg-start">
+          <div className="col-12 col-md-9 col-lg-6 align-self-center text-center text-lg-start">
             <h1 class="h3">osu! Beatmap Mirror</h1>
             <h2 class="h5">Nekoha</h2>
             <p>
                 Nekoha is an osu! beatmap mirror that stores all osu! Beatmaps, though not all yet, but it's growing.
                 Download Beatmaps or fetch their data with <span class="text-primary">no ratelimit</span>.
             </p>            
+            <form className="input-group" onSubmit={handleSearch}>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Search by title, artist, creator or stars>5 ar>9..."
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+              />
+              <button className="btn btn-primary" type="submit">Search</button>
+            </form>
           </div>
         </div>
         <div class="text-center mb-4">
