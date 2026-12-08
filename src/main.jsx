@@ -18,6 +18,7 @@ import BeatmapSet from './pages/beatmapset.jsx';
 import Archives from './pages/archives.jsx';
 import MonthlyArchives from './pages/monthlyArchives.jsx';
 import YearlyArchives from './pages/yearlyArchives.jsx';
+import Info from './pages/info.jsx';
 
 // Bootstrap
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
@@ -40,6 +41,7 @@ createRoot(document.getElementById('root')).render(
                     <Route path="/archives" element={<Archives />} />
                     <Route path="/archives/monthly" element={<MonthlyArchives />} />
                     <Route path="/archives/yearly" element={<YearlyArchives />} />
+                    <Route path="/info" element={<Info />} />
                     <Route path="*" element={<Error />} />
                 </Routes>
                 <Footer />

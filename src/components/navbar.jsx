@@ -44,10 +44,12 @@ const Navbar = () => {
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a href="/monitor" class="nav-link" onClick={(e) => handleLinkClick(e, "/monitor")}>Monitor</a>
+                                <a href="/info" class="nav-link" onClick={(e) => handleLinkClick(e, "/info")}>Info</a>
                             </li>
-                            <li class="nav-item">
-                                <a href="https://db.mirror.nekoha.moe/#/base/2ef0a92c-12b4-46a3-b0b2-a9ef7da376f3" class="nav-link">Database</a>
+                            <li class="nav-item ms-md-auto">
+                                <button type="button" class="nav-link d-flex align-items-center gap-2" data-bs-toggle="offcanvas" data-bs-target="#download-queue">
+                                    Queue <span class="badge bg-primary text-black">{queue.count}</span>
+                                </button>
                             </li>
                         </ul>
                     </div>

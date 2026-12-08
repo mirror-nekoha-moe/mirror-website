@@ -2,13 +2,6 @@ import { useState, useRef } from 'react';
 import { FaStepBackward, FaStepForward, FaPlay, FaPause, FaVolumeUp, FaRedo, FaTimes } from 'react-icons/fa';
 import { PreviewContext } from './previewContext';
 
-const toHttps = (url) => {
-    if (url.startsWith('//')) {
-        return `https:${url}`;
-    }
-    return url;
-};
-
 const formatTime = (seconds) => {
     const total = Math.floor(seconds);
     const minutes = Math.floor(total / 60);
@@ -27,10 +20,10 @@ export default function PreviewProvider({ children }) {
     const [repeat, setRepeat] = useState(false);
 
     const play = (next) => {
-        if (!next?.preview_url) {
+        if (!next?.mirror?.downloaded) {
             return;
         }
-        audioRef.current.src = toHttps(next.preview_url);
+        audioRef.current.src = `/api/media/${next.id}/preview`;
         audioRef.current.volume = volume;
         audioRef.current.play().catch(() => {});
         setSet(next);

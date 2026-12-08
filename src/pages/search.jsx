@@ -147,7 +147,7 @@ export default function BeatmapsetSearch() {
                                 <input
                                     type="text"
                                     className="form-control"
-                                    placeholder="Search by title, artist, creator, tags..."
+                                    placeholder="Search by title, artist, creator, tags or stars>5 ar>9..."
                                     value={query}
                                     onChange={e => setQuery(e.target.value)}
                                 />
