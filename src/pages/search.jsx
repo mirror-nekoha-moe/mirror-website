@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { FaThLarge, FaList } from 'react-icons/fa';
 import BeatmapsetCard from '../components/BeatmapsetCard';
 import BeatmapsetListRow from '../components/BeatmapsetListRow';
 import SearchFilters from '../components/SearchFilters';
 import { BOOL_FILTERS, emptyFilters } from '../components/beatmapsetHelpers';
 import { usePreview } from '../components/previewContext';
+import { useQueue } from '../components/queueContext';
 
 export default function BeatmapsetSearch() {
     const [query, setQuery]      = useState('');
@@ -15,6 +17,7 @@ export default function BeatmapsetSearch() {
     const [loading, setLoading]  = useState(false);
     const [error, setError]      = useState('');
     const preview = usePreview();
+    const queue = useQueue();
 
     // Refs to always have latest query/filters inside the IntersectionObserver callback
     const queryRef   = useRef(query);
@@ -55,7 +58,7 @@ export default function BeatmapsetSearch() {
             const qs = new URLSearchParams(
                 Object.entries(params).filter(([, v]) => v !== undefined && v !== '')
             ).toString();
-            const res = await fetch(`/api/search?${qs}`);
+            const res = await fetch(`/api/beatmapsets/search?${qs}`);
             if (!res.ok) throw new Error(`Request failed: ${res.status}`);
             const data = await res.json();
             // Discard if a newer search was started while this was in-flight
@@ -156,6 +159,12 @@ export default function BeatmapsetSearch() {
                                 >
                                     {viewIcon}
                                 </button>
+                                <button type="button" className="btn btn-primary" title="Add all loaded results to the download queue" onClick={() => queue.addAll(results)}>
+                                    Queue all
+                                </button>
+                            </div>
+                            <div className="small mt-1">
+                                Filters like <span className="text-primary">stars&gt;5 ar&gt;9 length&lt;120</span> work in the search bar, see the <Link to="/info">search syntax</Link>.
                             </div>
                         </form>
                         <SearchFilters filters={filters} onChange={updateFilters} />

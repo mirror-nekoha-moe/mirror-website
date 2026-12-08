@@ -1,9 +1,12 @@
 import { FaDownload } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import ModeCounts from './ModeCounts';
-import { formatSize, statusLabel, previewIcon } from './beatmapsetHelpers';
+import { formatSize, statusLabel, previewIcon, queueIcon } from './beatmapsetHelpers';
+import { useQueue } from './queueContext';
 
 export default function BeatmapsetListRow({ set, playing, onPreview }) {
+    const queue = useQueue();
+
     return (
         <div className="search-list-row d-flex align-items-center gap-2 gap-sm-3 px-2 py-1">
             <button className="search-list-thumb btn p-0 border-0 flex-shrink-0 d-flex align-items-center justify-content-center text-white"
@@ -29,12 +32,17 @@ export default function BeatmapsetListRow({ set, playing, onPreview }) {
             {set.mirror?.downloaded && (
                 <a className="btn btn-sm btn-success py-0 d-flex align-items-center justify-content-center gap-1 flex-shrink-0"
                     style={{ minWidth: 95 }}
-                    href={`/api/download/${set.id}`}
+                    href={`/api/beatmapsets/${set.id}/download`}
                     title="Download"
                 >
                     <FaDownload size={11} />
                     <span className="small">{formatSize(set.mirror?.file_size)} MB</span>
                 </a>
+            )}
+            {set.mirror?.downloaded && (
+                <button className="btn btn-sm btn-primary py-0 px-2 flex-shrink-0 d-flex align-items-center" title="Add to download queue" onClick={() => queue.add(set)}>
+                    {queueIcon(queue.isQueued(set), 11)}
+                </button>
             )}
             {!set.mirror?.downloaded && (
                 <span className="badge bg-danger flex-shrink-0 text-center" style={{ minWidth: 95 }} title="Not downloaded by the mirror yet">Not downloaded</span>

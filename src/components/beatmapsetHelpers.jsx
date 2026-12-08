@@ -1,4 +1,4 @@
-import { FaPlay, FaPause } from 'react-icons/fa';
+import { FaPlay, FaPause, FaPlus, FaCheck } from 'react-icons/fa';
 import { OsuIcon, TaikoIcon, CatchIcon, ManiaIcon } from './modeIcons';
 
 export const STATUS_LABELS = { ranked: 'Ranked', approved: 'Approved', qualified: 'Qualified', loved: 'Loved', pending: 'Pending', wip: 'WIP', graveyard: 'Graveyard' };
@@ -117,6 +117,13 @@ export const isLazerOnly = (set) => {
         }
     }
     return false;
+};
+
+export const queueIcon = (queued, size) => {
+    if (queued) {
+        return <FaCheck size={size} />;
+    }
+    return <FaPlus size={size} />;
 };
 
 export const previewIcon = (playing, size) => {

@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from './components/navbar.jsx'
 import Footer from './components/footer.jsx'
 import PreviewProvider from './components/PreviewProvider.jsx'
+import QueueProvider from './components/QueueProvider.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 
 // Pages
@@ -29,6 +30,7 @@ createRoot(document.getElementById('root')).render(
         <BrowserRouter>
             <ScrollToTop />
             <PreviewProvider>
+            <QueueProvider>
                 <Navbar />
                 <Routes>
                     <Route path="/" element={<Index />} />
@@ -41,6 +43,7 @@ createRoot(document.getElementById('root')).render(
                     <Route path="*" element={<Error />} />
                 </Routes>
                 <Footer />
+            </QueueProvider>
             </PreviewProvider>
         </BrowserRouter>
     </StrictMode>,

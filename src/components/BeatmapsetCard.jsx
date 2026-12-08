@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { FaDownload, FaHeart, FaRegPlayCircle, FaVideoSlash, FaRegCalendar } from 'react-icons/fa';
 import StarBadges from './StarBadges';
 import ModeCounts from './ModeCounts';
-import { formatSize, formatCount, statusLabel, cardDate, starStyle, modeIcon, sortedBeatmaps, isLazerOnly, previewIcon } from './beatmapsetHelpers';
+import { formatSize, formatCount, statusLabel, cardDate, starStyle, modeIcon, sortedBeatmaps, isLazerOnly, previewIcon, queueIcon } from './beatmapsetHelpers';
+import { useQueue } from './queueContext';
 
 export default function BeatmapsetCard({ set, playing, onPreview }) {
+    const queue = useQueue();
     let wrapClass = 'beatmapset-card-wrap position-relative h-100';
     let title = set.title;
     if (!set.user_id) {
@@ -35,7 +37,7 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
                 <div className="beatmapset-card-bg flex-shrink-0 d-flex"
                     style={{ width: 100, minHeight: 100, backgroundImage: `url('https://assets.ppy.sh/beatmaps/${set.id}/covers/list@2x.jpg')` }}
                 >
-                    {set.preview_url && (
+                    {set.mirror?.downloaded && (
                         <button className="card-thumb-play w-100 border-0 d-flex align-items-center justify-content-center text-white position-relative"
                             style={{ zIndex: 2 }}
                             title={previewTitle}
@@ -88,15 +90,20 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
 
                     <div className="d-flex flex-wrap gap-1 mt-auto pt-1 position-relative" style={{ zIndex: 2 }}>
                         {set.mirror?.downloaded && (
-                            <a className="btn btn-sm btn-primary py-0 px-2 d-flex align-items-center gap-1" href={`/api/download/${set.id}`}>
+                            <a className="btn btn-sm btn-primary py-0 px-2 d-flex align-items-center gap-1" href={`/api/beatmapsets/${set.id}/download`}>
                                 <FaDownload size={11} />
                                 <span>{formatSize(set.mirror?.file_size)} MB</span>
                             </a>
                         )}
                         {set.mirror?.downloaded && set.video && (
-                            <a className="btn btn-sm btn-primary py-0 px-2 d-flex align-items-center" href={`/api/download/${set.id}?noVideo=1`} title="Download without video">
+                            <a className="btn btn-sm btn-primary py-0 px-2 d-flex align-items-center" href={`/api/beatmapsets/${set.id}/download?noVideo=1`} title="Download without video">
                                 <FaVideoSlash size={12} />
                             </a>
+                        )}
+                        {set.mirror?.downloaded && (
+                            <button className="btn btn-sm btn-primary py-0 px-2 d-flex align-items-center" title="Add to download queue" onClick={() => queue.add(set)}>
+                                {queueIcon(queue.isQueued(set), 11)}
+                            </button>
                         )}
                         {!set.mirror?.downloaded && (
                             <span className="badge bg-danger d-flex align-items-center">Not downloaded by the mirror yet</span>

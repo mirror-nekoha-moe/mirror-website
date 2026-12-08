@@ -1,7 +1,9 @@
 import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useQueue } from './queueContext';
 
 const Navbar = () => {
     const navigate = useNavigate();
+    const queue = useQueue();
 
     const handleLinkClick = (e, url) => {
         e.preventDefault();

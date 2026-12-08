@@ -4,7 +4,8 @@ import axios from 'axios';
 import { FaDownload, FaPlay, FaPause, FaHeart, FaRegPlayCircle } from 'react-icons/fa';
 import { usePreview } from '../components/previewContext';
 import ModeCounts from '../components/ModeCounts';
-import { STATUS_LABELS, statusLabel, formatCount, starStyle, modeIcon, sortedBeatmaps, isLazerOnly } from '../components/beatmapsetHelpers';
+import { useQueue } from '../components/queueContext';
+import { STATUS_LABELS, statusLabel, formatCount, starStyle, modeIcon, sortedBeatmaps, isLazerOnly, queueIcon } from '../components/beatmapsetHelpers';
 
 function formatNumber(value, digits) {
     if (value === null || value === undefined) {
@@ -72,6 +73,7 @@ export default function BeatmapSet() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const preview = usePreview();
+    const queue = useQueue();
 
     useEffect(() => {
         const fetchBeatmapset = async () => {
@@ -83,7 +85,7 @@ export default function BeatmapSet() {
                     setError('Invalid beatmapset ID');
                     return;
                 }
-                const res = await axios.get(`/api/beatmapset/${beatmapsetId}`);
+                const res = await axios.get(`/api/beatmapsets/${beatmapsetId}`);
                 res.data.beatmaps.sort((a, b) => b.difficulty_rating - a.difficulty_rating);
                 setData(res.data);
                 setSelectedDiff(res.data.beatmaps[0]);
@@ -168,21 +170,26 @@ export default function BeatmapSet() {
                         </div>
                     </div>
                     <div className="d-flex flex-wrap align-items-center gap-2 mt-3">
-                        {data.preview_url && (
+                        {data.mirror?.downloaded && (
                             <button className="btn btn-sm btn-primary d-flex align-items-center gap-2" onClick={() => preview.toggle(data, [data])}>
                                 {previewIcon}
                                 <span>{previewText}</span>
                             </button>
                         )}
                         {data.mirror?.downloaded && (
-                            <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`/api/download/${data.id}`}>
+                            <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`/api/beatmapsets/${data.id}/download`}>
                                 <FaDownload /> Download {fileSizeMb} MB
                             </a>
                         )}
                         {data.mirror?.downloaded && data.video && (
-                            <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`/api/download/${data.id}?noVideo=1`} title="Download without video">
+                            <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`/api/beatmapsets/${data.id}/download?noVideo=1`} title="Download without video">
                                 <FaDownload /> No Video
                             </a>
+                        )}
+                        {data.mirror?.downloaded && (
+                            <button className="btn btn-sm btn-primary d-flex align-items-center gap-2" onClick={() => queue.add(data)}>
+                                {queueIcon(queue.isQueued(data), 11)} Queue
+                            </button>
                         )}
                         {!data.mirror?.downloaded && (
                             <span className="badge bg-danger">Not downloaded by the mirror yet</span>
