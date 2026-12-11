@@ -51,8 +51,14 @@ const ENDPOINTS = [
     { path: '/api/beatmaps/{id}', text: 'Beatmap metadata like osu! api v2' },
     { path: '/api/beatmaps/lookup?checksum=', text: 'Beatmap metadata by .osu checksum' },
     { path: '/api/osu/{id}', text: '.osu file of a beatmap' },
-    { path: '/api/media/{id}/background', text: 'Full background image' },
+    { path: '/api/osz/{id}/content', text: 'List of files inside the .osz' },
     { path: '/api/media/{id}/preview', text: '10 second audio preview' },
+    { path: '/api/archive', text: 'List of monthly archives' },
+    { path: '/api/archive/yearly', text: 'List of yearly archives' },
+    { path: '/api/archive/{year}/{mode}/torrent', text: 'Torrent file of a yearly archive' },
+    { path: 'wss://mirror.nekoha.moe/api/event', text: 'Live osu! events (WebSocket)' },
+    { path: 'wss://mirror.nekoha.moe/api/event/beatmapset', text: 'Live beatmapset updates (WebSocket)' },
+    { path: 'wss://mirror.nekoha.moe/api/scores?mode=', text: 'Live passed scores, mode is optional (WebSocket)' },
 ];
 
 function Info() {
