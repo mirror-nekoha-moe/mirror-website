@@ -48,8 +48,13 @@ export default function QueueProvider({ children }) {
     }
 
     return (
-        <QueueContext.Provider value={{ add, addAll, isQueued, count: sets.length }}>
+        <QueueContext.Provider value={{ add, addAll, isQueued }}>
             {children}
+            {sets.length > 0 && (
+                <button type="button" className="btn btn-primary position-fixed top-50 end-0 translate-middle-y z-3 rounded-end-0" data-bs-toggle="offcanvas" data-bs-target="#download-queue">
+                    Queue ({sets.length})
+                </button>
+            )}
             <div className="offcanvas offcanvas-end" tabIndex="-1" id="download-queue">
                 <div className="offcanvas-header">
                     <div className="h5 mb-0">Download Queue</div>

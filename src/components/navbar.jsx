@@ -1,9 +1,14 @@
 import { NavLink, Link, useNavigate } from "react-router-dom";
-import { useQueue } from './queueContext';
+import { useUser } from './userContext';
 
 const Navbar = () => {
     const navigate = useNavigate();
-    const queue = useQueue();
+    const { user, loading } = useUser();
+
+    let accountLabel = 'Login';
+    if (user) {
+        accountLabel = user.username;
+    }
 
     const handleLinkClick = (e, url) => {
         e.preventDefault();
@@ -47,9 +52,9 @@ const Navbar = () => {
                                 <a href="/info" class="nav-link" onClick={(e) => handleLinkClick(e, "/info")}>Info</a>
                             </li>
                             <li class="nav-item ms-md-auto">
-                                <button type="button" class="nav-link d-flex align-items-center gap-2" data-bs-toggle="offcanvas" data-bs-target="#download-queue">
-                                    Queue <span class="badge bg-primary text-black">{queue.count}</span>
-                                </button>
+                                {!loading && (
+                                    <a href="/account" class="nav-link" onClick={(e) => handleLinkClick(e, "/account")}>{accountLabel}</a>
+                                )}
                             </li>
                         </ul>
                     </div>

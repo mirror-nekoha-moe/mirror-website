@@ -7,6 +7,7 @@ import Navbar from './components/navbar.jsx'
 import Footer from './components/footer.jsx'
 import PreviewProvider from './components/PreviewProvider.jsx'
 import QueueProvider from './components/QueueProvider.jsx'
+import UserProvider from './components/UserProvider.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 
 // Pages
@@ -19,6 +20,7 @@ import Archives from './pages/archives.jsx';
 import MonthlyArchives from './pages/monthlyArchives.jsx';
 import YearlyArchives from './pages/yearlyArchives.jsx';
 import Info from './pages/info.jsx';
+import Account from './pages/account.jsx';
 
 // Bootstrap
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
@@ -30,6 +32,7 @@ createRoot(document.getElementById('root')).render(
     <StrictMode>
         <BrowserRouter>
             <ScrollToTop />
+            <UserProvider>
             <PreviewProvider>
             <QueueProvider>
                 <Navbar />
@@ -42,11 +45,13 @@ createRoot(document.getElementById('root')).render(
                     <Route path="/archives/monthly" element={<MonthlyArchives />} />
                     <Route path="/archives/yearly" element={<YearlyArchives />} />
                     <Route path="/info" element={<Info />} />
+                    <Route path="/account" element={<Account />} />
                     <Route path="*" element={<Error />} />
                 </Routes>
                 <Footer />
             </QueueProvider>
             </PreviewProvider>
+            </UserProvider>
         </BrowserRouter>
     </StrictMode>,
 )
