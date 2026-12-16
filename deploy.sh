@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 
+if [ "$EUID" -ne 0 ]; then
+    echo "Run as root: sudo ./deploy.sh prod"
+    exit 1
+fi
+
 if [ "$1" = "prod" ]; then
-    TARGET=/var/www/mirror.nekoha/
+    TARGET=/var/www/mirror.nekoha.moe/
 else
     echo "Usage: ./deploy.sh prod"
     exit 1
@@ -12,6 +17,8 @@ npm run build || { echo "Build failed"; exit 1; }
 
 # Generate sitemap in dist/
 node gen-sitemap.js || { echo "Sitemap generation failed"; exit 1; }
+
+sudo mkdir -p $TARGET
 
 # Copy files to target directory
 sudo cp -r dist/* $TARGET || { echo "Failed to copy files"; exit 1; }
