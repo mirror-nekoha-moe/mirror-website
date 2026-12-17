@@ -1,13 +1,15 @@
 import dayjs from 'dayjs';
 import { Link } from 'react-router-dom';
-import { FaDownload, FaHeart, FaRegPlayCircle, FaVideoSlash, FaRegCalendar } from 'react-icons/fa';
+import { FaDownload, FaHeart, FaRegPlayCircle, FaVideoSlash, FaRegCalendar, FaMusic } from 'react-icons/fa';
 import StarBadges from './StarBadges';
 import ModeCounts from './ModeCounts';
 import { formatSize, formatCount, statusLabel, cardDate, starStyle, modeIcon, sortedBeatmaps, isLazerOnly, previewIcon, queueIcon } from './beatmapsetHelpers';
 import { useQueue } from './queueContext';
+import { useUser } from './userContext';
 
 export default function BeatmapsetCard({ set, playing, onPreview }) {
     const queue = useQueue();
+    const { user } = useUser();
     let wrapClass = 'beatmapset-card-wrap position-relative h-100';
     let title = set.title;
     if (!set.user_id) {
@@ -98,6 +100,11 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
                         {set.mirror?.downloaded && set.video && (
                             <a className="btn btn-sm btn-primary py-0 px-2 d-flex align-items-center" href={`/api/beatmapsets/${set.id}/download?noVideo=1`} title="Download without video">
                                 <FaVideoSlash size={12} />
+                            </a>
+                        )}
+                        {set.mirror?.downloaded && user && (
+                            <a className="btn btn-sm btn-primary py-0 px-2 d-flex align-items-center" href={`/api/media/${set.id}/audio`} title="Download the full song">
+                                <FaMusic size={11} />
                             </a>
                         )}
                         {set.mirror?.downloaded && (

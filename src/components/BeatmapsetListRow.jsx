@@ -1,11 +1,13 @@
-import { FaDownload } from 'react-icons/fa';
+import { FaDownload, FaMusic } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import ModeCounts from './ModeCounts';
 import { formatSize, statusLabel, previewIcon, queueIcon } from './beatmapsetHelpers';
 import { useQueue } from './queueContext';
+import { useUser } from './userContext';
 
 export default function BeatmapsetListRow({ set, playing, onPreview }) {
     const queue = useQueue();
+    const { user } = useUser();
 
     return (
         <div className="search-list-row d-flex align-items-center gap-2 gap-sm-3 pe-2 pe-sm-3 rounded-3 bg-body-tertiary overflow-hidden">
@@ -38,6 +40,11 @@ export default function BeatmapsetListRow({ set, playing, onPreview }) {
                     >
                         <FaDownload size={11} />
                         <span className="small">{formatSize(set.mirror?.file_size)} MB</span>
+                    </a>
+                )}
+                {set.mirror?.downloaded && user && (
+                    <a className="btn btn-sm btn-primary py-0 px-2 flex-shrink-0 d-none d-sm-flex align-items-center" href={`/api/media/${set.id}/audio`} title="Download the full song">
+                        <FaMusic size={11} />
                     </a>
                 )}
                 {set.mirror?.downloaded && (
