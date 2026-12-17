@@ -5,6 +5,7 @@ import { FaDownload, FaPlay, FaPause, FaHeart, FaRegPlayCircle } from 'react-ico
 import { usePreview } from '../components/previewContext';
 import ModeCounts from '../components/ModeCounts';
 import { useQueue } from '../components/queueContext';
+import { useUser } from '../components/userContext';
 import { STATUS_LABELS, statusLabel, formatCount, starStyle, modeIcon, sortedBeatmaps, isLazerOnly, queueIcon } from '../components/beatmapsetHelpers';
 
 function formatNumber(value, digits) {
@@ -85,6 +86,7 @@ export default function BeatmapSet() {
     const [error, setError] = useState('');
     const preview = usePreview();
     const queue = useQueue();
+    const { user } = useUser();
 
     useEffect(() => {
         const fetchBeatmapset = async () => {
@@ -196,6 +198,11 @@ export default function BeatmapSet() {
                         {data.mirror?.downloaded && data.video && (
                             <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`/api/beatmapsets/${data.id}/download?noVideo=1`} title="Download without video">
                                 <FaDownload /> No Video
+                            </a>
+                        )}
+                        {data.mirror?.downloaded && user && (
+                            <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`/api/media/${data.id}/audio`} title="Download the full song">
+                                <FaDownload /> Song
                             </a>
                         )}
                         {data.mirror?.downloaded && (
