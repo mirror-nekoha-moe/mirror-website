@@ -51,7 +51,8 @@ a {
 
 .player-range {
     &::-webkit-slider-runnable-track {
-        background: linear-gradient(to right, $primary var(--progress), var(--bs-secondary-bg) var(--progress));
+        $fill: calc(0.5rem + (100% - 1rem) * var(--progress));
+        background: linear-gradient(to right, $primary $fill, var(--bs-secondary-bg) $fill);
     }
 
     &::-moz-range-progress {

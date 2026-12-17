@@ -81,7 +81,7 @@ export default function PreviewProvider({ children }) {
 
     let progress = 0;
     if (duration > 0) {
-        progress = time / duration * 100;
+        progress = time / duration;
     }
 
     const repeatButton = (
@@ -98,7 +98,7 @@ export default function PreviewProvider({ children }) {
                 value={volume}
                 onChange={e => changeVolume(e.target.value)}
                 class="form-range player-range"
-                style={{ '--progress': `${volume * 100}%` }}
+                style={{ '--progress': volume }}
                 title={`Volume: ${Math.round(volume * 100)}%`}
             />
         </>
@@ -134,7 +134,7 @@ export default function PreviewProvider({ children }) {
                                     value={time}
                                     onChange={e => seek(e.target.value)}
                                     class="form-range player-range"
-                                    style={{ '--progress': `${progress}%` }}
+                                    style={{ '--progress': progress }}
                                     title="Seek"
                                 />
                                 <span>{formatTime(duration)}</span>
