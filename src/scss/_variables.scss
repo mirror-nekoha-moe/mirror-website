@@ -15,10 +15,18 @@ $border-color-dark: #2c2c3c;
 // Cards
 $card-bg: var(--bs-tertiary-bg);
 $card-border-width: 0px;
-$card-border-radius: 10px;
+$card-border-radius: 8px;
+
+$border-radius: 8px;
+$border-radius-sm: 4px;
+$border-radius-lg: 8px;
+$btn-font-weight: 600;
+$headings-font-weight: 700;
 
 $dropdown-bg: var(--bs-secondary-bg);
+$dropdown-link-active-color: black;
 
+$navbar-height: 60px;
 $navbar-light-color: var(--bs-body-color);
 $navbar-light-hover-color: $primary;
 $navbar-light-active-color: $primary;
