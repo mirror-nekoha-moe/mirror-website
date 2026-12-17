@@ -3,24 +3,22 @@ import nekohaImage from '../img/nekoha.webp';
 import { useState, useEffect } from 'react'
 import { FaDiscord, FaGithub } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router-dom';
+import BeatmapsetCard from '../components/BeatmapsetCard';
+import CoverWall from '../components/CoverWall';
+import StatusTable from '../components/StatusTable';
+import { formatBytes, formatCount } from '../components/beatmapsetHelpers';
+import { usePreview } from '../components/previewContext';
 
-function formatBytes(bytes) {
-    const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
-    let value = bytes;
-    let unit = 0;
-    while (value >= 1024 && unit < units.length - 1) {
-        value = value / 1024;
-        unit++;
-    }
-    return `${value.toFixed(2)} ${units[unit]}`;
-}
+const LATEST_COUNT = 6;
+const WALL_COUNT = 32;
 
 function Index() {
     const navigate = useNavigate();
+    const preview = usePreview();
     const [query, setQuery] = useState('');
     const [stats, setStats] = useState(null);
-    const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [latest, setLatest] = useState([]);
     const [dataServed, setDataServed] = useState(null);
     const [requestsPerSecond, setRequestsPerSecond] = useState(null);
 
@@ -31,12 +29,13 @@ function Index() {
                     throw new Error('Failed to fetch stats');
                 return response.json();
             })
-            .then(data => {
-                setStats(data); setLoading(false);
-            })
-            .catch(err => {
-                setError(err.message); setLoading(false);
-            });
+            .then(data => setStats(data))
+            .catch(err => setError(err.message));
+
+        fetch('/api/beatmapsets/search?status=ranked&sort=ranked&order=desc')
+            .then(r => r.json())
+            .then(data => setLatest(data.beatmapsets))
+            .catch(() => {});
 
         fetch('/api/data-served')
             .then(r => r.json())
@@ -54,313 +53,107 @@ function Index() {
         navigate(`/search?q=${encodeURIComponent(query)}`);
     };
 
-  return (
-    <>
-      <title>osu! Beatmap Mirror | Nekoha</title>
-      <meta name="description" content="Download osu! beatmaps through a fast mirror. Browse ranked, loved, pending and graveyard maps with no ratelimit." />
-      <link rel="canonical" href="https://mirror.nekoha.moe/" />
-      <div class="container py-4 px-3 mx-auto">
-        <div className="row mb-4 px-lg-5 d-flex justify-content-center">
-          <div className="mb-4 mb-lg-0 col-5 col-md-3 col-lg-2 align-self-center">
-            <img src={nekohaImage} className="img-fluid" alt="nekoha" />
-          </div>
-          <div className="col-12 col-md-9 col-lg-6 align-self-center text-center text-lg-start">
-            <h1 class="h3">osu! Beatmap Mirror</h1>
-            <h2 class="h5">Nekoha</h2>
-            <p>
-                Nekoha is an osu! beatmap mirror that stores all osu! Beatmaps, though not all yet, but it's growing.
-                Download Beatmaps or fetch their data with <span class="text-primary">no ratelimit</span>.
-            </p>            
-            <form className="input-group" onSubmit={handleSearch}>
-              <input
-                type="text"
-                className="form-control"
-                placeholder="Search by title, artist, creator or stars>5 ar>9..."
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-              />
-              <button className="btn btn-primary" type="submit">Search</button>
-            </form>
-          </div>
-        </div>
-        <div class="text-center mb-4">
-          <div class="row g-2 justify-content-center">
-            <div class="col-12 col-md-auto">
-              <Link class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2" to="/search">
-                Browse Beatmaps
-              </Link>
-            </div>
-            <div class="col-12 col-md-auto">
-                <a class="btn btn-info w-100 d-flex align-items-center justify-content-center gap-2" href="https://discord.gg/QNCmZBqwBQ" target="_blank" rel="noopener noreferrer">
-                  <FaDiscord color="#fff" />
-                  <span class="text-white">Join Discord</span>
-                </a>
-            </div>
-            <div class="col-12 col-md-auto">
-              <a class="btn btn-success w-100 d-flex align-items-center justify-content-center gap-2" href="https://github.com/mirror-nekoha-moe/mirror-server/blob/master/README.MD" target="_blank" rel="noopener noreferrer">
-                <FaGithub />
-                <span>API Documentation</span>
-              </a>
-            </div>
-          </div>
-        </div>
+    const coverIds = [];
+    for (const set of latest.slice(0, WALL_COUNT)) {
+        if (!set.nsfw) {
+            coverIds.push(set.id);
+        }
+    }
 
-        <div className="row g-3 py-4">
-          {loading ? (
-            <div className="text-center">
-              <div className="spinner-border text-primary" role="status">
-                <span className="visually-hidden">Loading...</span>
-              </div>
-            </div>
-          ) : error ? (
-            <div className="alert bg-danger" role="alert">
-              {error}
-            </div>
-          ) : stats && (
-            <>
-              <div className="col-md-6 col-lg-4">
-                <div className="card h-100">
-                  <div className="card-body">
-                    <p className="h5 card-title">Total Beatmaps</p>
-                    <div className="d-flex justify-content-between align-items-center">
-                      <div>
-                        <p className="h3 mb-0 text-primary">{stats.beatmap_count?.toLocaleString() || 0}</p>
-                        <small className="text-muted">Individual difficulties</small>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+    const numbers = [];
+    if (stats) {
+        numbers.push(['Beatmapsets', formatCount(Number(stats.beatmapset_count))]);
+        numbers.push(['Beatmaps', formatCount(Number(stats.beatmap_count))]);
+        numbers.push(['Missing', formatCount(Number(stats.missing_beatmapsets))]);
+        numbers.push(['Latest Set ID', stats.last_beatmapset_id]);
+        numbers.push(['Stored', formatBytes(Number(stats.total_size))]);
+    }
+    if (dataServed) {
+        numbers.push(['Served all time', formatBytes(dataServed.total_bytes)]);
+    }
+    if (requestsPerSecond !== null) {
+        numbers.push(['Requests (10 min)', `${requestsPerSecond.toFixed(2)} /s`]);
+    }
 
-              <div className="col-md-6 col-lg-4">
-                <div className="card h-100">
-                  <div className="card-body">
-                    <p className="h5 card-title">Total Beatmapsets</p>
-                    <div className="d-flex justify-content-between align-items-center">
-                      <div>
-                        <p className="h3 mb-0 text-primary">{stats.beatmapset_count?.toLocaleString() || 0}</p>
-                        <small className="text-muted">Beatmapsets</small>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+    return (
+        <>
+            <title>osu! Beatmap Mirror | Nekoha</title>
+            <meta name="description" content="Download osu! beatmaps through a fast mirror. Browse ranked, loved, pending and graveyard maps with no ratelimit." />
+            <link rel="canonical" href="https://mirror.nekoha.moe/" />
 
-              <div className="col-md-6 col-lg-4">
-                <div className="card h-100">
-                  <div className="card-body">
-                    <p className="h5 card-title">Latest Set ID</p>
-                    <div className="d-flex justify-content-between align-items-center">
-                      <div>
-                        <p className="h3 mb-0 text-primary">{stats.last_beatmapset_id?.toLocaleString() || 0}</p>
-                        <small className="text-muted">Most recent</small>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="col-md-6 col-lg-4">
-                <div className="card h-100">
-                  <div className="card-body">
-                    <p className="h5 card-title">Total Size</p>
-                    <div className="d-flex justify-content-between align-items-center">
-                      <div>
-                        <p className="h3 mb-0 text-primary">
-                          {stats.total_size 
-                            ? `${(stats.total_size / (1024 ** 3)).toFixed(2)} GB`
-                            : '0 GB'
-                          }
-                        </p>
-                        <small className="text-muted">Downloaded data</small>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {dataServed && (
-                <div className="col-md-6 col-lg-4">
-                  <div className="card h-100">
-                    <div className="card-body">
-                      <p className="h5 card-title">Data Served</p>
-                      <div className="d-flex justify-content-between align-items-center">
-                        <div>
-                          <p className="h3 mb-0 text-primary">{formatBytes(dataServed.total_bytes)}</p>
-                          <small className="text-muted">All time, downloads and API</small>
+            <div class="position-relative">
+                <CoverWall ids={coverIds} />
+                <div class="container position-relative py-5">
+                    <div class="row justify-content-center align-items-center g-4 py-lg-5 hero-content">
+                        <div class="col-5 col-md-3 col-lg-2">
+                            <img src={nekohaImage} class="img-fluid" alt="nekoha" />
                         </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {requestsPerSecond !== null && (
-                <div className="col-md-6 col-lg-4">
-                  <div className="card h-100">
-                    <div className="card-body">
-                      <p className="h5 card-title">API Requests</p>
-                      <div className="d-flex justify-content-between align-items-center">
-                        <div>
-                          <p className="h3 mb-0 text-primary">{requestsPerSecond.toFixed(2)} /s</p>
-                          <small className="text-muted">Last 10 minutes, without downloads</small>
+                        <div class="col-12 col-md-9 col-lg-7 text-center text-md-start">
+                            <h1 class="display-4 fw-bold mb-2">osu! Beatmap Mirror</h1>
+                            <p class="fs-5">
+                                Nekoha is an osu! beatmap mirror that stores all osu! Beatmaps, though not all yet, but it's growing.
+                                Download Beatmaps or fetch their data with <span class="text-primary">no ratelimit</span>.
+                            </p>
+                            <form class="input-group input-group-lg mb-3" onSubmit={handleSearch}>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Search by title, artist, creator or stars>5 ar>9..."
+                                    value={query}
+                                    onChange={e => setQuery(e.target.value)}
+                                />
+                                <button class="btn btn-primary" type="submit">Search</button>
+                            </form>
+                            <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+                                <Link class="btn btn-primary" to="/search">Browse Beatmaps</Link>
+                                <a class="btn btn-info text-white d-flex align-items-center gap-2" href="https://discord.gg/QNCmZBqwBQ" target="_blank" rel="noopener noreferrer">
+                                    <FaDiscord />
+                                    <span>Join Discord</span>
+                                </a>
+                                <a class="btn btn-success d-flex align-items-center gap-2" href="https://github.com/mirror-nekoha-moe/mirror-server/blob/master/README.MD" target="_blank" rel="noopener noreferrer">
+                                    <FaGithub />
+                                    <span>API Documentation</span>
+                                </a>
+                            </div>
                         </div>
-                      </div>
                     </div>
-                  </div>
                 </div>
-              )}
+            </div>
 
-              <div className="col-12">
-                <div className="card h-100">
-                  <div className="card-body">
-                    <p className="h5 card-title">Missing Beatmapsets by Status</p>
-                    <div className="row g-2 mt-2">
-                      {[
-                        { key: 'missing_beatmapsets_ranked', label: 'Ranked', color: 'bg-info' },
-                        { key: 'missing_beatmapsets_approved', label: 'Approved', color: 'bg-success' },
-                        { key: 'missing_beatmapsets_qualified', label: 'Qualified', color: 'bg-success' },
-                        { key: 'missing_beatmapsets_loved', label: 'Loved', color: 'bg-pink' },
-                        { key: 'missing_beatmapsets_pending', label: 'Pending', color: 'bg-body-secondary' },
-                        { key: 'missing_beatmapsets_wip', label: 'WIP', color: 'bg-body-secondary' },
-                        { key: 'missing_beatmapsets_graveyard', label: 'Graveyard', color: 'bg-body-secondary' }
-                      ].map(status => (
-                        stats[status.key] !== undefined && (
-                          <div key={status.key} className="col">
-                            <div className={`counter-item ${status.color} d-flex justify-content-between align-items-center p-2`}>
-                              <span className="card-property-title">{status.label}</span>
-                              <span className={`badge bg-black bg-opacity-50 rounded-pill`}>
-                                {stats[status.key].toLocaleString()}
-                              </span>
+            <div className="container">
+                <div className="card card-body mb-3">
+                    <div className="row g-3">
+                        {numbers.map(([label, value]) => (
+                            <div key={label} className="col-6 col-md-3 col-xl">
+                                <div className="text-primary">{label}</div>
+                                <div className="fw-bold">{value}</div>
                             </div>
-                          </div>
-                        )
-                      ))}
-                      <small className="text-muted">Missing Beatmapsets due to disabled download, DMCA or ratelimit (KEKW)</small>
-                      <br/>
-                      <small className="text-warning mt-0">Total: {stats.missing_beatmapsets}</small>
+                        ))}
                     </div>
-                  </div>
                 </div>
-              </div>
 
-
-              <div className="col-12">
-                <div className="card h-100">
-                  <div className="card-body">
-                    <p className="h5 card-title">Beatmapsets by Status</p>
-                    <div className="row g-2 mt-2">
-                      {[
-                        { key: 'ranked_count',    missingKey: 'missing_beatmapsets_ranked',     label: 'Ranked',    color: 'bg-info' },
-                        { key: 'approved_count',  missingKey: 'missing_beatmapsets_approved',   label: 'Approved',  color: 'bg-success' },
-                        { key: 'qualified_count', missingKey: 'missing_beatmapsets_qualified',  label: 'Qualified', color: 'bg-success' },
-                        { key: 'loved_count',     missingKey: 'missing_beatmapsets_loved',      label: 'Loved',     color: 'bg-pink' },
-                        { key: 'pending_count',   missingKey: 'missing_beatmapsets_pending',    label: 'Pending',   color: 'bg-body-secondary' },
-                        { key: 'wip_count',       missingKey: 'missing_beatmapsets_wip',        label: 'WIP',       color: 'bg-body-secondary' },
-                        { key: 'graveyard_count', missingKey: 'missing_beatmapsets_graveyard',  label: 'Graveyard', color: 'bg-body-secondary' }
-                      ].map(status => {
-                        const total = stats[status.key];
-                        const missing = stats[status.missingKey] ?? 0;
-                        const available = (Number(total) - Number(missing));
-                        return (
-                          total !== undefined && (
-                            <div key={status.key} className="col">
-                              <div className={`counter-item ${status.color} d-flex justify-content-between align-items-center p-2`}>
-                                <span className="card-property-title">{status.label}</span>
-                                <span className={`badge bg-black bg-opacity-50 rounded-pill`}>
-                                  {available.toLocaleString()}
-                                </span>
-                              </div>
-                            </div>
-                          )
-                        );
-                      })}
-                    </div>
-                    <small className="text-muted mt-2 d-block">Missing beatmapsets excluded</small>
-                  </div>
-                </div>
-              </div>
-
-              <div className="col-12">
-                <div className="card h-100">
-                  <div className="card-body">
-                    <p className="h5 card-title">Size by Status</p>
-                    <div className="row g-2 mt-2">
-                      {[
-                        { key: 'size_ranked',    label: 'Ranked',    color: 'bg-info' },
-                        { key: 'size_approved',  label: 'Approved',  color: 'bg-success' },
-                        { key: 'size_qualified', label: 'Qualified', color: 'bg-success' },
-                        { key: 'size_loved',     label: 'Loved',     color: 'bg-pink' },
-                        { key: 'size_pending',   label: 'Pending',   color: 'bg-body-secondary' },
-                        { key: 'size_wip',       label: 'WIP',       color: 'bg-body-secondary' },
-                        { key: 'size_graveyard', label: 'Graveyard', color: 'bg-body-secondary' }
-                      ].map(status => {
-                        const bytes = Number(stats[status.key] ?? 0);
-                        const gb = (bytes / (1024 ** 3)).toFixed(2);
-                        return (
-                          stats[status.key] !== undefined && (
-                            <div key={status.key} className="col">
-                              <div className={`counter-item ${status.color} d-flex justify-content-between align-items-center p-2`}>
-                                <span className="card-property-title">{status.label}</span>
-                                <span className={`badge bg-black bg-opacity-50 rounded-pill`}>
-                                  {gb} GB
-                                </span>
-                              </div>
-                            </div>
-                          )
-                        );
-                      })}
-                    </div>
-                    <small className="text-muted mt-2 d-block">Downloaded files only</small>
-                  </div>
-                </div>
-              </div>
-              {[
-                { id: 'osu', label: 'osu' },
-                { id: 'taiko', label: 'taiko' },
-                { id: 'fruits', label: 'catch' },
-                { id: 'mania', label: 'mania' }
-              ].map(mode => (
-                <div key={mode.id} className="col-12 col-md-6 col-lg-3">
-                  <div className="card h-100">
-                    <div className="card-body">
-                      <p className="h5 card-title">{mode.label} - Beatmaps by Status</p>
-                      <div className="row g-2 mt-2">
-                        {[
-                          { suffix: 'ranked_count', label: 'Ranked', color: 'bg-info' },
-                          { suffix: 'approved_count', label: 'Approved', color: 'bg-success' },
-                          { suffix: 'qualified_count', label: 'Qualified', color: 'bg-success' },
-                          { suffix: 'loved_count', label: 'Loved', color: 'bg-pink' },
-                          { suffix: 'pending_count', label: 'Pending', color: 'bg-body-secondary' },
-                          { suffix: 'wip_count', label: 'WIP', color: 'bg-body-secondary' },
-                          { suffix: 'graveyard_count', label: 'Graveyard', color: 'bg-body-secondary' }
-                        ].map(s => {
-                          const key = `${mode.id}_bm_${s.suffix}`;
-                          const val = stats[key];
-                          return (
-                            val !== undefined && (
-                              <div key={key} className="col-12">
-                                <div className={`counter-item ${s.color} d-flex justify-content-between align-items-center p-2`}>
-                                  <span className="card-property-title">{s.label}</span>
-                                  <span className={`badge bg-black bg-opacity-50 rounded-pill`}>
-                                    {Number(val).toLocaleString()}
-                                  </span>
+                {latest.length > 0 && (
+                    <div className="card card-body mb-3">
+                        <p className="h5 card-title">Latest ranked</p>
+                        <div className="row g-3">
+                            {latest.slice(0, LATEST_COUNT).map(set => (
+                                <div key={set.id} className="col-12 col-lg-6">
+                                    <BeatmapsetCard set={set} playing={preview.isPlaying(set)} onPreview={set => preview.toggle(set, latest)} />
                                 </div>
-                              </div>
-                            )
-                          )
-                        })}
-                      </div>
+                            ))}
+                        </div>
                     </div>
-                  </div>
-                </div>
-              ))}
-            </>
-          )}
-        </div>
+                )}
 
-      </div>
-    </>
-  )
+                {error && (
+                    <div className="alert bg-danger" role="alert">{error}</div>
+                )}
+
+                {stats && (
+                    <StatusTable stats={stats} />
+                )}
+            </div>
+        </>
+    )
 }
 export default Index
