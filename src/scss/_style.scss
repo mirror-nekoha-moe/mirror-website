@@ -29,7 +29,12 @@ a {
 }
 
 .cover-wall-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    top: -9vw;
+    left: calc(-10% - 80px);
+    width: calc(120% + 160px);
+    grid-template-columns: repeat(auto-fill, minmax(max(220px, 15vw), 1fr));
+    transform: rotate(-8deg);
+    transform-origin: top;
 }
 
 .cover-wall-item {

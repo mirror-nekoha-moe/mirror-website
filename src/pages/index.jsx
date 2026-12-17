@@ -10,7 +10,7 @@ import { formatBytes, formatCount } from '../components/beatmapsetHelpers';
 import { usePreview } from '../components/previewContext';
 
 const LATEST_COUNT = 6;
-const WALL_COUNT = 32;
+const WALL_COUNT = 80;
 
 function Index() {
     const navigate = useNavigate();
