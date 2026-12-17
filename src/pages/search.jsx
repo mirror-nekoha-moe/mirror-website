@@ -141,8 +141,14 @@ export default function BeatmapsetSearch() {
             <meta name="robots" content="noindex, nofollow" />
             <meta name="description" content="Search and download osu! beatmapsets." />
             <link rel="canonical" href="https://mirror.nekoha.moe/search" />
-            <div className="container mt-4">
-                <div className="sticky-md-top bg-body pt-2 mb-3" style={{ zIndex: 20 }}>
+            <div className="container pt-4 pb-3">
+                <h1 className="h2">Beatmaps</h1>
+                <div>
+                    Filters like <span className="text-primary">stars&gt;5 ar&gt;9 length&lt;120</span> work in the search bar, see the <Link to="/info">search syntax</Link>.
+                </div>
+            </div>
+            <div className="container">
+                <div className="sticky-md-top sticky-filters bg-body pt-2 mb-3">
                     <div className="card p-2 p-sm-3">
                         <form className="mb-3" onSubmit={handleSearch}>
                             <div className="input-group">
@@ -165,9 +171,6 @@ export default function BeatmapsetSearch() {
                                     Queue all
                                 </button>
                             </div>
-                            <div className="small mt-1">
-                                Filters like <span className="text-primary">stars&gt;5 ar&gt;9 length&lt;120</span> work in the search bar, see the <Link to="/info">search syntax</Link>.
-                            </div>
                         </form>
                         <SearchFilters filters={filters} onChange={updateFilters} />
                     </div>
@@ -185,7 +188,7 @@ export default function BeatmapsetSearch() {
                 )}
 
                 {view === 'list' && (
-                    <div className="d-flex flex-column gap-1 mb-3">
+                    <div className="d-flex flex-column gap-2 mb-3">
                         {results.map(set => (
                             <BeatmapsetListRow key={set.id} set={set} playing={preview.isPlaying(set)} onPreview={set => preview.toggle(set, results)} />
                         ))}

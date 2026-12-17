@@ -67,9 +67,11 @@ function Info() {
             <title>Info and FAQ | Nekoha</title>
             <meta name="description" content="How the Nekoha osu! beatmap mirror works, search syntax and API endpoints." />
             <link rel="canonical" href="https://mirror.nekoha.moe/info" />
-            <div className="container py-4">
-                <h1 className="h3">Info</h1>
-
+            <div className="container pt-4 pb-3">
+                <h1 className="h2">Info</h1>
+                <div>How the mirror works, search syntax and API endpoints.</div>
+            </div>
+            <div className="container">
                 <div className="card card-body mb-3">
                     <p className="h5 card-title">FAQ</p>
                     <div className="d-flex flex-column gap-3">
@@ -89,10 +91,10 @@ function Info() {
                         They work with <span className="text-primary">= != &gt; &gt;= &lt; &lt;=</span> and <span className="text-primary">:</span> works like =.
                         Example: <span className="text-primary">camellia stars&gt;6 status=ranked length&lt;180</span>
                     </p>
-                    <div className="d-flex flex-column gap-1 small">
+                    <div className="d-flex flex-column">
                         {SEARCH_KEYS.map(item => (
-                            <div key={item.key} className="row g-2">
-                                <div className="col-12 col-md-3 text-primary">{item.key}</div>
+                            <div key={item.key} className="row gx-3 py-1">
+                                <div className="col-12 col-md-3 fw-bold text-primary">{item.key}</div>
                                 <div className="col-12 col-md-3 font-monospace">{item.example}</div>
                                 <div className="col-12 col-md-6">{item.text}</div>
                             </div>
@@ -105,9 +107,9 @@ function Info() {
                     <p>
                         Full docs with every field are on <a href="https://github.com/mirror-nekoha-moe/mirror-server#readme" target="_blank">GitHub</a>.
                     </p>
-                    <div className="d-flex flex-column gap-1 small">
+                    <div className="d-flex flex-column">
                         {ENDPOINTS.map(item => (
-                            <div key={item.path} className="row g-2">
+                            <div key={item.path} className="row gx-3 py-1">
                                 <div className="col-12 col-md-5 font-monospace text-primary text-break">{item.path}</div>
                                 <div className="col-12 col-md-7">{item.text}</div>
                             </div>

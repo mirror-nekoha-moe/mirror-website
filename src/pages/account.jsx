@@ -54,9 +54,11 @@ function Account() {
         <>
             <title>Account | Nekoha</title>
             <meta name="robots" content="noindex" />
-            <div className="container py-4">
-                <h1 className="h3">Account</h1>
-
+            <div className="container pt-4 pb-3">
+                <h1 className="h2">Account</h1>
+                <div>Your osu! login and API keys.</div>
+            </div>
+            <div className="container">
                 {loading && (
                     <div className="search-loading-bar">
                         <div className="search-loading-bar-value" />
@@ -78,7 +80,7 @@ function Account() {
                         <div className="card card-body mb-3">
                             <div className="d-flex align-items-center gap-3">
                                 <img src={user.avatar_url} width="64" height="64" className="rounded" alt="" />
-                                <a className="h5 mb-0" href={`https://osu.ppy.sh/users/${user.id}`} target="_blank">{user.username}</a>
+                                <a className="h5 mb-0 text-truncate" href={`https://osu.ppy.sh/users/${user.id}`} target="_blank">{user.username}</a>
                                 <button type="button" className="btn btn-danger ms-auto" onClick={logout}>Logout</button>
                             </div>
                         </div>
@@ -90,7 +92,7 @@ function Account() {
                                     <div className="fw-bold text-primary mb-2">{apiKey.name}</div>
                                     <div className="input-group">
                                         <input type="text" className="form-control font-monospace" value={apiKey.key} readOnly />
-                                        <button type="button" className="btn btn-success" onClick={() => navigator.clipboard.writeText(apiKey.key)}>Copy</button>
+                                        <button type="button" className="btn btn-primary" onClick={() => navigator.clipboard.writeText(apiKey.key)}>Copy</button>
                                         <button type="button" className="btn btn-danger" onClick={() => deleteKey(apiKey.id)}>Delete</button>
                                     </div>
                                 </div>
