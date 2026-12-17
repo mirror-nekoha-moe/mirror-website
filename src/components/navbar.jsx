@@ -1,14 +1,12 @@
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import nekohaImage from '../img/nekoha.webp';
+
+import { useLocation, useNavigate } from "react-router-dom";
 import { useUser } from './userContext';
 
 const Navbar = () => {
     const navigate = useNavigate();
+    const { pathname } = useLocation();
     const { user, loading } = useUser();
-
-    let accountLabel = 'Login';
-    if (user) {
-        accountLabel = user.username;
-    }
 
     const handleLinkClick = (e, url) => {
         e.preventDefault();
@@ -21,25 +19,40 @@ const Navbar = () => {
         }
     };
 
+    const activeClass = (url) => {
+        if (pathname === url) {
+            return 'active';
+        }
+        return '';
+    };
+
+    let archivesClass = '';
+    if (pathname.startsWith('/archives')) {
+        archivesClass = 'active';
+    }
+
     return (
-        <div class="top-container">
-            <nav class="navbar navbar-expand-md bg-body-tertiary">
-                <div class="container-fluid">
-                    <Link to="/" class="navbar-brand">mirror.nekoha.moe</Link>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-content" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+        <div class="top-container sticky-top">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container">
+                    <a href="/" class="navbar-brand d-flex align-items-center gap-2 fw-bold" onClick={(e) => handleLinkClick(e, "/")}>
+                        <img src={nekohaImage} height="32" alt="" />
+                        <span>mirror.nekoha.moe</span>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbar-content">
-                        <ul class="navbar-nav w-100">
+                        <ul class="navbar-nav w-100 align-items-lg-center gap-lg-2">
                             <li class="nav-item">
-                                <a href="/" class="nav-link" onClick={(e) => handleLinkClick(e, "/")}>Home</a>
+                                <a href="/" class={`nav-link ${activeClass("/")}`} onClick={(e) => handleLinkClick(e, "/")}>Home</a>
                             </li>
                             <li class="nav-item">
-                                <a href="/search" class="nav-link" onClick={(e) => handleLinkClick(e, "/search")}>Beatmaps</a>
+                                <a href="/search" class={`nav-link ${activeClass("/search")}`} onClick={(e) => handleLinkClick(e, "/search")}>Beatmaps</a>
                             </li>
                             <li class="nav-item dropdown">
-                                <a href="/archives" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Archives</a>
-                                <ul class="dropdown-menu">
+                                <a href="/archives" class={`nav-link dropdown-toggle ${archivesClass}`} role="button" data-bs-toggle="dropdown" aria-expanded="false">Archives</a>
+                                <ul class="dropdown-menu shadow">
                                     <li>
                                         <a href="/archives/monthly" class="dropdown-item nav-link" onClick={(e) => handleLinkClick(e, "/archives/monthly")}>Monthly</a>
                                     </li>
@@ -49,11 +62,20 @@ const Navbar = () => {
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a href="/info" class="nav-link" onClick={(e) => handleLinkClick(e, "/info")}>Info</a>
+                                <a href="/info" class={`nav-link ${activeClass("/info")}`} onClick={(e) => handleLinkClick(e, "/info")}>Info</a>
                             </li>
-                            <li class="nav-item ms-md-auto">
-                                {!loading && (
-                                    <a href="/account" class="nav-link" onClick={(e) => handleLinkClick(e, "/account")}>{accountLabel}</a>
+                            <li class="nav-item">
+                                <a href="https://osufy.nekoha.moe" class="nav-link" target="_blank">Beatmap Music Player</a>
+                            </li>
+                            <li class="nav-item ms-lg-auto">
+                                {!loading && !user && (
+                                    <a href="/account" class="btn btn-sm btn-primary px-3 my-2 my-lg-0" onClick={(e) => handleLinkClick(e, "/account")}>Login</a>
+                                )}
+                                {user && (
+                                    <a href="/account" class={`nav-link d-flex align-items-center gap-2 ${activeClass("/account")}`} onClick={(e) => handleLinkClick(e, "/account")}>
+                                        <img src={user.avatar_url} width="28" height="28" class="rounded-circle" alt="" />
+                                        <span>{user.username}</span>
+                                    </a>
                                 )}
                             </li>
                         </ul>

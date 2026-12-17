@@ -1,16 +1,23 @@
+import nekohaImage from '../img/nekoha.webp';
+
 import dayjs from 'dayjs';
+import { FaChartLine, FaDiscord, FaGithub } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
     return (
-        <footer className="mx-auto mt-5 p-2 card rounded-0">
-            <div className="card-body text-center">
-                <div class="row align-items-center mb-2">
-                    <a class="col-12" href="https://discord.gg/QNCmZBqwBQ" target="_blank">Discord Server</a>
-                    <a class="col-12" href="https://github.com/mirror-nekoha-moe" target="_blank">GitHub</a>
-                    <Link class="col-12" to="/monitor">Monitor</Link>
+        <footer class="mt-5 py-4 bg-body-tertiary">
+            <div class="container d-flex flex-column flex-md-row align-items-center gap-3">
+                <img src={nekohaImage} height="48" alt="" />
+                <div class="text-center text-md-start">
+                    <div class="fw-bold">mirror.nekoha.moe</div>
+                    <div class="small">Compiled on: {dayjs(__BUILD_DATE__).format('DD.MM.YYYY HH:mm:ss')}</div>
                 </div>
-                <span>Compiled on: {dayjs(__BUILD_DATE__).format('DD.MM.YYYY HH:mm:ss')}</span>
+                <div class="d-flex flex-wrap justify-content-center gap-4 ms-md-auto">
+                    <a class="d-flex align-items-center gap-2" href="https://discord.gg/QNCmZBqwBQ" target="_blank"><FaDiscord />Discord Server</a>
+                    <a class="d-flex align-items-center gap-2" href="https://github.com/mirror-nekoha-moe" target="_blank"><FaGithub />GitHub</a>
+                    <Link class="d-flex align-items-center gap-2" to="/monitor"><FaChartLine />Monitor</Link>
+                </div>
             </div>
         </footer>
     );
