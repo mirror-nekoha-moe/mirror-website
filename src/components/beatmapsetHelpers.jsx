@@ -28,7 +28,7 @@ const emptyBools = () => ({
 });
 
 export const emptyFilters = () => ({
-    status: [], mode: [], bools: emptyBools(),
+    status: ['ranked', 'approved', 'loved'], mode: [], bools: emptyBools(),
     sort: 'updated', order: 'desc',
 });
 
