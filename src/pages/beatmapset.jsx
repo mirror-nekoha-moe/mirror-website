@@ -21,12 +21,12 @@ function StatBar({ label, value, max = 10 }) {
     }
 
     return (
-        <div className="d-flex align-items-center gap-2 mb-2 small">
-            <div className="text-primary text-end flex-shrink-0" style={{ width: 32 }}>{label}</div>
+        <div className="d-flex align-items-center gap-2 mb-1 small">
+            <div className="text-primary flex-shrink-0" style={{ width: 24 }}>{label}</div>
             <div className="progress flex-grow-1 bg-white bg-opacity-10" style={{ height: 8 }}>
                 <div className="progress-bar bg-primary" style={{ width: `${pct}%` }} />
             </div>
-            <div className="flex-shrink-0" style={{ width: 36 }}>{formatNumber(value, 1)}</div>
+            <div className="text-end flex-shrink-0" style={{ width: 32 }}>{formatNumber(value, 1)}</div>
         </div>
     );
 }
@@ -54,6 +54,17 @@ function fmtDate(str) {
     }
     const d = new Date(str);
     return `${d.getDate()} ${d.toLocaleString('en-US', { month: 'short' })} ${d.getFullYear()}`;
+}
+
+function userTags(set, beatmap) {
+    const tags = [];
+    for (const vote of beatmap?.top_tag_ids ?? []) {
+        const tag = set.related_tags?.find(t => t.id === vote.tag_id);
+        if (tag) {
+            tags.push({ ...tag, count: vote.count });
+        }
+    }
+    return tags;
 }
 
 // spoilerboxes in the osu! description html need js to open
@@ -119,10 +130,11 @@ export default function BeatmapSet() {
         previewText = 'Pause';
     }
 
-    const coverUrl = `https://assets.ppy.sh/beatmaps/${data.id}/covers/cover.jpg`;
+    const coverUrl = `https://assets.ppy.sh/beatmaps/${data.id}/covers/cover@2x.jpg`;
     const headerBackground = `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.82)), url('${coverUrl}')`;
     const fileSizeMb = toMb(data.mirror?.file_size);
     const description = data.description?.description;
+    const diffTags = userTags(data, selectedDiff);
 
     return (
         <>
@@ -205,22 +217,9 @@ export default function BeatmapSet() {
             </div>
 
             <div className="container mt-4 mb-5">
-                <div className="row g-4">
+                <div className="row g-3">
                     <div className="col-12 col-lg-7">
                         <div className="card card-body mb-3">
-                            <p className="h5 card-title">Description</p>
-                            {description ? (
-                                <div
-                                    className="bbcode-content overflow-auto"
-                                    style={{ maxHeight: 320 }}
-                                    onClick={toggleSpoiler}
-                                    dangerouslySetInnerHTML={{ __html: description }}
-                                />
-                            ) : (
-                                <p className="small mb-0">No description provided.</p>
-                            )}
-                        </div>
-                        <div className="card card-body">
                             <p className="h5 card-title">Difficulties</p>
                             <div className="d-flex flex-column gap-1">
                                 {sortedBeatmaps(data).map(diff => {
@@ -240,10 +239,132 @@ export default function BeatmapSet() {
                                 })}
                             </div>
                         </div>
+                        <div className="card card-body">
+                            <p className="h5 card-title">Description</p>
+                            {description ? (
+                                <div
+                                    className="bbcode-content overflow-auto"
+                                    style={{ maxHeight: 320 }}
+                                    onClick={toggleSpoiler}
+                                    dangerouslySetInnerHTML={{ __html: description }}
+                                />
+                            ) : (
+                                <p className="small mb-0">No description provided.</p>
+                            )}
+                        </div>
                     </div>
 
                     <div className="col-12 col-lg-5">
-                        <div className="card card-body mb-3">
+                        {selectedDiff && (
+                            <div className="card card-body mb-3">
+                                <div className="d-flex align-items-start justify-content-between gap-2 mb-3">
+                                    <div>
+                                        <p className="h5 card-title text-break">{selectedDiff.version}</p>
+                                        <div className="d-flex align-items-center gap-2 small">
+                                            {modeIcon(selectedDiff.mode)}
+                                            <span className="badge" style={starStyle(selectedDiff.difficulty_rating ?? 0, '50rem')}>
+                                                {formatNumber(selectedDiff.difficulty_rating, 2)}★
+                                            </span>
+                                            <span className="text-primary">ID {selectedDiff.id}</span>
+                                        </div>
+                                    </div>
+                                    {data.mirror?.downloaded && (
+                                        <a className="btn btn-sm btn-primary flex-shrink-0 d-flex align-items-center gap-1"
+                                            href={`/api/osu/${selectedDiff.id}`}
+                                            download={`${data.artist} - ${data.title} (${data.creator}) [${selectedDiff.version}].osu`}
+                                        >
+                                            <FaDownload size={11} />
+                                            <span>.osu</span>
+                                        </a>
+                                    )}
+                                </div>
+
+                                <div className="small mb-3">
+                                    <div className="text-primary mb-1">User Tags</div>
+                                    {diffTags.length === 0 && (
+                                        <div>No tags yet</div>
+                                    )}
+                                    {diffTags.map(tag => (
+                                        <span key={tag.id} className="badge me-1 mb-1 text-bg-primary" title={tag.description}>{tag.name} {tag.count}</span>
+                                    ))}
+                                </div>
+
+                                <StatBar label="CS" value={selectedDiff.cs} />
+                                <StatBar label="AR" value={selectedDiff.ar} />
+                                <StatBar label="OD" value={selectedDiff.accuracy} />
+                                <StatBar label="HP" value={selectedDiff.drain} />
+                                <StatBar label="SR" value={selectedDiff.difficulty_rating} />
+
+                                <div className="mt-3 d-flex flex-column gap-1 small">
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Length</span>
+                                        <span>{fmtTime(selectedDiff.total_length)}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Drain</span>
+                                        <span>{fmtTime(selectedDiff.hit_length)}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">BPM</span>
+                                        <span>{selectedDiff.bpm}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Max Combo</span>
+                                        <span>{selectedDiff.max_combo}x</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Circles</span>
+                                        <span>{selectedDiff.count_circles}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Sliders</span>
+                                        <span>{selectedDiff.count_sliders}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Spinners</span>
+                                        <span>{selectedDiff.count_spinners}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Play Count</span>
+                                        <span>{selectedDiff.playcount?.toLocaleString()}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Pass Count</span>
+                                        <span>{selectedDiff.passcount?.toLocaleString()}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Status</span>
+                                        <span>{STATUS_LABELS[selectedDiff.status] ?? selectedDiff.status}</span>
+                                    </div>
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Last Updated</span>
+                                        <span>{fmtDate(selectedDiff.last_updated)}</span>
+                                    </div>
+                                    {selectedDiff.deleted_at && (
+                                        <div className="d-flex justify-content-between gap-3">
+                                            <span className="text-primary">Deleted</span>
+                                            <span className="text-danger">{fmtDate(selectedDiff.deleted_at)}</span>
+                                        </div>
+                                    )}
+                                    <div className="d-flex justify-content-between gap-3">
+                                        <span className="text-primary">Scoreable</span>
+                                        <span>{yesNo(selectedDiff.is_scoreable)}</span>
+                                    </div>
+                                    {selectedDiff.convert && (
+                                        <div className="d-flex justify-content-between gap-3">
+                                            <span className="text-primary">Convert</span>
+                                            <span>Yes</span>
+                                        </div>
+                                    )}
+                                    <div className="mt-1">
+                                        <div className="text-primary mb-1">MD5</div>
+                                        <div className="font-monospace text-break">{selectedDiff.checksum}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="card card-body">
                             <p className="h5 card-title">Info</p>
                             <div className="d-flex flex-column gap-1 small">
                                 <div className="d-flex justify-content-between gap-3">
@@ -330,105 +451,6 @@ export default function BeatmapSet() {
                                 </div>
                             )}
                         </div>
-
-                        {selectedDiff && (
-                            <div className="card card-body">
-                                <div className="d-flex align-items-start justify-content-between gap-2 mb-3">
-                                    <div>
-                                        <p className="h5 card-title text-break">{selectedDiff.version}</p>
-                                        <div className="d-flex align-items-center gap-2 small">
-                                            {modeIcon(selectedDiff.mode)}
-                                            <span className="badge" style={starStyle(selectedDiff.difficulty_rating ?? 0, '50rem')}>
-                                                {formatNumber(selectedDiff.difficulty_rating, 2)}★
-                                            </span>
-                                            <span className="text-primary">ID {selectedDiff.id}</span>
-                                        </div>
-                                    </div>
-                                    {data.mirror?.downloaded && (
-                                        <a className="btn btn-sm btn-primary flex-shrink-0 d-flex align-items-center gap-1"
-                                            href={`/api/osu/${selectedDiff.id}`}
-                                            download={`${data.artist} - ${data.title} (${data.creator}) [${selectedDiff.version}].osu`}
-                                        >
-                                            <FaDownload size={11} />
-                                            <span>.osu</span>
-                                        </a>
-                                    )}
-                                </div>
-
-                                <StatBar label="CS" value={selectedDiff.cs} />
-                                <StatBar label="AR" value={selectedDiff.ar} />
-                                <StatBar label="OD" value={selectedDiff.accuracy} />
-                                <StatBar label="HP" value={selectedDiff.drain} />
-                                <StatBar label="SR" value={selectedDiff.difficulty_rating} />
-
-                                <div className="mt-3 d-flex flex-column gap-1 small">
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Length</span>
-                                        <span>{fmtTime(selectedDiff.total_length)}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Drain</span>
-                                        <span>{fmtTime(selectedDiff.hit_length)}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">BPM</span>
-                                        <span>{selectedDiff.bpm}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Max Combo</span>
-                                        <span>{selectedDiff.max_combo}x</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Circles</span>
-                                        <span>{selectedDiff.count_circles}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Sliders</span>
-                                        <span>{selectedDiff.count_sliders}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Spinners</span>
-                                        <span>{selectedDiff.count_spinners}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Play Count</span>
-                                        <span>{selectedDiff.playcount?.toLocaleString()}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Pass Count</span>
-                                        <span>{selectedDiff.passcount?.toLocaleString()}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Status</span>
-                                        <span>{STATUS_LABELS[selectedDiff.status] ?? selectedDiff.status}</span>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Last Updated</span>
-                                        <span>{fmtDate(selectedDiff.last_updated)}</span>
-                                    </div>
-                                    {selectedDiff.deleted_at && (
-                                        <div className="d-flex justify-content-between gap-3">
-                                            <span className="text-primary">Deleted</span>
-                                            <span className="text-danger">{fmtDate(selectedDiff.deleted_at)}</span>
-                                        </div>
-                                    )}
-                                    <div className="d-flex justify-content-between gap-3">
-                                        <span className="text-primary">Scoreable</span>
-                                        <span>{yesNo(selectedDiff.is_scoreable)}</span>
-                                    </div>
-                                    {selectedDiff.convert && (
-                                        <div className="d-flex justify-content-between gap-3">
-                                            <span className="text-primary">Convert</span>
-                                            <span>Yes</span>
-                                        </div>
-                                    )}
-                                    <div className="mt-1">
-                                        <div className="text-primary mb-1">MD5</div>
-                                        <div className="font-monospace text-break">{selectedDiff.checksum}</div>
-                                    </div>
-                                </div>
-                            </div>
-                        )}
                     </div>
                 </div>
             </div>
