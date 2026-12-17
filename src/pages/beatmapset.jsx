@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { FaDownload, FaPlay, FaPause, FaHeart, FaRegPlayCircle } from 'react-icons/fa';
@@ -88,6 +88,10 @@ export default function BeatmapSet() {
     const queue = useQueue();
     const { user } = useUser();
 
+    // react sucks
+    const description = data?.description?.description;
+    const descriptionHtml = useMemo(() => ({ __html: description }), [description]);
+
     useEffect(() => {
         const fetchBeatmapset = async () => {
             setLoading(true);
@@ -135,7 +139,6 @@ export default function BeatmapSet() {
     const coverUrl = `https://assets.ppy.sh/beatmaps/${data.id}/covers/cover@2x.jpg`;
     const headerBackground = `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.82)), url('${coverUrl}')`;
     const fileSizeMb = toMb(data.mirror?.file_size);
-    const description = data.description?.description;
     const diffTags = userTags(data, selectedDiff);
 
     return (
@@ -253,7 +256,7 @@ export default function BeatmapSet() {
                                     className="bbcode-content overflow-auto"
                                     style={{ maxHeight: 320 }}
                                     onClick={toggleSpoiler}
-                                    dangerouslySetInnerHTML={{ __html: description }}
+                                    dangerouslySetInnerHTML={descriptionHtml}
                                 />
                             ) : (
                                 <p className="small mb-0">No description provided.</p>
