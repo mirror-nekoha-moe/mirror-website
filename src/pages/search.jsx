@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { FaThLarge, FaList } from 'react-icons/fa';
 import BeatmapsetCard from '../components/BeatmapsetCard';
 import BeatmapsetListRow from '../components/BeatmapsetListRow';
@@ -10,10 +10,14 @@ import { useQueue } from '../components/queueContext';
 
 export default function BeatmapsetSearch() {
     const [searchParams] = useSearchParams();
-    const initialQuery = searchParams.get('q') ?? '';
+    const navigate = useNavigate();
+
+    const saved = useLocation().state;
+    const initialQuery = saved?.query ?? searchParams.get('q') ?? '';
+    const initialFilters = saved?.filters ?? emptyFilters();
     const [query, setQuery]      = useState(initialQuery);
-    const [filters, setFilters]  = useState(emptyFilters());
-    const [view, setView]        = useState('cards');
+    const [filters, setFilters]  = useState(initialFilters);
+    const [view, setView]        = useState(saved?.view ?? 'cards');
     const [results, setResults]  = useState([]);
     const [hasMore, setHasMore]  = useState(true);
     const [loading, setLoading]  = useState(false);
@@ -79,7 +83,7 @@ export default function BeatmapsetSearch() {
     }, []);
 
     // Initial load
-    useEffect(() => { fetchPage(1, initialQuery, emptyFilters(), true); }, []);
+    useEffect(() => { fetchPage(1, initialQuery, initialFilters, true); }, []);
 
     // IntersectionObserver for infinite scroll
     useEffect(() => {
@@ -92,8 +96,13 @@ export default function BeatmapsetSearch() {
         return () => observer.disconnect();
     }, [fetchPage]);
 
+    const saveSearch = (query, filters, view) => {
+        navigate('/search', { replace: true, state: { query, filters, view } });
+    };
+
     const runSearch = (q, f) => {
-        genRef.current    += 1;   // invalidate any in-flight appends
+        saveSearch(q, f, view);
+        genRef.current    += 1;
         queryRef.current   = q;
         filtersRef.current = f;
         pageRef.current    = 0;
@@ -124,15 +133,16 @@ export default function BeatmapsetSearch() {
     }
 
     const toggleView = () => {
+        let newView = 'list';
         if (view === 'list') {
-            setView('cards');
-        } else {
-            setView('list');
+            newView = 'cards';
         }
+        setView(newView);
+        saveSearch(query, filters, newView);
     };
 
     // Keep refs in sync when state changes (for observer callback)
-    useEffect(() => { queryRef.current   = query;   }, [query]);
+    useEffect(() => { queryRef.current = query; }, [query]);
     useEffect(() => { filtersRef.current = filters; }, [filters]);
 
     return (
