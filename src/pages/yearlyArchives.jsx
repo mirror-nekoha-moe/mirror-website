@@ -59,71 +59,74 @@ function YearlyArchives() {
             <title>osu! Yearly Beatmap Archives | Nekoha</title>
             <meta name="description" content="Download every ranked, approved and loved osu! beatmap as yearly zip archives or torrents, one for each mode: standard, taiko, catch and mania." />
             <link rel="canonical" href="https://mirror.nekoha.moe/archives/yearly" />
-            <div className="container py-4">
-                <h1 className="h3">Yearly Archives</h1>
-                <p className="text-muted">Ranked, approved and loved Beatmapsets by year and gamemode they got ranked.</p>
-
+            <div class="container pt-4 pb-3">
+                <h1 class="h2">Yearly Archives</h1>
+                <div>Ranked, approved and loved Beatmapsets by year and gamemode they got ranked.</div>
+            </div>
+            <div class="container">
                 {!archives && !error && (
-                    <div className="search-loading-bar">
-                        <div className="search-loading-bar-value" />
+                    <div class="search-loading-bar">
+                        <div class="search-loading-bar-value" />
                     </div>
                 )}
 
                 {error && (
-                    <div className="alert bg-danger" role="alert">
+                    <div class="alert bg-danger" role="alert">
                         {error}
                     </div>
                 )}
 
                 {archives && years.length === 0 && (
-                    <p className="text-muted">No archives yet</p>
+                    <p>No archives yet</p>
                 )}
 
                 {years.length > 0 && (
-                    <table className="table align-middle">
-                        <thead>
-                            <tr className="d-none d-xl-table-row">
-                                <th className="col-xl-1">Year</th>
-                                {MODES.map((mode) => (
-                                    <th className="col-xl-2" key={mode.key}>{mode.name}</th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {years.map((year) => (
-                                <tr className="d-flex flex-wrap d-xl-table-row" key={year.year}>
-                                    <td className="col-12 col-xl-1 fw-bold">{year.year}</td>
+                    <div class="card card-body">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr class="d-none d-xl-table-row">
+                                    <th class="col-xl-1">Year</th>
                                     {MODES.map((mode) => (
-                                        <td className="col-12 col-md-6 col-xl-2" key={mode.key}>
-                                            {year[mode.key] && (
-                                                <div className="d-flex gap-1">
-                                                    <a className="btn btn-sm btn-success d-flex flex-grow-1 justify-content-center align-items-center gap-2" href={year[mode.key].url} title={`${year[mode.key].beatmapset_count} Beatmapsets`}>
-                                                        <span className="d-xl-none">{mode.name}</span>
-                                                        <span>{formatSize(year[mode.key].size)}</span>
-                                                        <FaDownload color="white" />
-                                                    </a>
-                                                    <button type="button" className="btn btn-sm btn-primary d-flex align-items-center" onClick={() => navigator.clipboard.writeText(year[mode.key].magnet)} disabled={!year[mode.key].magnet} title="Copy magnet link">
-                                                        <FaMagnet color="black" />
-                                                    </button>
-                                                </div>
-                                            )}
-                                            {year[mode.key] && (
-                                                <div className="small text-center mt-1" title="Peers / Seeds / Leechers">
-                                                    {year[mode.key].peers ?? '?'} / {year[mode.key].seeds ?? '?'} / {year[mode.key].leechers ?? '?'}
-                                                </div>
-                                            )}
-                                            {!year[mode.key] && (
-                                                <span className="btn btn-sm btn-outline-secondary disabled d-flex w-100 justify-content-center align-items-center gap-2">
-                                                    <span className="d-xl-none">{mode.name}</span>
-                                                    <span>-</span>
-                                                </span>
-                                            )}
-                                        </td>
+                                        <th class="col-xl-2" key={mode.key}>{mode.name}</th>
                                     ))}
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {years.map((year) => (
+                                    <tr class="d-flex flex-wrap d-xl-table-row" key={year.year}>
+                                        <td class="col-12 col-xl-1 fw-bold">{year.year}</td>
+                                        {MODES.map((mode) => (
+                                            <td class="col-12 col-md-6 col-xl-2" key={mode.key}>
+                                                {year[mode.key] && (
+                                                    <div class="d-flex gap-1">
+                                                        <a class="btn btn-sm btn-primary d-flex flex-grow-1 justify-content-center align-items-center gap-2" href={year[mode.key].url} title={`${year[mode.key].beatmapset_count} Beatmapsets`}>
+                                                            <span class="d-xl-none">{mode.name}</span>
+                                                            <span>{formatSize(year[mode.key].size)}</span>
+                                                            <FaDownload />
+                                                        </a>
+                                                        <button type="button" class="btn btn-sm btn-primary d-flex align-items-center" onClick={() => navigator.clipboard.writeText(year[mode.key].magnet)} disabled={!year[mode.key].magnet} title="Copy magnet link">
+                                                            <FaMagnet color="black" />
+                                                        </button>
+                                                    </div>
+                                                )}
+                                                {year[mode.key] && (
+                                                    <div class="small text-center mt-1" title="Peers / Seeds / Leechers">
+                                                        {year[mode.key].peers ?? '?'} / {year[mode.key].seeds ?? '?'} / {year[mode.key].leechers ?? '?'}
+                                                    </div>
+                                                )}
+                                                {!year[mode.key] && (
+                                                    <span class="btn btn-sm btn-outline-secondary disabled d-flex w-100 justify-content-center align-items-center gap-2">
+                                                        <span class="d-xl-none">{mode.name}</span>
+                                                        <span>-</span>
+                                                    </span>
+                                                )}
+                                            </td>
+                                        ))}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                 )}
             </div>
         </>

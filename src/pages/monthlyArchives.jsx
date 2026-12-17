@@ -58,61 +58,68 @@ function MonthlyArchives() {
             <title>osu! Monthly Beatmap Archives | Nekoha</title>
             <meta name="description" content="Download every ranked, approved and loved osu! beatmap as monthly zip archives, one for each mode: standard, taiko, catch and mania." />
             <link rel="canonical" href="https://mirror.nekoha.moe/archives/monthly" />
-            <div className="container py-4">
-                <h1 className="h3">Monthly Archives</h1>
-                <p className="text-muted">Ranked, approved and loved Beatmapsets by month and gamemode they got ranked.</p>
-
+            <div class="container pt-4 pb-3">
+                <h1 class="h2">Monthly Archives</h1>
+                <div>Ranked, approved and loved Beatmapsets by month and gamemode they got ranked.</div>
+            </div>
+            <div class="container">
                 {!archives && !error && (
-                    <div className="text-center">
-                        <div className="spinner-border text-primary" role="status">
-                            <span className="visually-hidden">Loading...</span>
-                        </div>
+                    <div class="search-loading-bar">
+                        <div class="search-loading-bar-value" />
                     </div>
                 )}
 
                 {error && (
-                    <div className="alert bg-danger" role="alert">
+                    <div class="alert bg-danger" role="alert">
                         {error}
                     </div>
                 )}
 
                 {archives && years.length === 0 && (
-                    <p className="text-muted">No archives yet</p>
+                    <p>No archives yet</p>
+                )}
+
+                {years.length > 0 && (
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                        {years.map((year) => (
+                            <a class="btn btn-sm btn-primary" href={`#${year.year}`} key={year.year}>{year.year}</a>
+                        ))}
+                    </div>
                 )}
 
                 {years.map((year) => (
-                    <div key={year.year}>
-                        <h2 className="h5 mt-4 d-none d-md-block">{year.year}</h2>
-                        <table className="table align-middle">
+                    <div class="card card-body year-section mb-3" id={year.year} key={year.year}>
+                        <p class="h5 card-title">{year.year}</p>
+                        <table class="table align-middle mb-0">
                             <thead>
-                                <tr className="d-none d-md-table-row">
-                                    <th className="col-md-4">Month</th>
+                                <tr class="d-none d-md-table-row">
+                                    <th class="col-md-4">Month</th>
                                     {MODES.map((mode) => (
-                                        <th className="col-md-2" key={mode.key}>{mode.name}</th>
+                                        <th class="col-md-2" key={mode.key}>{mode.name}</th>
                                     ))}
                                 </tr>
                             </thead>
                             <tbody>
                                 {year.months.map((month) => (
-                                    <tr className="d-flex flex-wrap d-md-table-row" key={month.month}>
-                                        <td className="col-12 col-md-4 fw-bold">
-                                            <span className="d-md-none">{year.year} </span>{dayjs(`${month.month}-01`).format('MMMM')}
-                                            <span className="d-md-none fw-normal float-end" title="Standard / Taiko / Catch / Mania">
+                                    <tr class="d-flex flex-wrap d-md-table-row" key={month.month}>
+                                        <td class="col-12 col-md-4 fw-bold">
+                                            {dayjs(`${month.month}-01`).format('MMMM')}
+                                            <span class="d-md-none fw-normal float-end" title="Standard / Taiko / Catch / Mania">
                                                 {`${month.counts.std}/${month.counts.taiko}/${month.counts.catch}/${month.counts.mania}`}
                                             </span>
                                         </td>
                                         {MODES.map((mode) => (
-                                            <td className="col-12 col-sm-6 col-md-2" key={mode.key}>
+                                            <td class="col-6 col-md-2" key={mode.key}>
                                                 {month[mode.key] && (
-                                                    <a className="btn btn-sm btn-success d-flex w-100 justify-content-center align-items-center gap-2" href={month[mode.key].url} title={`${month[mode.key].beatmapset_count} Beatmapsets`}>
-                                                        <span className="d-md-none">{mode.name}</span>
+                                                    <a class="btn btn-sm btn-primary d-flex w-100 justify-content-center align-items-center gap-2" href={month[mode.key].url} title={`${month[mode.key].beatmapset_count} Beatmapsets`}>
+                                                        <span class="d-md-none">{mode.name}</span>
                                                         <span>{month[mode.key].size_gb} GB</span>
-                                                        <FaDownload color="white" />
+                                                        <FaDownload />
                                                     </a>
                                                 )}
                                                 {!month[mode.key] && (
-                                                    <span className="btn btn-sm btn-outline-secondary disabled d-flex w-100 justify-content-center align-items-center gap-2">
-                                                        <span className="d-md-none">{mode.name}</span>
+                                                    <span class="btn btn-sm btn-outline-secondary disabled d-flex w-100 justify-content-center align-items-center gap-2">
+                                                        <span class="d-md-none">{mode.name}</span>
                                                         <span>-</span>
                                                     </span>
                                                 )}
@@ -122,10 +129,10 @@ function MonthlyArchives() {
                                 ))}
                             </tbody>
                             <tfoot>
-                                <tr className="d-none d-md-table-row">
-                                    <td className="col-md-4 fw-bold">Total</td>
+                                <tr class="d-none d-md-table-row">
+                                    <td class="col-md-4 fw-bold">Total</td>
                                     {MODES.map((mode) => (
-                                        <td className="col-md-2 text-center" key={mode.key}>
+                                        <td class="col-md-2 text-center" key={mode.key}>
                                             {year.totals[mode.key]} Beatmapsets
                                         </td>
                                     ))}
