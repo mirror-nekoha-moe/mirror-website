@@ -34,6 +34,18 @@ export const emptyFilters = () => ({
 
 export const formatSize = (bytes) => (bytes / (1024 ** 2)).toFixed(2);
 
+const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+
+export const formatBytes = (bytes) => {
+    let value = bytes;
+    let unit = 0;
+    while (value >= 1024 && unit < BYTE_UNITS.length - 1) {
+        value = value / 1024;
+        unit++;
+    }
+    return `${value.toFixed(2)} ${BYTE_UNITS[unit]}`;
+};
+
 export const formatCount = (value) => (value ?? 0).toLocaleString('en-US');
 
 export const statusLabel = (set) => STATUS_LABELS[set.status] ?? 'Unknown';

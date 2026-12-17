@@ -26,16 +26,16 @@ export default function StarBadges({ set }) {
 
     if (min === max) {
         return (
-            <div className="d-flex flex-shrink-0" title="Star rating">
-                <span className="badge" style={starStyle(min, '50rem')}>{min.toFixed(2)}★</span>
+            <div className="star-badges d-flex flex-shrink-0 rounded-pill" title="Star rating">
+                <span className="badge shadow-none" style={starStyle(min, '50rem')}>{min.toFixed(2)}★</span>
             </div>
         );
     }
 
     return (
-        <div className="d-flex flex-shrink-0" title="Star rating">
-            <span className="badge" style={starStyle(min, '50rem 0 0 50rem')}>{min.toFixed(2)}★</span>
-            <span className="badge" style={starStyle(max, '0 50rem 50rem 0')}>{max.toFixed(2)}★</span>
+        <div className="star-badges d-flex flex-shrink-0 rounded-pill" title="Star rating">
+            <span className="badge shadow-none" style={starStyle(min, '50rem 0 0 50rem')}>{min.toFixed(2)}★</span>
+            <span className="badge shadow-none" style={starStyle(max, '0 50rem 50rem 0')}>{max.toFixed(2)}★</span>
         </div>
     );
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaTimes, FaDownload } from 'react-icons/fa';
+import { FaTimes, FaDownload, FaLayerGroup } from 'react-icons/fa';
 import { QueueContext } from './queueContext';
 import { formatSize } from './beatmapsetHelpers';
 
@@ -51,13 +51,14 @@ export default function QueueProvider({ children }) {
         <QueueContext.Provider value={{ add, addAll, isQueued }}>
             {children}
             {sets.length > 0 && (
-                <button type="button" className="btn btn-primary position-fixed top-50 end-0 translate-middle-y z-3 rounded-end-0" data-bs-toggle="offcanvas" data-bs-target="#download-queue">
-                    Queue ({sets.length})
+                <button type="button" title="Download Queue" className="btn btn-primary position-fixed top-50 end-0 translate-middle-y z-3 rounded-end-0 d-flex flex-column align-items-center gap-1 py-3" data-bs-toggle="offcanvas" data-bs-target="#download-queue">
+                    <FaLayerGroup />
+                    <span className="fw-bold">{sets.length}</span>
                 </button>
             )}
             <div className="offcanvas offcanvas-end" tabIndex="-1" id="download-queue">
                 <div className="offcanvas-header">
-                    <div className="h5 mb-0">Download Queue</div>
+                    <div className="h5 fw-bold mb-0">Download Queue</div>
                     <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" />
                 </div>
                 <div className="offcanvas-body d-flex flex-column gap-3 small">
@@ -68,7 +69,7 @@ export default function QueueProvider({ children }) {
                     {zips.length > 0 && (
                         <div className="d-flex flex-wrap gap-2">
                             {zips.map((zip, i) => (
-                                <a key={zip.url} className="btn btn-sm btn-success d-flex align-items-center gap-2" href={zip.url}>
+                                <a key={zip.url} className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={zip.url}>
                                     <FaDownload size={11} />
                                     <span>Zip {i + 1}: {zip.count} sets, {formatSize(zip.bytes)} MB</span>
                                 </a>
@@ -78,14 +79,15 @@ export default function QueueProvider({ children }) {
                     )}
 
                     {sets.length > 0 && (
-                        <div className="d-flex flex-column gap-1">
+                        <div className="d-flex flex-column gap-2">
                             {sets.map(set => (
-                                <div key={set.id} className="d-flex align-items-center gap-2">
-                                    <div className="text-truncate flex-grow-1">
-                                        <span className="text-white">{set.title}</span>
-                                        <span className="text-primary ms-2">{set.artist}</span>
+                                <div key={set.id} className="d-flex align-items-center gap-2 pe-2 rounded-3 bg-body-tertiary overflow-hidden">
+                                    <div className="search-list-thumb flex-shrink-0" style={{ backgroundImage: `url('https://assets.ppy.sh/beatmaps/${set.id}/covers/list.jpg')` }} />
+                                    <div className="flex-grow-1 lh-sm overflow-hidden">
+                                        <div className="text-white fw-bold text-truncate">{set.title}</div>
+                                        <div className="text-primary text-truncate">{set.artist}</div>
                                     </div>
-                                    <button className="btn btn-sm btn-danger py-0 px-1 d-flex align-items-center" title="Remove" onClick={() => remove(set)}>
+                                    <button className="btn btn-sm btn-danger p-2 d-flex align-items-center" title="Remove" onClick={() => remove(set)}>
                                         <FaTimes size={11} />
                                     </button>
                                 </div>

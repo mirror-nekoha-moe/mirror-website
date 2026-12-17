@@ -52,7 +52,7 @@ const boolLabel = (label, value) => {
 
 const FilterRow = ({ label, children }) => (
     <div className="d-sm-flex align-items-center mb-2">
-        <div className="fw-bold text-white flex-shrink-0 mb-1 mb-sm-0" style={{ width: 70 }}>{label}</div>
+        <div className="fw-bold text-primary flex-shrink-0 mb-1 mb-sm-0" style={{ width: 70 }}>{label}</div>
         <div className="d-flex flex-wrap gap-1">{children}</div>
     </div>
 );

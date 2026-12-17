@@ -21,7 +21,7 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
     }
 
     const date = cardDate(set);
-    const coverImage = `linear-gradient(90deg, rgba(20,20,30,0.95), rgba(20,20,30,0.8)), url('https://assets.ppy.sh/beatmaps/${set.id}/covers/cover.jpg')`;
+    const coverImage = `linear-gradient(90deg, rgba(20,20,30,0.95) 20%, rgba(20,20,30,0.6)), url('https://assets.ppy.sh/beatmaps/${set.id}/covers/cover.jpg')`;
 
     const handlePreview = (e) => {
         e.preventDefault();
@@ -35,7 +35,7 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
                 <Link to={`/beatmapset/${set.id}`} className="stretched-link" aria-label={set.title} />
 
                 <div className="beatmapset-card-bg flex-shrink-0 d-flex"
-                    style={{ width: 100, minHeight: 100, backgroundImage: `url('https://assets.ppy.sh/beatmaps/${set.id}/covers/list@2x.jpg')` }}
+                    style={{ width: 120, minHeight: 120, backgroundImage: `url('https://assets.ppy.sh/beatmaps/${set.id}/covers/list@2x.jpg')` }}
                 >
                     {set.mirror?.downloaded && (
                         <button className="card-thumb-play w-100 border-0 d-flex align-items-center justify-content-center text-white position-relative"
