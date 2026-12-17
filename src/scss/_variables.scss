@@ -26,6 +26,10 @@ $headings-font-weight: 700;
 $dropdown-bg: var(--bs-secondary-bg);
 $dropdown-link-active-color: black;
 
+$tooltip-color: var(--bs-body-color);
+$tooltip-bg: var(--bs-secondary-bg);
+$tooltip-opacity: 1;
+
 $navbar-height: 60px;
 $navbar-light-color: var(--bs-body-color);
 $navbar-light-hover-color: $primary;

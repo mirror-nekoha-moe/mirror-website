@@ -24,6 +24,7 @@ import Account from './pages/account.jsx';
 
 // Bootstrap
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import './components/tooltips.js';
 
 // SCSS
 import './scss/theme.scss'
