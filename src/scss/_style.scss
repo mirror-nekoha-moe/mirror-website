@@ -11,6 +11,51 @@ a {
     }
 }
 
+.top-container .navbar {
+    min-height: $navbar-height;
+}
+
+.sticky-filters {
+    top: $navbar-height;
+    z-index: 20;
+}
+
+.year-section {
+    scroll-margin-top: $navbar-height + 16px;
+}
+
+.cover-wall {
+    mask-image: linear-gradient(black, transparent);
+}
+
+.cover-wall-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.cover-wall-item {
+    aspect-ratio: 400 / 140;
+}
+
+.hero-content {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+}
+
+.player {
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.8);
+}
+
+.player-range {
+    &::-webkit-slider-runnable-track {
+        background: linear-gradient(to right, $primary var(--progress), var(--bs-secondary-bg) var(--progress));
+    }
+
+    &::-moz-range-progress {
+        height: 0.5rem;
+        border-radius: 1rem;
+        background-color: $primary;
+    }
+}
+
 // Beatmapset Cards
 .beatmapset-card-bg {
     background-size: cover;
@@ -62,6 +107,10 @@ a {
     border-color: $primary;
 }
 
+.badge, .star-badges {
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+}
+
 .status-badge {
     color: black;
     font-weight: 700;
@@ -110,17 +159,14 @@ a {
 }
 
 .search-list-row {
-    border-radius: 6px;
-
     &:hover {
-        background-color: rgba(255, 255, 255, 0.05);
+        background-color: $body-secondary-bg-dark !important;
     }
 }
 
 .search-list-thumb {
-    width: 72px;
-    height: 40px;
-    border-radius: 4px;
+    width: 96px;
+    height: 52px;
     background-size: cover;
     background-position: center;
     background-color: rgba(255, 255, 255, 0.08);
