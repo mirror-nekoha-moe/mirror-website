@@ -36,18 +36,20 @@ createRoot(document.getElementById('root')).render(
             <PreviewProvider>
             <QueueProvider>
                 <Navbar />
-                <Routes>
-                    <Route path="/" element={<Index />} />
-                    <Route path="/search" element={<Search />} />
-                    <Route path="/monitor" element={<Monitor />} />
-                    <Route path="/beatmapset/:id" element={<BeatmapSet />} />
-                    <Route path="/archives" element={<Archives />} />
-                    <Route path="/archives/monthly" element={<MonthlyArchives />} />
-                    <Route path="/archives/yearly" element={<YearlyArchives />} />
-                    <Route path="/info" element={<Info />} />
-                    <Route path="/account" element={<Account />} />
-                    <Route path="*" element={<Error />} />
-                </Routes>
+                <div className="flex-grow-1">
+                    <Routes>
+                        <Route path="/" element={<Index />} />
+                        <Route path="/search" element={<Search />} />
+                        <Route path="/monitor" element={<Monitor />} />
+                        <Route path="/beatmapset/:id" element={<BeatmapSet />} />
+                        <Route path="/archives" element={<Archives />} />
+                        <Route path="/archives/monthly" element={<MonthlyArchives />} />
+                        <Route path="/archives/yearly" element={<YearlyArchives />} />
+                        <Route path="/info" element={<Info />} />
+                        <Route path="/account" element={<Account />} />
+                        <Route path="*" element={<Error />} />
+                    </Routes>
+                </div>
                 <Footer />
             </QueueProvider>
             </PreviewProvider>
