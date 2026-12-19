@@ -1,8 +1,25 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+const apiDocsIndex = {
+    name: 'api-docs-index',
+    configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+            if (req.url === '/docs') {
+                res.writeHead(301, { Location: '/docs/' });
+                res.end();
+                return;
+            }
+            if (req.url === '/docs/') {
+                req.url = '/docs/index.html';
+            }
+            next();
+        });
+    },
+};
+
 export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), apiDocsIndex],
     css: {
         preprocessorOptions: {
             scss: {

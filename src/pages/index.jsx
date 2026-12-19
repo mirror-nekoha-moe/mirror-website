@@ -1,7 +1,7 @@
 import nekohaImage from '../img/nekoha.webp';
 
 import { useState, useEffect } from 'react'
-import { FaDiscord, FaGithub } from 'react-icons/fa';
+import { FaBook, FaDiscord } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router-dom';
 import BeatmapsetCard from '../components/BeatmapsetCard';
 import CoverWall from '../components/CoverWall';
@@ -102,8 +102,8 @@ function Index() {
                                     <FaDiscord />
                                     <span>Join Discord</span>
                                 </a>
-                                <a class="btn btn-success d-flex align-items-center gap-2" href="https://github.com/mirror-nekoha-moe/mirror-server/blob/master/README.MD" target="_blank" rel="noopener noreferrer">
-                                    <FaGithub />
+                                <a class="btn btn-success d-flex align-items-center gap-2" href="/docs/" target="_blank">
+                                    <FaBook />
                                     <span>API Documentation</span>
                                 </a>
                             </div>

@@ -105,7 +105,7 @@ function Info() {
                 <div className="card card-body">
                     <p className="h5 card-title">API</p>
                     <p>
-                        Full docs with every field are on <a href="https://github.com/mirror-nekoha-moe/mirror-server#readme" target="_blank">GitHub</a>.
+                        API is documented on <a href="/docs/" target="_blank">this</a> page.
                     </p>
                     <div className="d-flex flex-column">
                         {ENDPOINTS.map(item => (

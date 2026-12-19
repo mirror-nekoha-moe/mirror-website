@@ -13,6 +13,7 @@ sitemap.write({ url: '/archives', changefreq: 'monthly', priority: 0.5 });
 sitemap.write({ url: '/archives/monthly', changefreq: 'monthly', priority: 0.5 });
 sitemap.write({ url: '/archives/yearly', changefreq: 'yearly', priority: 0.5 });
 sitemap.write({ url: '/info', changefreq: 'monthly', priority: 0.5 });
+sitemap.write({ url: '/docs/', changefreq: 'monthly', priority: 0.5 });
 
 sitemap.end();
 

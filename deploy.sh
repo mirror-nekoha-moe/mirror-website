@@ -1,4 +1,15 @@
-#!/usr/bin/env bash
+#!/bin/bash
+
+cd "$(dirname "$0")" || exit 1
+
+build_api_docs() {
+    (cd ../mirror-server && npx apidoc -i src/ -o "../mirror-website/$1") || { echo "API docs generation failed"; exit 1; }
+}
+
+if [ "$1" = "dev" ]; then
+    build_api_docs public/docs
+    exit 0
+fi
 
 if [ "$EUID" -ne 0 ]; then
     echo "Run as root: sudo ./deploy.sh prod"
@@ -8,7 +19,7 @@ fi
 if [ "$1" = "prod" ]; then
     TARGET=/var/www/mirror.nekoha.moe/
 else
-    echo "Usage: ./deploy.sh prod"
+    echo "Usage: ./deploy.sh prod|dev"
     exit 1
 fi
 
@@ -17,6 +28,8 @@ npm run build || { echo "Build failed"; exit 1; }
 
 # Generate sitemap in dist/
 node gen-sitemap.js || { echo "Sitemap generation failed"; exit 1; }
+
+build_api_docs dist/docs
 
 sudo mkdir -p $TARGET
 
