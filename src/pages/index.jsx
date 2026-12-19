@@ -10,7 +10,6 @@ import { formatBytes, formatCount } from '../components/beatmapsetHelpers';
 import { usePreview } from '../components/previewContext';
 
 const LATEST_COUNT = 6;
-const WALL_COUNT = 80;
 
 function Index() {
     const navigate = useNavigate();
@@ -19,7 +18,6 @@ function Index() {
     const [stats, setStats] = useState(null);
     const [error, setError] = useState(null);
     const [latest, setLatest] = useState([]);
-    const [mostPlayed, setMostPlayed] = useState([]);
     const [dataServed, setDataServed] = useState(null);
     const [requestsPerSecond, setRequestsPerSecond] = useState(null);
 
@@ -38,11 +36,6 @@ function Index() {
             .then(data => setLatest(data.beatmapsets))
             .catch(() => {});
 
-        fetch('/api/beatmapsets/search?sort=plays&order=desc')
-            .then(r => r.json())
-            .then(data => setMostPlayed(data.beatmapsets))
-            .catch(() => {});
-
         fetch('/api/data-served')
             .then(r => r.json())
             .then(data => setDataServed(data))
@@ -58,13 +51,6 @@ function Index() {
         e.preventDefault();
         navigate(`/search?q=${encodeURIComponent(query)}`);
     };
-
-    const coverIds = [];
-    for (const set of mostPlayed.slice(0, WALL_COUNT)) {
-        if (!set.nsfw) {
-            coverIds.push(set.id);
-        }
-    }
 
     const numbers = [];
     if (stats) {
@@ -88,7 +74,7 @@ function Index() {
             <link rel="canonical" href="https://mirror.nekoha.moe/" />
 
             <div class="position-relative">
-                <CoverWall ids={coverIds} />
+                <CoverWall />
                 <div class="container position-relative py-5">
                     <div class="row justify-content-center align-items-center g-4 py-lg-5 hero-content">
                         <div class="col-5 col-md-3 col-lg-2">
