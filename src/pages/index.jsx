@@ -19,6 +19,7 @@ function Index() {
     const [stats, setStats] = useState(null);
     const [error, setError] = useState(null);
     const [latest, setLatest] = useState([]);
+    const [mostPlayed, setMostPlayed] = useState([]);
     const [dataServed, setDataServed] = useState(null);
     const [requestsPerSecond, setRequestsPerSecond] = useState(null);
 
@@ -35,6 +36,11 @@ function Index() {
         fetch('/api/beatmapsets/search?status=ranked&sort=ranked&order=desc')
             .then(r => r.json())
             .then(data => setLatest(data.beatmapsets))
+            .catch(() => {});
+
+        fetch('/api/beatmapsets/search?sort=plays&order=desc')
+            .then(r => r.json())
+            .then(data => setMostPlayed(data.beatmapsets))
             .catch(() => {});
 
         fetch('/api/data-served')
@@ -54,7 +60,7 @@ function Index() {
     };
 
     const coverIds = [];
-    for (const set of latest.slice(0, WALL_COUNT)) {
+    for (const set of mostPlayed.slice(0, WALL_COUNT)) {
         if (!set.nsfw) {
             coverIds.push(set.id);
         }
