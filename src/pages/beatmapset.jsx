@@ -214,7 +214,7 @@ export default function BeatmapSet() {
                             </button>
                         )}
                         {!data.mirror?.downloaded && (
-                            <span className="badge bg-danger">Not downloaded by the mirror yet</span>
+                            <span className="btn btn-sm btn-danger pe-none">Not downloaded by the mirror yet</span>
                         )}
                         <a className="btn btn-sm btn-primary d-flex align-items-center gap-2" href={`osu://s/${data.id}`}>
                             <FaDownload className="text-black" /> osu!direct
