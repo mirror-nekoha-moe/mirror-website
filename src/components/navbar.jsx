@@ -1,5 +1,6 @@
 import nekohaImage from '../img/nekoha.webp';
 
+import { SiKofi } from 'react-icons/si';
 import { useLocation, useNavigate } from "react-router-dom";
 import { useUser } from './userContext';
 
@@ -68,6 +69,9 @@ const Navbar = () => {
                                 <a href="https://osufy.nekoha.moe" class="nav-link" target="_blank">Beatmap Music Player</a>
                             </li>
                             <li class="nav-item ms-lg-auto">
+                                <a href="https://ko-fi.com/railgun_osu" class="btn btn-sm btn-danger d-inline-flex align-items-center gap-2 px-3 my-2 my-lg-0" target="_blank"><SiKofi />Ko-fi</a>
+                            </li>
+                            <li class="nav-item">
                                 {!loading && !user && (
                                     <a href="/account" class="btn btn-sm btn-primary px-3 my-2 my-lg-0" onClick={(e) => handleLinkClick(e, "/account")}>Login</a>
                                 )}

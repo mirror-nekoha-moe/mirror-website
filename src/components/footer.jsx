@@ -2,6 +2,7 @@ import nekohaImage from '../img/nekoha.webp';
 
 import dayjs from 'dayjs';
 import { FaChartLine, FaDiscord, FaGithub } from 'react-icons/fa';
+import { SiKofi } from 'react-icons/si';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
@@ -16,6 +17,7 @@ const Footer = () => {
                 <div class="d-flex flex-wrap justify-content-center gap-4 ms-md-auto">
                     <a class="d-flex align-items-center gap-2" href="https://discord.gg/QNCmZBqwBQ" target="_blank"><FaDiscord />Discord Server</a>
                     <a class="d-flex align-items-center gap-2" href="https://github.com/mirror-nekoha-moe" target="_blank"><FaGithub />GitHub</a>
+                    <a class="d-flex align-items-center gap-2" href="https://ko-fi.com/railgun_osu" target="_blank"><SiKofi />Ko-fi</a>
                     <Link class="d-flex align-items-center gap-2" to="/monitor"><FaChartLine />Monitor</Link>
                 </div>
             </div>
