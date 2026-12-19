@@ -25,5 +25,5 @@ dist-ssr
 
 node_modules/
 .env
-img/covers/*
-!img/covers/.gitkeep
+src/img/covers/*
+!src/img/covers/.gitkeep
