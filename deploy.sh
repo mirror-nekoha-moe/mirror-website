@@ -3,7 +3,15 @@
 cd "$(dirname "$0")" || exit 1
 
 build_api_docs() {
-    (cd ../mirror-server && npx apidoc -i src/ -o "../mirror-website/$1") || { echo "API docs generation failed"; exit 1; }
+    rm -rf "$1"
+    mkdir -p "$1"
+    (cd ../mirror-server && npx swagger-jsdoc -d openapi.yaml 'src/**/*.ts' -o "../mirror-website/$1/openapi.json") || { echo "API docs generation failed"; exit 1; }
+
+    local SWAGGER_UI=node_modules/swagger-ui-dist
+    cp $SWAGGER_UI/index.html $SWAGGER_UI/index.css $SWAGGER_UI/swagger-ui.css "$1/"
+    cp $SWAGGER_UI/swagger-ui-bundle.js $SWAGGER_UI/swagger-ui-standalone-preset.js "$1/"
+    cp $SWAGGER_UI/favicon-16x16.png $SWAGGER_UI/favicon-32x32.png "$1/"
+    cp api-docs/swagger-initializer.js "$1/"
 }
 
 if [ "$1" = "dev" ]; then
