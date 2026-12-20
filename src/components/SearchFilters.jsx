@@ -4,15 +4,16 @@ import { STATUS_LABELS, MODES, BOOL_FILTERS } from './beatmapsetHelpers';
 const STATUSES = ['ranked', 'approved', 'loved', 'qualified', 'pending', 'graveyard', 'wip'];
 
 const SORT_OPTIONS = [
-    { value: 'updated',    label: 'Last Updated' },
     { value: 'ranked',     label: 'Ranked Date' },
+    { value: 'updated',    label: 'Last Updated' },
     { value: 'submitted',  label: 'Submitted Date' },
     { value: 'title',      label: 'Title' },
     { value: 'artist',     label: 'Artist' },
     { value: 'creator',    label: 'Creator' },
     { value: 'bpm',        label: 'BPM' },
     { value: 'favourites', label: 'Favourites' },
-    { value: 'difficulty', label: 'Diff Count' },
+    { value: 'difficulty', label: 'Difficulty' },
+    { value: 'diffs',      label: 'Diff Count' },
     { value: 'size',       label: 'File Size' },
     { value: 'plays',      label: 'Play Count' },
     { value: 'rating',     label: 'Rating' },

@@ -4,17 +4,71 @@ import { FaThLarge, FaList } from 'react-icons/fa';
 import BeatmapsetCard from '../components/BeatmapsetCard';
 import BeatmapsetListRow from '../components/BeatmapsetListRow';
 import SearchFilters from '../components/SearchFilters';
-import { BOOL_FILTERS, emptyFilters } from '../components/beatmapsetHelpers';
+import { BOOL_FILTERS, MODES, STATUS_LABELS, emptyFilters } from '../components/beatmapsetHelpers';
 import { usePreview } from '../components/previewContext';
 import { useQueue } from '../components/queueContext';
+
+function filtersFromUrl(params) {
+    const filters = emptyFilters();
+
+    const mode = MODES[Number(params.get('m'))];
+    if (params.has('m') && mode) {
+        filters.mode = [mode.key];
+    }
+
+    const status = params.get('s');
+    if (status === 'ranked') {
+        filters.status = ['ranked', 'approved'];
+    } else if (status === 'any') {
+        filters.status = [];
+    } else if (STATUS_LABELS[status]) {
+        filters.status = [status];
+    }
+
+    const sort = params.get('sort');
+    if (sort) {
+        const [field, order] = sort.split('_');
+        filters.sort = field;
+        if (order) {
+            filters.order = order;
+        }
+    }
+
+    const extras = (params.get('e') ?? '').split('.');
+    if (extras.includes('video')) {
+        filters.bools.video = 'true';
+    }
+    if (extras.includes('storyboard')) {
+        filters.bools.storyboard = 'true';
+    }
+    const general = (params.get('c') ?? '').split('.');
+    if (general.includes('spotlights')) {
+        filters.bools.spotlight = 'true';
+    }
+    if (params.get('nsfw') === 'false') {
+        filters.bools.nsfw = 'false';
+    }
+    return filters;
+}
+
+function queryFromUrl(params) {
+    let query = params.get('q') ?? '';
+    if (params.get('g')) {
+        query += ` genre=${params.get('g')}`;
+    }
+    if (params.get('l')) {
+        query += ` language=${params.get('l')}`;
+    }
+    return query.trim();
+}
 
 export default function BeatmapsetSearch() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
 
     const saved = useLocation().state;
-    const initialQuery = saved?.query ?? searchParams.get('q') ?? '';
-    const initialFilters = saved?.filters ?? emptyFilters();
+    const initialQuery = saved?.query ?? queryFromUrl(searchParams);
+    const initialFilters = saved?.filters ?? filtersFromUrl(searchParams);
     const [query, setQuery]      = useState(initialQuery);
     const [filters, setFilters]  = useState(initialFilters);
     const [view, setView]        = useState(saved?.view ?? 'cards');
