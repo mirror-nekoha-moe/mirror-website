@@ -3,6 +3,7 @@ window.onload = function() {
         url: "openapi.json",
         dom_id: "#swagger-ui",
         deepLinking: true,
+        syntaxHighlight: false,
         presets: [
             SwaggerUIBundle.presets.apis,
             SwaggerUIStandalonePreset
