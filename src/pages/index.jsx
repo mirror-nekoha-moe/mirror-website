@@ -56,7 +56,6 @@ function Index() {
     if (stats) {
         numbers.push(['Beatmapsets', formatCount(Number(stats.beatmapset_count))]);
         numbers.push(['Beatmaps', formatCount(Number(stats.beatmap_count))]);
-        numbers.push(['Missing', formatCount(Number(stats.missing_beatmapsets))]);
         numbers.push(['Latest Set ID', stats.last_beatmapset_id]);
         numbers.push(['Stored', formatBytes(Number(stats.total_size))]);
     }
