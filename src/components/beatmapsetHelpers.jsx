@@ -30,7 +30,7 @@ const emptyBools = () => ({
 
 export const emptyFilters = () => ({
     status: ['ranked', 'approved', 'loved'], mode: [], bools: emptyBools(),
-    sort: 'updated', order: 'desc',
+    sort: 'ranked', order: 'desc',
 });
 
 export const formatSize = (bytes) => (bytes / (1024 ** 2)).toFixed(2);
