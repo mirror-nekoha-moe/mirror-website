@@ -18,7 +18,7 @@ export default function BeatmapsetListRow({ set, playing, onPreview }) {
             >
                 {previewIcon(playing, 11)}
             </button>
-            <Link className="flex-grow-1 text-decoration-none lh-sm" style={{ minWidth: 0 }} to={`/beatmapset/${set.id}`}>
+            <Link className="flex-grow-1 text-decoration-none lh-sm" style={{ minWidth: 0 }} to={`/beatmapsets/${set.id}`}>
                 <div className="text-white fw-bold text-truncate">{set.title}</div>
                 <div className="small text-truncate">
                     <span className="text-primary">{set.artist}</span>

@@ -97,7 +97,7 @@ export default function BeatmapsetSearch() {
     }, [fetchPage]);
 
     const saveSearch = (query, filters, view) => {
-        navigate('/search', { replace: true, state: { query, filters, view } });
+        navigate('/beatmapsets', { replace: true, state: { query, filters, view } });
     };
 
     const runSearch = (q, f) => {
@@ -150,7 +150,7 @@ export default function BeatmapsetSearch() {
             <title>Search osu! Beatmaps | Nekoha</title>
             <meta name="robots" content="noindex, nofollow" />
             <meta name="description" content="Search and download osu! beatmapsets." />
-            <link rel="canonical" href="https://mirror.nekoha.moe/search" />
+            <link rel="canonical" href="https://mirror.nekoha.moe/beatmapsets" />
             <div className="container pt-4 pb-3">
                 <h1 className="h2">Beatmaps</h1>
                 <div>

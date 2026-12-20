@@ -34,7 +34,7 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
     return (
         <div className={wrapClass}>
             <div className="beatmapset-card-hoverable position-relative h-100 d-flex rounded-3 border border-secondary-subtle overflow-hidden bg-body-tertiary">
-                <Link to={`/beatmapset/${set.id}`} className="stretched-link" aria-label={set.title} />
+                <Link to={`/beatmapsets/${set.id}`} className="stretched-link" aria-label={set.title} />
 
                 <div className="beatmapset-card-bg flex-shrink-0 d-flex"
                     style={{ width: 120, minHeight: 120, backgroundImage: `url('https://assets.ppy.sh/beatmaps/${set.id}/covers/list@2x.jpg')` }}
@@ -124,7 +124,7 @@ export default function BeatmapsetCard({ set, playing, onPreview }) {
             </div>
 
             {set.beatmaps?.length > 0 && (
-                <Link className="card-diffs d-none position-absolute top-100 start-0 end-0 z-3 overflow-auto text-reset bg-body-tertiary border border-primary border-top-0 rounded-bottom-3 p-2 small" style={{ maxHeight: 300 }} to={`/beatmapset/${set.id}`}>
+                <Link className="card-diffs d-none position-absolute top-100 start-0 end-0 z-3 overflow-auto text-reset bg-body-tertiary border border-primary border-top-0 rounded-bottom-3 p-2 small" style={{ maxHeight: 300 }} to={`/beatmapsets/${set.id}`}>
                     {sortedBeatmaps(set).map(beatmap => (
                         <div key={beatmap.id} className="d-flex align-items-center gap-2 py-1">
                             {modeIcon(beatmap.mode)}

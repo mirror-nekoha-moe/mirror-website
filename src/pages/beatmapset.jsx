@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FaDownload, FaPlay, FaPause, FaHeart, FaRegPlayCircle } from 'react-icons/fa';
 import { usePreview } from '../components/previewContext';
@@ -80,6 +80,8 @@ function toggleSpoiler(e) {
 
 export default function BeatmapSet() {
     const { id } = useParams();
+    const { hash } = useLocation();
+    const navigate = useNavigate();
     const [data, setData] = useState(null);
     const [selectedDiff, setSelectedDiff] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -105,7 +107,12 @@ export default function BeatmapSet() {
                 const res = await axios.get(`/api/beatmapsets/${beatmapsetId}`);
                 res.data.beatmaps.sort((a, b) => b.difficulty_rating - a.difficulty_rating);
                 setData(res.data);
-                setSelectedDiff(res.data.beatmaps[0]);
+                const hashId = Number(hash.split('/')[1]);
+                let diff = res.data.beatmaps.find(beatmap => beatmap.id === hashId);
+                if (!diff) {
+                    diff = res.data.beatmaps[0];
+                }
+                setSelectedDiff(diff);
             } catch {
                 setError('Failed to load beatmapset');
             } finally {
@@ -114,6 +121,11 @@ export default function BeatmapSet() {
         };
         fetchBeatmapset();
     }, [id]);
+
+    const selectDiff = (diff) => {
+        setSelectedDiff(diff);
+        navigate({ hash: `${diff.mode}/${diff.id}` }, { replace: true });
+    };
 
     if (loading) {
         return (
@@ -146,7 +158,7 @@ export default function BeatmapSet() {
             <title>{`${data.artist} - ${data.title} | Nekoha`}</title>
             <meta name="robots" content="noindex, nofollow" />
             <meta name="description" content={`Download ${data.artist} - ${data.title} mapped by ${data.creator}`} />
-            <link rel="canonical" href={`https://mirror.nekoha.moe/beatmapset/${data.id}`} />
+            <link rel="canonical" href={`https://mirror.nekoha.moe/beatmapsets/${data.id}`} />
 
             <div className="beatmapset-card-bg py-5" style={{ backgroundImage: headerBackground }}>
                 <div className="container">
@@ -238,7 +250,7 @@ export default function BeatmapSet() {
                                         buttonClass = 'btn btn-sm btn-primary d-flex align-items-center gap-2 text-start';
                                     }
                                     return (
-                                        <button key={diff.id} onClick={() => setSelectedDiff(diff)} className={buttonClass}>
+                                        <button key={diff.id} onClick={() => selectDiff(diff)} className={buttonClass}>
                                             {modeIcon(diff.mode)}
                                             <span className="badge flex-shrink-0" style={starStyle(diff.difficulty_rating ?? 0, '50rem')}>
                                                 {formatNumber(diff.difficulty_rating, 2)}★

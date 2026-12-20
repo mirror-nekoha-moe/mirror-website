@@ -43,7 +43,6 @@ const SEARCH_KEYS = [
 
 const ENDPOINTS = [
     { path: '/d/{id}', text: 'Download a beatmapset (.osz), add ?noVideo=1 to skip the video' },
-    { path: '/b/{id}', text: 'Download the beatmapset of a beatmap id' },
     { path: '/api/zip?ids=1,3,4', text: 'Download up to 100 beatmapsets as one zip' },
     { path: '/api/beatmapsets/{id}', text: 'Beatmapset metadata like osu! api v2' },
     { path: '/api/beatmapsets/{id}/download', text: 'Same as /d/{id}' },
@@ -87,7 +86,7 @@ function Info() {
                 <div className="card card-body mb-3">
                     <p className="h5 card-title">Search Syntax</p>
                     <p>
-                        Type filters into the <Link to="/search">search bar</Link> next to normal words.
+                        Type filters into the <Link to="/beatmapsets">search bar</Link> next to normal words.
                         They work with <span className="text-primary">= != &gt; &gt;= &lt; &lt;=</span> and <span className="text-primary">:</span> works like =.
                         Example: <span className="text-primary">camellia stars&gt;6 status=ranked length&lt;180</span>
                     </p>

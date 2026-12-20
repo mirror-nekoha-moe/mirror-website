@@ -49,7 +49,7 @@ function Index() {
 
     const handleSearch = (e) => {
         e.preventDefault();
-        navigate(`/search?q=${encodeURIComponent(query)}`);
+        navigate(`/beatmapsets?q=${encodeURIComponent(query)}`);
     };
 
     const numbers = [];
@@ -96,7 +96,7 @@ function Index() {
                                 <button class="btn btn-primary" type="submit">Search</button>
                             </form>
                             <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
-                                <Link class="btn btn-primary" to="/search">Browse Beatmaps</Link>
+                                <Link class="btn btn-primary" to="/beatmapsets">Browse Beatmaps</Link>
                                 <a class="btn btn-info text-white d-flex align-items-center gap-2" href="https://discord.gg/QNCmZBqwBQ" target="_blank" rel="noopener noreferrer">
                                     <FaDiscord />
                                     <span>Join Discord</span>

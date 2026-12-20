@@ -9,7 +9,7 @@ export default function Error() {
                     <p>Invalid URL, Path or Page</p>
                     <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-primary" href="/">Home</a>
-                        <a class="btn btn-primary" href="/search">Browse Beatmaps</a>
+                        <a class="btn btn-primary" href="/beatmapsets">Browse Beatmaps</a>
                     </div>
                 </div>
             </div>
