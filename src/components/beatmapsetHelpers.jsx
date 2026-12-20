@@ -14,6 +14,7 @@ export const BOOL_FILTERS = [
     { key: 'storyboard',  label: 'Storyboard' },
     { key: 'nsfw',        label: 'NSFW' },
     { key: 'spotlight',   label: 'Spotlight' },
+    { key: 'featured',    label: 'Featured Artist' },
     { key: 'scoreable',   label: 'Scoreable' },
     { key: 'lazer',       label: 'Lazer Only' },
     { key: 'unavailable', label: 'Unavailable' },
@@ -24,7 +25,7 @@ export const BOOL_FILTERS = [
 
 // '' means any
 const emptyBools = () => ({
-    video: '', storyboard: '', nsfw: '', spotlight: '', scoreable: '',
+    video: '', storyboard: '', nsfw: '', spotlight: '', featured: '', scoreable: '',
     lazer: '', unavailable: '', dmca: '', deleted: '', downloaded: 'true',
 });
 

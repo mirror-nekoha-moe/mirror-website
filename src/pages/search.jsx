@@ -45,6 +45,9 @@ function filtersFromUrl(params) {
     if (general.includes('spotlights')) {
         filters.bools.spotlight = 'true';
     }
+    if (general.includes('featured_artists')) {
+        filters.bools.featured = 'true';
+    }
     if (params.get('nsfw') === 'false') {
         filters.bools.nsfw = 'false';
     }
