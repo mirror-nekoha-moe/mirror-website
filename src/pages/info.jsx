@@ -38,6 +38,7 @@ const SEARCH_KEYS = [
     { key: 'title artist creator tags source diff', example: 'creator="some mapper"', text: 'Text fields, quotes for spaces' },
     { key: 'id map user track', example: 'user=2', text: 'Beatmapset, beatmap, mapper or featured artist track id' },
     { key: 'pack', example: 'pack=S1000', text: 'Beatmap pack tag' },
+    { key: 'tag', example: 'tag="style/clean"', text: 'osu! user tag name or id' },
     { key: 'md5', example: 'md5=233f5509...', text: 'Checksum of the .osu file' },
 ];
 
