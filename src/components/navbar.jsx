@@ -53,7 +53,7 @@ const Navbar = () => {
                             </li>
                             <li class="nav-item dropdown">
                                 <a href="/archives" class={`nav-link dropdown-toggle ${archivesClass}`} role="button" data-bs-toggle="dropdown" aria-expanded="false">Archives</a>
-                                <ul class="dropdown-menu shadow">
+                                <ul class="dropdown-menu">
                                     <li>
                                         <a href="/archives/monthly" class="dropdown-item nav-link" onClick={(e) => handleLinkClick(e, "/archives/monthly")}>Monthly</a>
                                     </li>

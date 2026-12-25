@@ -201,3 +201,10 @@ a {
 .bg-pink {
     background-color: $pink !important;
 }
+
+@include media-breakpoint-down(lg) {
+    .navbar .dropdown-menu {
+        background-color: transparent;
+        padding: 0 0 0 1rem;
+    }
+}
