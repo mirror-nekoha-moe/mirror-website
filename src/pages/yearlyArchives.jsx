@@ -8,8 +8,8 @@ const MODES = [
     { key: 'mania', name: 'Mania' },
 ];
 
-const BYTES_PER_MB = 1024 * 1024;
-const BYTES_PER_GB = 1024 * 1024 * 1024;
+const BYTES_PER_MB = 1000 * 1000;
+const BYTES_PER_GB = 1000 * 1000 * 1000;
 
 function formatSize(bytes) {
     if (bytes < BYTES_PER_GB) {

@@ -33,7 +33,7 @@ function StatBar({ label, value, max = 10 }) {
 }
 
 function toMb(bytes) {
-    return (bytes / (1024 ** 2)).toFixed(2);
+    return (bytes / (1000 ** 2)).toFixed(2);
 }
 
 function yesNo(value) {

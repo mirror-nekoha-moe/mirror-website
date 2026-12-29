@@ -34,15 +34,15 @@ export const emptyFilters = () => ({
     sort: 'ranked', order: 'desc',
 });
 
-export const formatSize = (bytes) => (bytes / (1024 ** 2)).toFixed(2);
+export const formatSize = (bytes) => (bytes / (1000 ** 2)).toFixed(2);
 
 const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
 
 export const formatBytes = (bytes) => {
     let value = bytes;
     let unit = 0;
-    while (value >= 1024 && unit < BYTE_UNITS.length - 1) {
-        value = value / 1024;
+    while (value >= 1000 && unit < BYTE_UNITS.length - 1) {
+        value = value / 1000;
         unit++;
     }
     return `${value.toFixed(2)} ${BYTE_UNITS[unit]}`;
