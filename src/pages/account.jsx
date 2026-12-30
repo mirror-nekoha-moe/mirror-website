@@ -39,6 +39,17 @@ function Account() {
             .catch(err => setError(err.message));
     };
 
+    const enterGiveaway = () => {
+        setError(null);
+        fetch('/api/auth/giveaway', { method: 'POST' })
+            .then(response => {
+                if (!response.ok)
+                    throw new Error('Failed to enter giveaway');
+                setUser({ ...user, giveaway_entered: true });
+            })
+            .catch(err => setError(err.message));
+    };
+
     const logout = () => {
         setError(null);
         fetch('/api/auth/logout', { method: 'POST' })
@@ -82,6 +93,16 @@ function Account() {
                                 <img src={user.avatar_url} width="64" height="64" className="rounded" alt="" />
                                 <a className="h5 mb-0 text-truncate" href={`https://osu.ppy.sh/users/${user.id}`} target="_blank">{user.username}</a>
                                 <button type="button" className="btn btn-danger ms-auto" onClick={logout}>Logout</button>
+                            </div>
+                        </div>
+
+                        <div className="card card-body mb-3">
+                            <p className="h5 card-title">osu! supporter giveaway</p>
+                            <div>
+                                <button type="button" className="btn btn-primary" onClick={enterGiveaway} disabled={user.giveaway_entered}>
+                                    {user.giveaway_entered && 'Entered'}
+                                    {!user.giveaway_entered && 'Enter giveaway'}
+                                </button>
                             </div>
                         </div>
 
