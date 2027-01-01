@@ -19,6 +19,7 @@ import BeatmapSet from './pages/beatmapset.jsx';
 import Archives from './pages/archives.jsx';
 import MonthlyArchives from './pages/monthlyArchives.jsx';
 import YearlyArchives from './pages/yearlyArchives.jsx';
+import Collections from './pages/collections.jsx';
 import Info from './pages/info.jsx';
 import Account from './pages/account.jsx';
 
@@ -43,6 +44,7 @@ createRoot(document.getElementById('root')).render(
                         <Route path="/beatmapsets" element={<Search />} />
                         <Route path="/monitor" element={<Monitor />} />
                         <Route path="/beatmapsets/:id" element={<BeatmapSet />} />
+                        <Route path="/collections" element={<Collections />} />
                         <Route path="/archives" element={<Archives />} />
                         <Route path="/archives/monthly" element={<MonthlyArchives />} />
                         <Route path="/archives/yearly" element={<YearlyArchives />} />

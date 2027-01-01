@@ -51,6 +51,9 @@ const Navbar = () => {
                             <li class="nav-item">
                                 <a href="/beatmapsets" class={`nav-link ${activeClass("/beatmapsets")}`} onClick={(e) => handleLinkClick(e, "/beatmapsets")}>Beatmaps</a>
                             </li>
+                            <li class="nav-item">
+                                <a href="/collections" class={`nav-link ${activeClass("/collections")}`} onClick={(e) => handleLinkClick(e, "/collections")}>Collections</a>
+                            </li>
                             <li class="nav-item dropdown">
                                 <a href="/archives" class={`nav-link dropdown-toggle ${archivesClass}`} role="button" data-bs-toggle="dropdown" aria-expanded="false">Archives</a>
                                 <ul class="dropdown-menu">

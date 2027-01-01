@@ -30,6 +30,15 @@ function Archives() {
                             </div>
                         </div>
                     </div>
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <p class="h5 card-title">Collections</p>
+                                <p>.osdb or osu! stable collection.db per year.</p>
+                                <Link class="btn btn-primary mt-auto" to="/archives/collections">Collections</Link>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </>
