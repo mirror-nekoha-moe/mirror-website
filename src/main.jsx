@@ -22,6 +22,7 @@ import YearlyArchives from './pages/yearlyArchives.jsx';
 import Collections from './pages/collections.jsx';
 import Info from './pages/info.jsx';
 import Account from './pages/account.jsx';
+import Admin from './pages/admin.jsx';
 
 // Bootstrap
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
@@ -50,6 +51,7 @@ createRoot(document.getElementById('root')).render(
                         <Route path="/archives/yearly" element={<YearlyArchives />} />
                         <Route path="/info" element={<Info />} />
                         <Route path="/account" element={<Account />} />
+                        <Route path="/admin" element={<Admin />} />
                         <Route path="*" element={<Error />} />
                     </Routes>
                 </div>
