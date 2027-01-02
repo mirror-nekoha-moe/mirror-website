@@ -71,6 +71,11 @@ const Navbar = () => {
                             <li class="nav-item">
                                 <a href="https://osufy.nekoha.moe" class="nav-link" target="_blank">Music Player</a>
                             </li>
+                            {user?.admin && (
+                                <li class="nav-item">
+                                    <a href="/admin" class={`nav-link ${activeClass("/admin")}`} onClick={(e) => handleLinkClick(e, "/admin")}>Admin</a>
+                                </li>
+                            )}
                             <li class="nav-item ms-lg-auto">
                                 <a href="https://ko-fi.com/railgun_osu" class="btn btn-sm btn-danger d-inline-flex align-items-center gap-2 px-3 my-2 my-lg-0" target="_blank"><SiKofi />Ko-fi</a>
                             </li>
